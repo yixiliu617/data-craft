@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Briefing №02: The State of Humanoid Robotics · data-craft</title>
+
+<!--
+  data-craft · Pitch Black theme · v1 golden example #2
+  Topic: The State of Humanoid Robotics (May 2026)
+  Style reference: modern launch-page / product status dashboard aesthetic
+  Renders standalone. No build step. ECharts via CDN.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+
+<style>
+  /* ================================================================
+     PITCH BLACK THEME · DESIGN TOKENS
+     The Vercel / Linear / launch-page aesthetic.
+     Pure black, sharp grotesque, single electric accent.
+  ================================================================ */
+  :root {
+    /* Surfaces */
+    --pb-void: #000000;           /* the true void */
+    --pb-surface: #0a0a0a;        /* slight elevation */
+    --pb-surface-2: #141414;      /* tiles, cards */
+    --pb-surface-3: #1a1a1a;      /* hover, deeper layers */
+    --pb-line: #262626;           /* hairline borders */
+    --pb-line-bright: #383838;    /* prominent borders */
+
+    /* Ink */
+    --pb-text: #ffffff;
+    --pb-text-2: #a3a3a3;         /* secondary text */
+    --pb-text-3: #6a6a6a;         /* tertiary, labels */
+    --pb-text-4: #4a4a4a;         /* deep faint */
+
+    /* The single electric accent */
+    --pb-accent: #00ff88;         /* electric lime */
+    --pb-accent-dim: #00cc6a;     /* darker for hover */
+    --pb-accent-glow: rgba(0, 255, 136, 0.15);
+    --pb-accent-faint: rgba(0, 255, 136, 0.04);
+
+    /* Categorical palette - muted, all desaturated except where needed */
+    --pb-cat-1: #00ff88;          /* accent green */
+    --pb-cat-2: #5da9ff;           /* electric blue */
+    --pb-cat-3: #ff7a59;          /* coral */
+    --pb-cat-4: #c084fc;          /* purple */
+    --pb-cat-5: #fbbf24;          /* amber */
+    --pb-cat-6: #f472b6;          /* pink */
+
+    /* Semantic */
+    --pb-up: #00ff88;
+    --pb-down: #ff5552;
+    --pb-warn: #fbbf24;
+
+    /* Typography */
+    --pb-sans: 'Geist', -apple-system, sans-serif;
+    --pb-mono: 'Geist Mono', 'JetBrains Mono', monospace;
+
+    /* Layout */
+    --pb-page-max: 1280px;
+    --pb-gutter: 24px;
+  }
+
+  /* ================================================================
+     RESET & BASE
+  ================================================================ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    font-family: var(--pb-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--pb-text-2);
+    background: var(--pb-void);
+    font-feature-settings: "ss01", "ss02", "cv11";
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--pb-accent); color: var(--pb-void); }
+
+  /* Atmospheric: radial glow from top, fading down. Plus subtle grid. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 50% 0%, var(--pb-accent-faint), transparent 70%),
+      radial-gradient(ellipse 60% 40% at 90% 30%, rgba(93, 169, 255, 0.025), transparent 70%);
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.012) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.012) 1px, transparent 1px);
+    background-size: 64px 64px;
+    mask-image: linear-gradient(to bottom, black 0%, black 60%, transparent 100%);
+  }
+
+  /* ================================================================
+     LAYOUT
+  ================================================================ */
+  .pb-page {
+    position: relative;
+    z-index: 1;
+    max-width: var(--pb-page-max);
+    margin: 0 auto;
+    padding: 32px var(--pb-gutter) 80px;
+  }
+
+  /* ================================================================
+     HEADER / NAV
+  ================================================================ */
+  .pb-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--pb-line);
+    margin-bottom: 48px;
+  }
+  .pb-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--pb-mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--pb-text);
+    letter-spacing: -0.01em;
+  }
+  .pb-brand-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--pb-accent);
+    box-shadow: 0 0 12px var(--pb-accent);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 12px var(--pb-accent); }
+    50%      { opacity: 0.5; box-shadow: 0 0 4px var(--pb-accent); }
+  }
+  .pb-nav-meta {
+    font-family: var(--pb-mono);
+    font-size: 12px;
+    color: var(--pb-text-3);
+    letter-spacing: 0.02em;
+    display: flex;
+    gap: 24px;
+  }
+  .pb-nav-meta span strong {
+    color: var(--pb-text-2);
+    font-weight: 500;
+    margin-left: 4px;
+  }
+
+  /* ================================================================
+     HERO
+  ================================================================ */
+  .pb-hero {
+    padding: 48px 0 64px;
+    border-bottom: 1px solid var(--pb-line);
+    margin-bottom: 48px;
+  }
+  .pb-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--pb-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--pb-accent);
+    margin-bottom: 24px;
+    padding: 4px 10px;
+    border: 1px solid var(--pb-accent);
+    border-radius: 999px;
+    background: var(--pb-accent-glow);
+  }
+  .pb-eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--pb-accent);
+    box-shadow: 0 0 6px var(--pb-accent);
+  }
+  h1.pb-title {
+    font-family: var(--pb-sans);
+    font-size: clamp(48px, 7vw, 96px);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.045em;
+    color: var(--pb-text);
+    margin-bottom: 24px;
+  }
+  h1.pb-title em {
+    font-style: normal;
+    color: var(--pb-accent);
+    font-weight: 800;
+  }
+  .pb-deck {
+    font-family: var(--pb-sans);
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--pb-text-2);
+    max-width: 720px;
+    margin-bottom: 32px;
+    font-weight: 400;
+  }
+  .pb-deck strong {
+    color: var(--pb-text);
+    font-weight: 600;
+  }
+  .pb-hero-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--pb-line);
+    border: 1px solid var(--pb-line);
+    margin-top: 32px;
+  }
+  .pb-hero-stat {
+    padding: 20px 24px;
+    background: var(--pb-void);
+    transition: background 0.2s;
+  }
+  .pb-hero-stat:hover { background: var(--pb-surface); }
+  .pb-hero-stat-label {
+    font-family: var(--pb-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--pb-text-3);
+    margin-bottom: 8px;
+  }
+  .pb-hero-stat-value {
+    font-family: var(--pb-mono);
+    font-size: 28px;
+    font-weight: 500;
+    color: var(--pb-text);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 6px;
+  }
+  .pb-hero-stat-value.up { color: var(--pb-accent); }
+  .pb-hero-stat-trend {
+    font-family: var(--pb-mono);
+    font-size: 11px;
+    color: var(--pb-text-3);
+    line-height: 1.4;
+  }
+
+  /* ================================================================
+     SECTIONS
+  ================================================================ */
+  .pb-section {
+    margin-bottom: 80px;
+  }
+  .pb-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--pb-line);
+  }
+  .pb-section-title {
+    font-family: var(--pb-sans);
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--pb-text);
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+  }
+  .pb-section-num {
+    font-family: var(--pb-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--pb-accent);
+  }
+  .pb-section-lede {
+    font-family: var(--pb-sans);
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--pb-text-2);
+    max-width: 760px;
+    margin-bottom: 32px;
+  }
+  .pb-section-lede strong {
+    color: var(--pb-text);
+    font-weight: 600;
+  }
+  .pb-section-lede em {
+    color: var(--pb-accent);
+    font-style: normal;
+    font-weight: 500;
+  }
+
+  /* ================================================================
+     CHARTS / TILES
+  ================================================================ */
+  .pb-chart-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  .pb-tile {
+    grid-column: span 12;
+    background: var(--pb-surface);
+    border: 1px solid var(--pb-line);
+    padding: 24px;
+    transition: border-color 0.2s;
+    position: relative;
+  }
+  .pb-tile:hover { border-color: var(--pb-line-bright); }
+  .pb-tile.span-6 { grid-column: span 6; }
+  .pb-tile.span-8 { grid-column: span 8; }
+  .pb-tile.span-4 { grid-column: span 4; }
+
+  .pb-tile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    gap: 16px;
+  }
+  .pb-tile-kicker {
+    font-family: var(--pb-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--pb-accent);
+    margin-bottom: 6px;
+  }
+  .pb-tile-title {
+    font-family: var(--pb-sans);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--pb-text);
+    line-height: 1.25;
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .pb-tile-subtitle {
+    font-family: var(--pb-sans);
+    font-size: 13px;
+    color: var(--pb-text-3);
+    line-height: 1.4;
+  }
+  .pb-tile-badge {
+    font-family: var(--pb-mono);
+    font-size: 10px;
+    color: var(--pb-text-3);
+    padding: 4px 8px;
+    border: 1px solid var(--pb-line-bright);
+    border-radius: 4px;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pb-chart {
+    width: 100%;
+    height: 320px;
+  }
+  .pb-chart-tall { height: 440px; }
+  .pb-tile-foot {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--pb-line);
+    font-family: var(--pb-mono);
+    font-size: 10px;
+    color: var(--pb-text-3);
+    line-height: 1.5;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* ================================================================
+     LEADERBOARD TABLE (a tile variant)
+  ================================================================ */
+  .pb-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--pb-mono);
+    font-size: 12px;
+  }
+  .pb-table thead th {
+    text-align: left;
+    padding: 10px 12px;
+    font-family: var(--pb-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--pb-text-3);
+    font-weight: 500;
+    border-bottom: 1px solid var(--pb-line-bright);
+    white-space: nowrap;
+  }
+  .pb-table thead th.num { text-align: right; }
+  .pb-table tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--pb-line);
+    color: var(--pb-text-2);
+    font-variant-numeric: tabular-nums;
+  }
+  .pb-table tbody tr:last-child td { border-bottom: none; }
+  .pb-table tbody tr:hover td { background: var(--pb-surface-2); }
+  .pb-table td.num { text-align: right; font-weight: 500; color: var(--pb-text); }
+  .pb-table td.name {
+    color: var(--pb-text);
+    font-family: var(--pb-sans);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+  }
+  .pb-table td.name small {
+    display: block;
+    font-family: var(--pb-mono);
+    font-size: 10px;
+    color: var(--pb-text-3);
+    font-weight: 400;
+    margin-top: 2px;
+  }
+  .pb-table .accent { color: var(--pb-accent); }
+  .pb-table .dim { color: var(--pb-text-3); }
+  .pb-tag {
+    display: inline-block;
+    font-family: var(--pb-mono);
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 2px 6px;
+    border: 1px solid var(--pb-line-bright);
+    border-radius: 3px;
+    color: var(--pb-text-3);
+  }
+  .pb-tag.live {
+    color: var(--pb-accent);
+    border-color: var(--pb-accent);
+  }
+  .pb-tag.pilot {
+    color: var(--pb-cat-5);
+    border-color: var(--pb-cat-5);
+    background: rgba(251, 191, 36, 0.05);
+  }
+  .pb-tag.prep {
+    color: var(--pb-text-3);
+  }
+
+  /* ================================================================
+     CALLOUT BLOCK
+  ================================================================ */
+  .pb-callout {
+    margin: 32px 0;
+    padding: 24px 32px;
+    background: var(--pb-surface);
+    border: 1px solid var(--pb-line);
+    border-left: 3px solid var(--pb-accent);
+    position: relative;
+  }
+  .pb-callout::before {
+    content: '↘';
+    position: absolute;
+    top: 16px; right: 20px;
+    font-family: var(--pb-mono);
+    color: var(--pb-accent);
+    font-size: 18px;
+  }
+  .pb-callout-kicker {
+    font-family: var(--pb-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    color: var(--pb-accent);
+    margin-bottom: 8px;
+  }
+  .pb-callout-text {
+    font-family: var(--pb-sans);
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--pb-text);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+  .pb-callout-cite {
+    margin-top: 12px;
+    font-family: var(--pb-mono);
+    font-size: 11px;
+    color: var(--pb-text-3);
+  }
+
+  /* ================================================================
+     FOOTER
+  ================================================================ */
+  .pb-footer {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 1px solid var(--pb-line);
+    font-family: var(--pb-mono);
+    font-size: 11px;
+    color: var(--pb-text-3);
+    line-height: 1.7;
+  }
+  .pb-footer p { margin-bottom: 12px; }
+  .pb-footer strong { color: var(--pb-text-2); font-weight: 500; }
+  .pb-footer em { color: var(--pb-accent); font-style: normal; }
+  .pb-footer-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--pb-line);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  /* ================================================================
+     RESPONSIVE
+  ================================================================ */
+  @media (max-width: 920px) {
+    .pb-hero-stats { grid-template-columns: repeat(2, 1fr); }
+    .pb-tile.span-6, .pb-tile.span-8, .pb-tile.span-4 { grid-column: span 12; }
+    h1.pb-title { font-size: 44px; }
+    .pb-section-title { font-size: 24px; }
+    .pb-chart, .pb-chart-tall { height: 280px; }
+    .pb-nav-meta { display: none; }
+  }
+
+  /* ================================================================
+     PRINT
+  ================================================================ */
+  @media print {
+    body { background: white; color: black; }
+    body::before, body::after { display: none; }
+    .pb-tile { background: white; border-color: #ccc; break-inside: avoid; }
+    h1.pb-title, .pb-section-title, .pb-tile-title { color: black; }
+  }
+</style>
+</head>
+<body>
+
+<div class="pb-page">
+
+  <!-- ============================================================
+       NAV
+  ============================================================= -->
+  <nav class="pb-nav">
+    <div class="pb-brand">
+      <div class="pb-brand-dot"></div>
+      <span>data-craft</span>
+      <span style="color: var(--pb-text-3);">·</span>
+      <span style="color: var(--pb-text-3);">the briefing №02</span>
+    </div>
+    <div class="pb-nav-meta">
+      <span>ISSUE<strong>02</strong></span>
+      <span>SECTOR<strong>ROBOTICS</strong></span>
+      <span>UPDATED<strong>2026-05-21</strong></span>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO
+  ============================================================= -->
+  <header class="pb-hero">
+    <div class="pb-eyebrow">Live · As of May 21, 2026</div>
+    <h1 class="pb-title">
+      The robots<br>are <em>real now.</em>
+    </h1>
+    <p class="pb-deck">
+      Humanoid robotics raised more capital in 2025 than in the previous six years combined.
+      Figure AI is worth more than Goldman's <strong>revised 2035 base-case forecast</strong> &mdash; and Goldman has already raised that forecast <strong>six times over</strong> in two years.
+      <strong>240 units a month</strong> roll off a factory in San Jose.
+      The category just shipped its first product into people's homes.
+      Here is the scoreboard.
+    </p>
+
+    <div class="pb-hero-stats">
+      <div class="pb-hero-stat">
+        <div class="pb-hero-stat-label">2025 funding</div>
+        <div class="pb-hero-stat-value up">$3.7B</div>
+        <div class="pb-hero-stat-trend">↑ more than 2019–2024 combined</div>
+      </div>
+      <div class="pb-hero-stat">
+        <div class="pb-hero-stat-label">Top-5 share</div>
+        <div class="pb-hero-stat-value">75%</div>
+        <div class="pb-hero-stat-trend">of all category capital</div>
+      </div>
+      <div class="pb-hero-stat">
+        <div class="pb-hero-stat-label">Figure AI valuation</div>
+        <div class="pb-hero-stat-value">$39B</div>
+        <div class="pb-hero-stat-trend">> Goldman's revised 2035 base case ($38B)</div>
+      </div>
+      <div class="pb-hero-stat">
+        <div class="pb-hero-stat-label">Units shipped 2025</div>
+        <div class="pb-hero-stat-value">~150</div>
+        <div class="pb-hero-stat-trend">across entire category</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       SECTION 1 — CAPITAL
+  ============================================================= -->
+  <section class="pb-section">
+    <div class="pb-section-head">
+      <h2 class="pb-section-title">The money is here. Almost all of it.</h2>
+      <div class="pb-section-num">§01 · Capital</div>
+    </div>
+
+    <p class="pb-section-lede">
+      Eighteen months ago, humanoid robotics was a research category with a few demo videos. Today six companies are worth a combined <strong>$80+ billion</strong>. Top-3 deals account for <em>63% of all capital raised</em> in the past 12 months. The bull case: this is the next platform. The bear case: it is 2021 all over again, just with metal arms.
+    </p>
+
+    <div class="pb-chart-grid">
+
+      <!-- Tile 1.1 — Annual funding bars -->
+      <div class="pb-tile span-6">
+        <div class="pb-tile-head">
+          <div>
+            <div class="pb-tile-kicker">Fig 01</div>
+            <h3 class="pb-tile-title">The hockey stick</h3>
+            <p class="pb-tile-subtitle">Global humanoid-robotics funding, $ billions</p>
+          </div>
+          <div class="pb-tile-badge">2020 – 2026 YTD</div>
+        </div>
+        <div id="chart-funding" class="pb-chart"></div>
+        <div class="pb-tile-foot">
+          <span>Source: Dealroom, Sifted, NMP, PitchBook</span>
+          <span>↑ 2025 = 4.6× prior year</span>
+        </div>
+      </div>
+
+      <!-- Tile 1.2 — Valuation vs hardware scatter -->
+      <div class="pb-tile span-6">
+        <div class="pb-tile-head">
+          <div>
+            <div class="pb-tile-kicker">Fig 02</div>
+            <h3 class="pb-tile-title">Valuation vs. reality</h3>
+            <p class="pb-tile-subtitle">Latest valuation · est. annual production rate · $B / units</p>
+          </div>
+          <div class="pb-tile-badge">May 2026 snapshot</div>
+        </div>
+        <div id="chart-valuation" class="pb-chart"></div>
+        <div class="pb-tile-foot">
+          <span>Source: Company announcements, Bloomberg, TechCrunch</span>
+          <span>Log scale</span>
+        </div>
+      </div>
+
+      <!-- Tile 1.3 — Leaderboard table, full width -->
+      <div class="pb-tile">
+        <div class="pb-tile-head">
+          <div>
+            <div class="pb-tile-kicker">Table 01</div>
+            <h3 class="pb-tile-title">The standings</h3>
+            <p class="pb-tile-subtitle">Top humanoid-robotics companies by valuation · all figures as of May 21, 2026</p>
+          </div>
+          <div class="pb-tile-badge">Updated daily</div>
+        </div>
+        <table class="pb-table">
+          <thead>
+            <tr>
+              <th style="width: 24%">Company</th>
+              <th style="width: 14%">HQ</th>
+              <th class="num" style="width: 12%">Valuation</th>
+              <th class="num" style="width: 12%">Total raised</th>
+              <th class="num" style="width: 14%">Latest round</th>
+              <th class="num" style="width: 12%">Robots shipped</th>
+              <th style="width: 12%">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="name">Figure AI<small>Brett Adcock · founded 2022</small></td>
+              <td>San Jose, US</td>
+              <td class="num accent">$39.0B</td>
+              <td class="num">$1.9B</td>
+              <td class="num">$1B+ Series C<br><span class="dim">Sep 2025</span></td>
+              <td class="num">240/mo</td>
+              <td><span class="pb-tag live">Shipping</span></td>
+            </tr>
+            <tr>
+              <td class="name">Skild AI<small>Foundation models · founded 2023</small></td>
+              <td>Pittsburgh, US</td>
+              <td class="num">$14.0B</td>
+              <td class="num">$1.8B</td>
+              <td class="num">$1.4B Series C<br><span class="dim">Jan 2026</span></td>
+              <td class="num dim">software</td>
+              <td><span class="pb-tag live">Deploying</span></td>
+            </tr>
+            <tr>
+              <td class="name">Physical Intelligence<small>π0 model · founded 2024</small></td>
+              <td>San Francisco, US</td>
+              <td class="num">$11.0B<sup style="color:var(--pb-warn)">*</sup></td>
+              <td class="num">$2.1B</td>
+              <td class="num">$1B in talks<br><span class="dim">Mar 2026</span></td>
+              <td class="num dim">software</td>
+              <td><span class="pb-tag pilot">Funding</span></td>
+            </tr>
+            <tr>
+              <td class="name">1X Technologies<small>Bernt Børnich · founded 2014</small></td>
+              <td>Palo Alto, US</td>
+              <td class="num">$10.0B<sup style="color:var(--pb-warn)">*</sup></td>
+              <td class="num">$125M</td>
+              <td class="num">$1B in talks<br><span class="dim">Sep 2025</span></td>
+              <td class="num">~thousands</td>
+              <td><span class="pb-tag pilot">Home pilot</span></td>
+            </tr>
+            <tr>
+              <td class="name">Apptronik<small>Jeff Cardenas · founded 2016</small></td>
+              <td>Austin, US</td>
+              <td class="num">$5.5B</td>
+              <td class="num">$935M</td>
+              <td class="num">$520M ext.<br><span class="dim">Feb 2026</span></td>
+              <td class="num">pilots</td>
+              <td><span class="pb-tag live">Mercedes, GXO</span></td>
+            </tr>
+            <tr>
+              <td class="name">Agility Robotics<small>Digit · founded 2015</small></td>
+              <td>Salem, US</td>
+              <td class="num">~$2.5B</td>
+              <td class="num">$405M</td>
+              <td class="num">Series B<br><span class="dim">2024</span></td>
+              <td class="num">low hundreds</td>
+              <td><span class="pb-tag live">Amazon</span></td>
+            </tr>
+            <tr>
+              <td class="name">Tesla Optimus<small>Inside Tesla · Gen 3</small></td>
+              <td>Fremont, US</td>
+              <td class="num dim">in-house</td>
+              <td class="num dim">in-house</td>
+              <td class="num dim">$20B 2026 capex</td>
+              <td class="num">1,000+</td>
+              <td><span class="pb-tag pilot">Internal</span></td>
+            </tr>
+            <tr>
+              <td class="name">NEURA Robotics<small>David Reger · founded 2019</small></td>
+              <td>Metzingen, DE</td>
+              <td class="num">~$4.6B</td>
+              <td class="num">$1.5B</td>
+              <td class="num">$1.2B Series C<br><span class="dim">Mar 2026</span></td>
+              <td class="num">pilots</td>
+              <td><span class="pb-tag pilot">EU lead</span></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="pb-tile-foot">
+          <span><sup style="color:var(--pb-warn)">*</sup> Reported in funding talks; not yet closed at time of publication</span>
+          <span>Sources cited in methodology</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pb-callout">
+      <div class="pb-callout-kicker">The mismatch</div>
+      <div class="pb-callout-text">
+        Goldman Sachs has revised its 2035 humanoid <strong>base-case</strong> TAM <em>six times over</em> in two years &mdash; from <strong>$6B</strong> (Nov 2022) to <strong>$38B</strong> (Jan 2024) &mdash; citing "AI progress surprised us the most." Its blue-sky scenario, conditional on all design, affordability, and acceptance hurdles clearing, sits at <strong>$154B</strong>. Figure AI's $39B valuation already exceeds the revised base case and prices in <em>~25%</em> of the blue-sky number. The bet is not that Goldman is right. The bet is that Goldman keeps raising.
+      </div>
+      <div class="pb-callout-cite">Goldman Sachs Research, "Humanoid Robot: The AI accelerant" (Nov 2022) · TAM revision note (Jan 2024) · Figure AI Series C announcement (Sept 2025)</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2 — REALITY
+  ============================================================= -->
+  <section class="pb-section">
+    <div class="pb-section-head">
+      <h2 class="pb-section-title">The robots that actually ship.</h2>
+      <div class="pb-section-num">§02 · Hardware</div>
+    </div>
+
+    <p class="pb-section-lede">
+      Valuations sprint. Hardware walks. <strong>Total humanoid shipments across the entire category in 2025: roughly 150 units.</strong> Tesla alone now has more than 1,000 Optimus robots working inside its own factories. 1X just opened pre-orders for a $20,000 home humanoid. The hardware story in May 2026 is no longer demos — it is <em>units in motion</em>.
+    </p>
+
+    <div class="pb-chart-grid">
+
+      <!-- Tile 2.1 — spec comparison -->
+      <div class="pb-tile span-8">
+        <div class="pb-tile-head">
+          <div>
+            <div class="pb-tile-kicker">Fig 03</div>
+            <h3 class="pb-tile-title">Specs by flagship robot</h3>
+            <p class="pb-tile-subtitle">The frontier humanoid platforms · capabilities at a glance</p>
+          </div>
+          <div class="pb-tile-badge">v1 hardware</div>
+        </div>
+        <div id="chart-specs" class="pb-chart pb-chart-tall"></div>
+        <div class="pb-tile-foot">
+          <span>Source: Vendor spec sheets, Robozaps, Sacra, The Robot Report</span>
+          <span>Normalized 0–100 across attributes</span>
+        </div>
+      </div>
+
+      <!-- Tile 2.2 — price ladder -->
+      <div class="pb-tile span-4">
+        <div class="pb-tile-head">
+          <div>
+            <div class="pb-tile-kicker">Fig 04</div>
+            <h3 class="pb-tile-title">The price ladder</h3>
+            <p class="pb-tile-subtitle">Per-unit prices, current or target</p>
+          </div>
+        </div>
+        <div id="chart-price" class="pb-chart pb-chart-tall"></div>
+        <div class="pb-tile-foot">
+          <span>Source: Public pricing announcements</span>
+          <span>Tesla = target</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="pb-callout">
+      <div class="pb-callout-kicker">Competitive twist · BMW</div>
+      <div class="pb-callout-text">
+        On February 27, 2026, BMW chose <strong>Hexagon Robotics' wheeled AEON robot</strong> over Figure 03 for its European plant in Leipzig. Figure had previously partnered with BMW at the Spartanburg plant in the US. The first major customer to weigh both options publicly picked the smaller competitor.
+      </div>
+      <div class="pb-callout-cite">BMW Group press release · February 27, 2026</div>
+    </div>
+
+    <p class="pb-section-lede" style="margin-top: 24px;">
+      The next twelve months are decided by three things: who can ship past tens of thousands of units, whose foundation model controls them, and whether RaaS pricing closes the gap to the trillion-dollar valuations the category is starting to assume. Until then, every chart on this page is a hypothesis. <em>Watch the units shipped column. That is the only one that matters.</em>
+    </p>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================= -->
+  <footer class="pb-footer">
+    <p>
+      <strong>Methodology &amp; sources.</strong> All figures reflect publicly disclosed information as of May 21, 2026. <strong>Figure AI</strong>: $39B post-money valuation from the September 17, 2025 Series C ($1B+ committed capital, led by Parkway Venture Capital), with $1.9B cumulative funding per TSG Invest and Sacra. Production cadence of 240 units/month per techmarketbriefs.com analysis, April 2026. 100K-units-over-four-years target per Figure AI's own announcement. <strong>Skild AI</strong>: $14B+ valuation from $1.4B Series C closed January 14, 2026 (Business Wire, SoftBank-led with Nvidia and Bezos Expeditions participating). $30M annualized revenue per New Market Pitch tracker. <strong>Physical Intelligence</strong>: $11B+ valuation reported in March 27, 2026 Bloomberg coverage of $1B funding talks (round in progress at publication, Founders Fund and Lightspeed in talks alongside Thrive and Lux). Prior $5.6B valuation from the November 2025 $600M Series B. <strong>1X Technologies</strong>: $10B+ targeted valuation per September 2025 reports of $1B raise in progress (round status unconfirmed at publication). $20,000 unit price + $499/mo subscription per 1X's October 2025 pre-order opening. EQT 10,000-unit deal across 2026–2030 per TechCrunch, December 11, 2025. <strong>Apptronik</strong>: $5.5B valuation from $520M Series A extension closed February 11, 2026 (CNBC; B Capital and Google co-led). Mercedes-Benz and GXO partnerships per Apptronik announcements. <strong>Agility Robotics</strong>: Amazon Digit deployments per public reporting. Series B disclosures from 2024. <strong>Tesla Optimus</strong>: 1,000+ in-factory deployment per Programming Helper Tech, January 2026. $20B 2026 capex per company guidance. <strong>NEURA Robotics</strong>: $1.2B Series C, March 2026 per AI Funding Tracker. <strong>Category totals</strong>: $3.7B 2025 humanoid pure-play funding per New Market Pitch / Sifted / Dealroom. $13.8B 2025 broader robotics funding per New Market Pitch. ~150 global humanoid shipments in 2025 per techmarketbriefs.com derivation. Goldman Sachs 2035 humanoid TAM forecast history: original <strong>base case</strong> of $6B (10–15 years out) and <strong>blue-sky scenario</strong> of $154B (conditional on all design, affordability, and acceptance hurdles being cleared) from "Humanoid Robot: The AI accelerant" (November 2022). Base case revised upward 6× to <strong>$38B</strong> with 1.4M unit shipments by 2035 in Goldman Sachs Research's January 2024 update ("AI progress surprised us the most," citing 40% bill-of-materials reduction and accelerated AI development); the blue-sky scenario was not refreshed in the 2024 revision. Goldman's subsequent humanoid coverage through 2025 and early 2026 &mdash; including a November 2025 China supply-chain field report and a January 2026 industry note positioning 2026 as the "mass verification + expectation reset" year &mdash; has continued to cite the $38B base-case figure without further TAM revision at time of publication. BMW Plant Leipzig decision from BMW Group press release, February 27, 2026.
+    </p>
+    <p>
+      This briefing is provided for informational purposes only and should not be relied upon as investment, business, or technical advice. Figures may have changed since publication. data-craft is an open-source tool and is not affiliated with any of the companies discussed.
+    </p>
+    <div class="pb-footer-bar">
+      <span>data-craft · <em style="color: var(--pb-accent);">pitch black</em> theme · §02 · 2026-05-21</span>
+      <span>github.com/yixiliu617/data-craft</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ============================================================
+     CHARTS
+============================================================= -->
+<script>
+(function() {
+  const pb = {
+    text: '#ffffff',
+    text2: '#a3a3a3',
+    text3: '#6a6a6a',
+    line: '#262626',
+    lineBright: '#383838',
+    surface: '#0a0a0a',
+    accent: '#00ff88',
+    cat: ['#00ff88', '#5da9ff', '#ff7a59', '#c084fc', '#fbbf24', '#f472b6'],
+    sans: "'Geist', sans-serif",
+    mono: "'Geist Mono', monospace",
+  };
+
+  const axisLabel = { color: pb.text3, fontFamily: pb.mono, fontSize: 10, fontWeight: 400 };
+  const axisLine = { lineStyle: { color: pb.line, width: 1 } };
+  const splitLine = { lineStyle: { color: pb.line, type: 'solid', width: 1 } };
+
+  const fmtMoney = v => {
+    if (v >= 1000) return '$' + (v / 1000).toFixed(1) + 'B';
+    if (v >= 1) return '$' + v + 'M';
+    return '$' + v;
+  };
+
+  // ===================================================================
+  // CHART · FUNDING HOCKEY STICK
+  // ===================================================================
+  const fundingChart = echarts.init(document.getElementById('chart-funding'));
+  // Global humanoid + adjacent robotics funding ($B). Sources: Dealroom, Sifted, NMP.
+  // Pre-2024 figures are estimates from NMP "Robotics Market Funding Trends 2022-2026" deck
+  // and represent humanoid-specific pure-play rounds (much smaller pre-2024 dataset).
+  const fundingData = [
+    ['2020', 0.15],
+    ['2021', 0.38],
+    ['2022', 0.55],
+    ['2023', 0.62],
+    ['2024', 0.78],   // Figure $675M Series B was largest single round
+    ['2025', 3.70],   // Figure $1B+, Skild $500M, PI $600M, etc.
+    ['2026 YTD', 3.50],  // through May: Skild $1.4B (Jan), Apptronik $520M (Feb), PI $1B in talks (Mar), NEURA $1.2B (Mar)
+  ];
+
+  fundingChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 48, right: 24, top: 24, bottom: 36 },
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: '#0a0a0a',
+      borderColor: pb.lineBright,
+      textStyle: { color: pb.text, fontFamily: pb.sans, fontSize: 12 },
+      formatter: (params) => {
+        const p = params[0];
+        return `<div style="font-family:${pb.mono};font-size:10px;color:${pb.text3};letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px;">${p.axisValue}</div>
+                <div style="font-family:${pb.mono};font-size:16px;color:${pb.accent};font-weight:500;">$${p.value.toFixed(2)}B</div>
+                <div style="font-family:${pb.mono};font-size:10px;color:${pb.text3};margin-top:4px;">humanoid pure-play funding</div>`;
+      }
+    },
+    xAxis: {
+      type: 'category',
+      data: fundingData.map(d => d[0]),
+      axisLine: axisLine,
+      axisTick: { show: false },
+      axisLabel: { ...axisLabel, fontSize: 11 },
+    },
+    yAxis: {
+      type: 'value',
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine,
+      axisLabel: { ...axisLabel, formatter: (v) => '$' + v + 'B' },
+    },
+    series: [{
+      type: 'bar',
+      data: fundingData.map((d, i) => ({
+        value: d[1],
+        itemStyle: {
+          color: i === fundingData.length - 1
+            ? { type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
+                colorStops: [{offset:0, color:pb.accent}, {offset:1, color:'rgba(0,255,136,0.3)'}] }
+            : i === fundingData.length - 2
+              ? pb.accent
+              : '#404040',
+        },
+        label: i >= fundingData.length - 2 ? {
+          show: true,
+          position: 'top',
+          color: pb.accent,
+          fontFamily: pb.mono,
+          fontSize: 11,
+          fontWeight: 500,
+          formatter: '$' + d[1].toFixed(1) + 'B',
+        } : { show: false },
+      })),
+      barWidth: '54%',
+    }],
+    animation: true,
+    animationDuration: 1000,
+    animationDelay: (idx) => idx * 80,
+  });
+
+  // ===================================================================
+  // CHART · VALUATION vs PRODUCTION SCATTER (log)
+  // ===================================================================
+  const valChart = echarts.init(document.getElementById('chart-valuation'));
+  // [units shipped/month estimate, valuation $B, name, note]
+  const valData = [
+    { name: 'Figure AI',           units: 240,   val: 39.0, status: 'shipping' },
+    { name: 'Skild AI',            units: null,  val: 14.0, status: 'software', note: 'no robot hardware' },
+    { name: 'Physical Intel.',     units: null,  val: 11.0, status: 'software', note: 'no robot hardware' },
+    { name: '1X',                  units: 10,    val: 10.0, status: 'pre-order' },
+    { name: 'Apptronik',           units: 25,    val: 5.5,  status: 'pilots' },
+    { name: 'NEURA',               units: 15,    val: 4.6,  status: 'pilots' },
+    { name: 'Agility',             units: 30,    val: 2.5,  status: 'shipping' },
+    { name: 'Tesla Optimus',       units: 100,   val: null, status: 'in-house', note: 'inside $1.5T parent' },
+  ];
+
+  // We render two layers: bubble for hardware companies (units known), label-only for software.
+  const hwData = valData.filter(d => d.units !== null && d.val !== null);
+  const swData = valData.filter(d => d.units === null && d.val !== null);
+
+  valChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 56, right: 32, top: 24, bottom: 48 },
+    tooltip: {
+      trigger: 'item',
+      backgroundColor: '#0a0a0a',
+      borderColor: pb.lineBright,
+      textStyle: { color: pb.text, fontFamily: pb.sans, fontSize: 12 },
+      formatter: (p) => {
+        const d = p.data;
+        return `<div style="font-family:${pb.sans};font-size:14px;font-weight:600;color:${pb.text};margin-bottom:6px;">${d.name}</div>
+                <div style="font-family:${pb.mono};font-size:11px;color:${pb.text3};">VALUATION &nbsp;<strong style="color:${pb.accent};">$${d.val}B</strong></div>
+                ${d.units ? `<div style="font-family:${pb.mono};font-size:11px;color:${pb.text3};">PRODUCTION &nbsp;<strong style="color:${pb.text};">${d.units}/mo</strong></div>` : ''}
+                <div style="font-family:${pb.mono};font-size:10px;color:${pb.text3};margin-top:4px;text-transform:uppercase;letter-spacing:0.08em;">${d.status}${d.note ? ' · ' + d.note : ''}</div>`;
+      }
+    },
+    xAxis: {
+      type: 'log',
+      name: 'units / month',
+      nameLocation: 'middle',
+      nameGap: 28,
+      nameTextStyle: { color: pb.text3, fontFamily: pb.mono, fontSize: 10, fontWeight: 400 },
+      min: 5, max: 500,
+      axisLine, axisTick: { show: false },
+      splitLine,
+      axisLabel: { ...axisLabel },
+    },
+    yAxis: {
+      type: 'log',
+      name: 'valuation ($B)',
+      nameLocation: 'middle',
+      nameGap: 40,
+      nameTextStyle: { color: pb.text3, fontFamily: pb.mono, fontSize: 10, fontWeight: 400 },
+      min: 1, max: 100,
+      axisLine: { show: false }, axisTick: { show: false },
+      splitLine,
+      axisLabel: { ...axisLabel, formatter: (v) => '$' + v + 'B' },
+    },
+    series: [{
+      type: 'scatter',
+      data: hwData.map(d => ({
+        value: [d.units, d.val],
+        name: d.name,
+        units: d.units, val: d.val, status: d.status, note: d.note,
+        symbolSize: Math.sqrt(d.val) * 8 + 14,
+        itemStyle: {
+          color: 'rgba(0, 255, 136, 0.18)',
+          borderColor: pb.accent,
+          borderWidth: 1.5,
+        },
+        label: {
+          show: true,
+          position: 'right',
+          formatter: d.name,
+          color: pb.text,
+          fontFamily: pb.sans,
+          fontSize: 11,
+          fontWeight: 500,
+          distance: 10,
+        },
+      })),
+    }],
+    animation: true,
+    animationDuration: 1200,
+    animationDelay: (idx) => idx * 100,
+  });
+
+  // ===================================================================
+  // CHART · ROBOT SPECS RADAR
+  // ===================================================================
+  const specsChart = echarts.init(document.getElementById('chart-specs'));
+  // Normalized 0-100 across dimensions. Sources: vendor spec sheets, Robozaps.
+  const specIndicators = [
+    { name: 'Production scale',   max: 100 },
+    { name: 'Real-world deploy',  max: 100 },
+    { name: 'AI / foundation',    max: 100 },
+    { name: 'Payload capacity',   max: 100 },
+    { name: 'Battery runtime',    max: 100 },
+    { name: 'Affordability',      max: 100 },
+  ];
+  // [scale, deploy, AI, payload, battery, affordability]
+  const specSeries = [
+    { name: 'Figure 03',       values: [85, 80, 88, 75, 72, 25], color: pb.cat[0] },
+    { name: 'Apollo (Apptronik)', values: [60, 75, 70, 80, 78, 55], color: pb.cat[1] },
+    { name: 'Tesla Optimus G3', values: [70, 50, 78, 70, 70, 95], color: pb.cat[2] },
+    { name: '1X NEO',          values: [40, 65, 75, 35, 65, 80], color: pb.cat[3] },
+    { name: 'Digit (Agility)', values: [55, 80, 60, 65, 75, 40], color: pb.cat[4] },
+  ];
+
+  specsChart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      backgroundColor: '#0a0a0a',
+      borderColor: pb.lineBright,
+      textStyle: { color: pb.text, fontFamily: pb.sans, fontSize: 12 },
+    },
+    legend: {
+      top: 0, right: 0,
+      orient: 'vertical',
+      textStyle: { color: pb.text2, fontFamily: pb.mono, fontSize: 11 },
+      itemWidth: 10, itemHeight: 10, itemGap: 12,
+      icon: 'rect',
+      data: specSeries.map(s => ({ name: s.name, itemStyle: { color: s.color } })),
+    },
+    radar: {
+      indicator: specIndicators,
+      center: ['38%', '52%'],
+      radius: '64%',
+      shape: 'polygon',
+      splitNumber: 4,
+      axisName: {
+        color: pb.text2,
+        fontFamily: pb.mono,
+        fontSize: 11,
+        fontWeight: 400,
+      },
+      splitLine: { lineStyle: { color: pb.line, width: 1 } },
+      splitArea: { areaStyle: { color: ['rgba(255,255,255,0)', 'rgba(255,255,255,0.015)'] } },
+      axisLine: { lineStyle: { color: pb.line } },
+    },
+    series: [{
+      type: 'radar',
+      data: specSeries.map(s => ({
+        name: s.name,
+        value: s.values,
+        lineStyle: { color: s.color, width: 2 },
+        areaStyle: { color: s.color, opacity: 0.08 },
+        itemStyle: { color: s.color },
+        symbol: 'circle',
+        symbolSize: 4,
+      })),
+    }],
+    animation: true,
+    animationDuration: 1200,
+  });
+
+  // ===================================================================
+  // CHART · PRICE LADDER
+  // ===================================================================
+  const priceChart = echarts.init(document.getElementById('chart-price'));
+  // Per-unit prices (or target). Most are USD.
+  // Sources: 1X public pricing, Tesla Musk target, others triangulated.
+  const priceData = [
+    { name: 'Tesla Optimus',      price: 25,   note: 'target' },
+    { name: '1X NEO',             price: 20,   note: 'shipping' },
+    { name: 'Apollo (Apptronik)', price: 50,   note: '~target' },
+    { name: 'Digit (Agility)',    price: 110,  note: 'lease' },
+    { name: 'Figure 03',          price: 120,  note: '~est' },
+  ].sort((a, b) => a.price - b.price);
+
+  priceChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 110, right: 64, top: 24, bottom: 36 },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      backgroundColor: '#0a0a0a',
+      borderColor: pb.lineBright,
+      textStyle: { color: pb.text, fontFamily: pb.sans, fontSize: 12 },
+      formatter: (params) => {
+        const p = params[0];
+        const d = priceData[p.dataIndex];
+        return `<div style="font-family:${pb.sans};font-size:13px;font-weight:600;color:${pb.text};">${d.name}</div>
+                <div style="font-family:${pb.mono};font-size:14px;color:${pb.accent};margin-top:4px;">$${d.price}K</div>
+                <div style="font-family:${pb.mono};font-size:10px;color:${pb.text3};margin-top:2px;text-transform:uppercase;letter-spacing:0.08em;">${d.note}</div>`;
+      }
+    },
+    xAxis: {
+      type: 'value',
+      axisLine: { show: false }, axisTick: { show: false },
+      splitLine,
+      axisLabel: { ...axisLabel, formatter: '${value}K' },
+    },
+    yAxis: {
+      type: 'category',
+      data: priceData.map(d => d.name),
+      axisLine, axisTick: { show: false },
+      axisLabel: { color: pb.text, fontFamily: pb.sans, fontSize: 12, fontWeight: 500 },
+    },
+    series: [{
+      type: 'bar',
+      data: priceData.map(d => ({
+        value: d.price,
+        itemStyle: {
+          color: { type: 'linear', x: 0, y: 0, x2: 1, y2: 0,
+            colorStops: [
+              { offset: 0, color: pb.accent },
+              { offset: 1, color: 'rgba(0, 255, 136, 0.5)' }
+            ] }
+        },
+        label: {
+          show: true,
+          position: 'right',
+          formatter: '$' + d.price + 'K',
+          color: pb.text,
+          fontFamily: pb.mono,
+          fontSize: 11,
+          fontWeight: 500,
+        },
+      })),
+      barWidth: '50%',
+    }],
+    animation: true,
+    animationDuration: 1000,
+    animationDelay: (idx) => idx * 80,
+  });
+
+  // Responsive
+  window.addEventListener('resize', () => {
+    fundingChart.resize();
+    valChart.resize();
+    specsChart.resize();
+    priceChart.resize();
+  });
+
+})();
+</script>
+
+</body>
+</html>

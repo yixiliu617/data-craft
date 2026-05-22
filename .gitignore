@@ -1,0 +1,31 @@
+# OS junk
+.DS_Store
+Thumbs.db
+*~
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Local test renders (we use these during development but don't ship them)
+*_local.html
+echarts.min.js
+test-*.html
+
+# Build output (we don't have a build step but reserve these)
+dist/
+build/
+node_modules/
+
+# Python (for the playwright screenshot scripts)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Secrets
+.env
+.env.local
+*.key

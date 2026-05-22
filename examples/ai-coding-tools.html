@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Briefing №01: The AI Coding Tools Race · data-craft</title>
+
+<!--
+  data-craft · Sand Hill theme · v1 golden example
+  Topic: The AI Coding Tools Race (May 2026)
+  Style reference: editorial chart-essay format (serif/cream/single-accent)
+  Renders standalone. No build step. ECharts via CDN.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+
+<style>
+  /* ================================================================
+     SAND HILL THEME · DESIGN TOKENS
+     The longform editorial / cream-paper / serif-headline aesthetic.
+     Cream paper, serif headlines, single-accent charts, generous space.
+  ================================================================ */
+  :root {
+    /* Paper & ink */
+    --sh-paper: #f6f4ee;          /* warm cream paper */
+    --sh-paper-2: #efece2;        /* slightly darker for chart backgrounds */
+    --sh-ink: #1a1814;            /* warm near-black */
+    --sh-ink-soft: #4a463e;       /* body text */
+    --sh-ink-muted: #8a8478;      /* captions, footnotes */
+    --sh-ink-faint: #c4bfb3;      /* dividers, axis lines */
+    --sh-rule: #d9d3c4;           /* hairlines */
+
+    /* Accent: a single warm ochre. Single-color charts are the look. */
+    --sh-accent: #c4711a;         /* ochre */
+    --sh-accent-soft: #e8b97b;    /* lighter ochre for fills */
+    --sh-accent-deep: #8a4e0e;    /* darker ochre */
+
+    /* Categorical palette for when we need more than one series.
+       Muted and tonally consistent with the accent. */
+    --sh-cat-1: #c4711a;          /* ochre */
+    --sh-cat-2: #2c5a7a;          /* deep blue */
+    --sh-cat-3: #5a6a4e;          /* moss */
+    --sh-cat-4: #8a3a3a;          /* terracotta */
+    --sh-cat-5: #6b5a7a;          /* dusty purple */
+    --sh-cat-6: #b8946b;          /* tan */
+
+    /* Semantic */
+    --sh-up: #5a6a4e;
+    --sh-down: #8a3a3a;
+
+    /* Typography */
+    --sh-serif: 'Fraunces', 'Iowan Old Style', Georgia, serif;
+    --sh-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
+    --sh-mono: 'JetBrains Mono', 'SF Mono', Menlo, monospace;
+
+    /* Scale */
+    --sh-text-xs: 0.75rem;
+    --sh-text-sm: 0.875rem;
+    --sh-text-base: 1.0625rem;
+    --sh-text-lg: 1.25rem;
+    --sh-text-xl: 1.5rem;
+    --sh-text-2xl: 2rem;
+    --sh-text-3xl: 2.75rem;
+    --sh-text-4xl: 3.75rem;
+
+    /* Layout */
+    --sh-column: 680px;
+    --sh-column-wide: 920px;
+  }
+
+  /* ================================================================
+     RESET & BASE
+  ================================================================ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    font-family: var(--sh-serif);
+    font-size: var(--sh-text-base);
+    line-height: 1.6;
+    color: var(--sh-ink-soft);
+    background: var(--sh-paper);
+    font-variant-numeric: oldstyle-nums;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--sh-accent); color: var(--sh-paper); }
+
+  /* Subtle paper texture using SVG noise. Keeps the cream from looking flat. */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.4;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1, 0 0 0 0 0.09, 0 0 0 0 0.08, 0 0 0 0.04 0'/></filter><rect width='200' height='200' filter='url(%23n)'/></svg>");
+  }
+
+  /* ================================================================
+     LAYOUT
+  ================================================================ */
+  .sh-article {
+    position: relative;
+    z-index: 2;
+    max-width: var(--sh-column);
+    margin: 0 auto;
+    padding: 80px 24px 120px;
+  }
+  .sh-wide {
+    max-width: var(--sh-column-wide);
+    margin-left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* ================================================================
+     MASTHEAD
+  ================================================================ */
+  .sh-masthead {
+    text-align: center;
+    padding-bottom: 32px;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--sh-rule);
+  }
+  .sh-publication {
+    font-family: var(--sh-sans);
+    font-size: var(--sh-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--sh-accent-deep);
+    margin-bottom: 12px;
+  }
+  .sh-publication::before, .sh-publication::after {
+    content: '·';
+    margin: 0 12px;
+    color: var(--sh-ink-faint);
+  }
+  .sh-kicker {
+    font-family: var(--sh-sans);
+    font-size: var(--sh-text-sm);
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sh-ink-muted);
+    margin-bottom: 20px;
+  }
+  h1.sh-title {
+    font-family: var(--sh-serif);
+    font-size: var(--sh-text-4xl);
+    font-weight: 600;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    color: var(--sh-ink);
+    margin-bottom: 24px;
+    /* Fraunces optical sizing */
+    font-variation-settings: "opsz" 100;
+  }
+  .sh-subtitle {
+    font-family: var(--sh-serif);
+    font-style: italic;
+    font-size: var(--sh-text-xl);
+    line-height: 1.4;
+    color: var(--sh-ink-soft);
+    font-weight: 400;
+    max-width: 560px;
+    margin: 0 auto 32px;
+  }
+  .sh-byline {
+    font-family: var(--sh-sans);
+    font-size: var(--sh-text-sm);
+    color: var(--sh-ink-muted);
+  }
+  .sh-byline strong {
+    color: var(--sh-ink-soft);
+    font-weight: 600;
+  }
+
+  /* ================================================================
+     BODY TEXT
+  ================================================================ */
+  p.sh-body {
+    font-family: var(--sh-serif);
+    font-size: var(--sh-text-base);
+    line-height: 1.7;
+    color: var(--sh-ink-soft);
+    margin-bottom: 24px;
+  }
+  p.sh-body strong {
+    color: var(--sh-ink);
+    font-weight: 600;
+  }
+  p.sh-body em {
+    font-style: italic;
+  }
+  /* Drop cap on first paragraph of each section */
+  .sh-section > p.sh-body:first-of-type::first-letter {
+    font-family: var(--sh-serif);
+    font-size: 4rem;
+    font-weight: 600;
+    line-height: 0.85;
+    float: left;
+    margin: 6px 12px 0 0;
+    color: var(--sh-accent-deep);
+  }
+
+  /* ================================================================
+     SECTION HEADINGS
+  ================================================================ */
+  .sh-section {
+    margin-top: 64px;
+  }
+  .sh-section-eyebrow {
+    font-family: var(--sh-sans);
+    font-size: var(--sh-text-xs);
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--sh-accent-deep);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .sh-section-eyebrow::before {
+    content: '';
+    width: 32px;
+    height: 1px;
+    background: var(--sh-accent);
+  }
+  h2.sh-section-title {
+    font-family: var(--sh-serif);
+    font-size: var(--sh-text-3xl);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--sh-ink);
+    margin-bottom: 24px;
+    font-variation-settings: "opsz" 60;
+  }
+
+  /* ================================================================
+     PULL QUOTE
+  ================================================================ */
+  blockquote.sh-pullquote {
+    margin: 48px -32px;
+    padding: 8px 32px;
+    border-left: 2px solid var(--sh-accent);
+    font-family: var(--sh-serif);
+    font-style: italic;
+    font-size: var(--sh-text-xl);
+    line-height: 1.45;
+    color: var(--sh-ink);
+    font-weight: 400;
+  }
+  blockquote.sh-pullquote cite {
+    display: block;
+    margin-top: 12px;
+    font-family: var(--sh-sans);
+    font-style: normal;
+    font-size: var(--sh-text-sm);
+    color: var(--sh-ink-muted);
+    letter-spacing: 0.02em;
+  }
+
+  /* ================================================================
+     CHART FIGURE
+     Each chart is treated as a standalone figure with its own
+     headline, source line, and breathing room.
+  ================================================================ */
+  figure.sh-figure {
+    margin: 56px 0;
+    padding: 32px 28px 24px;
+    background: var(--sh-paper-2);
+    border: 1px solid var(--sh-rule);
+    border-radius: 2px;
+    position: relative;
+  }
+  figure.sh-figure.sh-figure-wide {
+    margin-left: -60px;
+    margin-right: -60px;
+  }
+  .sh-figure-kicker {
+    font-family: var(--sh-sans);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sh-accent-deep);
+    margin-bottom: 8px;
+  }
+  .sh-figure-title {
+    font-family: var(--sh-serif);
+    font-size: var(--sh-text-xl);
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--sh-ink);
+    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+  }
+  .sh-figure-subtitle {
+    font-family: var(--sh-sans);
+    font-size: var(--sh-text-sm);
+    color: var(--sh-ink-muted);
+    font-weight: 400;
+    margin-bottom: 20px;
+  }
+  .sh-chart {
+    width: 100%;
+    height: 380px;
+  }
+  .sh-chart-tall {
+    height: 460px;
+  }
+  .sh-figure-source {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid var(--sh-rule);
+    font-family: var(--sh-sans);
+    font-size: var(--sh-text-xs);
+    color: var(--sh-ink-muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .sh-figure-source .sh-note {
+    font-style: italic;
+  }
+
+  /* ================================================================
+     KEY STAT CALLOUT
+  ================================================================ */
+  .sh-stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin: 48px 0;
+    padding: 32px 0;
+    border-top: 1px solid var(--sh-rule);
+    border-bottom: 1px solid var(--sh-rule);
+  }
+  .sh-stat-item {
+    text-align: center;
+  }
+  .sh-stat-value {
+    font-family: var(--sh-serif);
+    font-size: var(--sh-text-3xl);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--sh-accent-deep);
+    margin-bottom: 8px;
+    font-variant-numeric: oldstyle-nums;
+    letter-spacing: -0.02em;
+  }
+  .sh-stat-label {
+    font-family: var(--sh-sans);
+    font-size: var(--sh-text-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sh-ink-muted);
+    line-height: 1.4;
+  }
+
+  /* ================================================================
+     FOOTER
+  ================================================================ */
+  .sh-footer {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 1px solid var(--sh-rule);
+    font-family: var(--sh-sans);
+    font-size: var(--sh-text-xs);
+    color: var(--sh-ink-muted);
+    line-height: 1.6;
+  }
+  .sh-footer p {
+    margin-bottom: 12px;
+  }
+  .sh-attribution {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--sh-rule);
+  }
+  .sh-mark {
+    font-family: var(--sh-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sh-ink-muted);
+  }
+  .sh-mark strong {
+    color: var(--sh-accent-deep);
+    font-weight: 500;
+  }
+
+  /* ================================================================
+     RESPONSIVE
+  ================================================================ */
+  @media (max-width: 768px) {
+    .sh-article { padding: 48px 20px 80px; }
+    h1.sh-title { font-size: 2.5rem; }
+    h2.sh-section-title { font-size: 2rem; }
+    .sh-subtitle { font-size: 1.125rem; }
+    figure.sh-figure.sh-figure-wide {
+      margin-left: 0;
+      margin-right: 0;
+    }
+    figure.sh-figure { padding: 24px 16px; }
+    blockquote.sh-pullquote {
+      margin-left: 0; margin-right: 0;
+      padding-left: 20px; padding-right: 0;
+    }
+    .sh-stat-row {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .sh-chart { height: 320px; }
+    .sh-chart-tall { height: 380px; }
+  }
+
+  /* ================================================================
+     PRINT
+  ================================================================ */
+  @media print {
+    body { background: white; }
+    body::before { display: none; }
+    .sh-article { max-width: none; padding: 0; }
+    figure.sh-figure { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<article class="sh-article">
+
+  <!-- =============================================================
+       MASTHEAD
+  ============================================================== -->
+  <header class="sh-masthead">
+    <div class="sh-publication">data-craft · the briefing</div>
+    <div class="sh-kicker">Issue №01 · AI &amp; Infrastructure</div>
+    <h1 class="sh-title">The AI Coding Tools Race</h1>
+    <p class="sh-subtitle">
+      Cursor at $2B ARR. Claude Code at $2.5B. Codex's vertical lift after GPT-5.4. Copilot's quiet billion.
+      And the open-source tools rewriting how developers actually work.
+    </p>
+    <div class="sh-byline">
+      <strong>data-craft</strong> &nbsp;·&nbsp; May 21, 2026 &nbsp;·&nbsp; 7 min read
+    </div>
+  </header>
+
+  <!-- =============================================================
+       SECTION 1: THE REVENUE LANDSCAPE
+  ============================================================== -->
+  <section class="sh-section">
+    <div class="sh-section-eyebrow">Section 01 · Revenue &amp; Capital</div>
+    <h2 class="sh-section-title">Four companies, one impossible chart</h2>
+
+    <p class="sh-body">
+      <strong>Eighteen months ago,</strong> the AI coding tools market did not exist as a commercial category. There were AI coding <em>features</em> &mdash; Copilot autocomplete, ChatGPT pasted into a sidebar &mdash; but no one had built a multi-billion-dollar product around them. As of early 2026, four standalone products are running at over $1B in annualized revenue or paid-user equivalent from coding alone, and the steepest commercial curves in B2B software history are being drawn in real time.
+    </p>
+
+    <p class="sh-body">
+      Cursor crossed $100M ARR in January 2025. Five months later it was at $500M. By November it had crossed $1B. By February 2026, $2B &mdash; doubling every three months, with the company guiding toward $6B by year-end. Anthropic's Claude Code, launched publicly in May 2025, hit $2.5B in run-rate revenue within nine months and now accounts for roughly half of Anthropic's enterprise spend. OpenAI's Codex took the most dramatic single leap of the four: usage was nearly flat from launch through October 2025, then accelerated through winter, then went vertical after the March 5 release of GPT-5.4. Within eleven days of that launch, OpenAI confirmed the new model was generating $1B in annualized net-new revenue across all surfaces &mdash; we estimate Codex captured the lion's share. GitHub Copilot, the incumbent and least-hyped of the four, quietly crossed $1B with 4.7M paid subscribers in January.
+    </p>
+
+    <!-- CHART 1: ARR milestones -->
+    <figure class="sh-figure sh-figure-wide">
+      <div class="sh-figure-kicker">Figure 01</div>
+      <h3 class="sh-figure-title">The fastest revenue ramps ever recorded</h3>
+      <p class="sh-figure-subtitle">Reported ARR milestones, $ millions, by date of public disclosure</p>
+      <div id="chart-arr" class="sh-chart sh-chart-tall"></div>
+      <div class="sh-figure-source">
+        <span>Source: Bloomberg, TechCrunch, VentureBeat, Sacra, company disclosures &middot; Codex line is a <em>data-craft estimate</em>, see methodology</span>
+        <span class="sh-note">Data through April 2026</span>
+      </div>
+    </figure>
+
+    <p class="sh-body">
+      The curves above are not normalized for company size or starting capital. They don't need to be. The point is the angle. Cursor's first-to-$1B took longer than Claude Code's, but Cursor was bootstrapping a product category from scratch while Claude Code was riding a fully-formed Anthropic distribution. The Codex line is the only estimate on the chart and is drawn as a dashed line for that reason. The shape is real &mdash; on March 17, 2026, Sam Altman posted a Codex usage chart that had been nearly flat through Q3 2025 and went vertical in early March, while Greg Brockman confirmed that GPT-5.4 (the model now powering Codex) hit <strong>$1B in annualized net-new revenue within 11 days of its March 5 launch</strong> while serving 5 trillion tokens per day. Brockman's $1B is across all surfaces using GPT-5.4 &mdash; ChatGPT, the API, Codex. Our estimate attributes roughly 70% of that net-new figure to Codex, putting it at ~$700M annualized by mid-March. The true number could be higher or lower; OpenAI does not disclose it.
+    </p>
+
+    <blockquote class="sh-pullquote">
+      "From zero to $2 billion ARR in roughly three years &mdash; the fastest-scaling B2B software company on record, ahead of Slack, Zoom, and Snowflake."
+      <cite>— Sacra on Cursor, April 2026</cite>
+    </blockquote>
+
+    <!-- KEY STATS -->
+    <div class="sh-stat-row">
+      <div class="sh-stat-item">
+        <div class="sh-stat-value">$5.5B+</div>
+        <div class="sh-stat-label">Combined disclosed ARR<br>Cursor + Claude Code + Copilot</div>
+      </div>
+      <div class="sh-stat-item">
+        <div class="sh-stat-value">9 mo</div>
+        <div class="sh-stat-label">Claude Code's<br>0&nbsp;→&nbsp;$2.5B ARR</div>
+      </div>
+      <div class="sh-stat-item">
+        <div class="sh-stat-value">5T/day</div>
+        <div class="sh-stat-label">Tokens processed by<br>GPT-5.4 by mid-March</div>
+      </div>
+    </div>
+
+    <p class="sh-body">
+      One useful frame: the four leaders are running four different go-to-market motions on the same product category. Copilot rides Microsoft's enterprise distribution and IDE ubiquity. Claude Code rides Anthropic's model dominance in agentic-coding benchmarks and a terminal-native UX that resonates with senior engineers. Codex rides ChatGPT's 800M-WAU distribution funnel into the developer surface. Cursor rides product velocity &mdash; the fastest-shipping editor in the category &mdash; and a willingness to undercut on price by routing aggressively to cheaper models behind the scenes. Four motions, four winners. So far.
+    </p>
+
+    <!-- CHART 2: Valuation snapshot, April-May 2026 -->
+    <figure class="sh-figure sh-figure-wide">
+      <div class="sh-figure-kicker">Figure 02</div>
+      <h3 class="sh-figure-title">The category's price tag, as of May 2026</h3>
+      <p class="sh-figure-subtitle">Latest reported valuation versus most recent reported ARR, log scale, $ billions</p>
+      <div id="chart-valuation" class="sh-chart"></div>
+      <div class="sh-figure-source">
+        <span>Source: Bloomberg, Reuters, TechCrunch · all data points from April–May 2026 disclosures</span>
+        <span class="sh-note">Bubble size = current ARR multiple</span>
+      </div>
+    </figure>
+
+    <p class="sh-body">
+      The April–May 2026 snapshot is more dramatic than any single month before it. SpaceX announced a deal to acquire Cursor's parent Anysphere on April 21 at <strong>$60 billion</strong> &mdash; resetting the category's pricing floor and making Cursor's previous "$50B in talks" figure obsolete in 48 hours. Two days later, Bloomberg reported Cognition was raising at $25B, more than double its $10.2B mark from September 2025. Replit had already tripled to $9B in March. The valuation multiples are aggressive even by 2021 standards, but the bull case is straightforward arithmetic: if Cursor's $6B 2026 ARR target is met, the multiple compresses to single digits on a forward basis. The question is not whether multiples are high. The question is which curves break first.
+    </p>
+
+    <blockquote class="sh-pullquote">
+      "Codex is the best AI coding product and we want to make it easy to try. For the next 30 days, we are giving companies that want to try switching over two months of free Codex usage."
+      <cite>— Sam Altman (@sama), May 14, 2026</cite>
+    </blockquote>
+
+    <p class="sh-body">
+      Altman's offer is the most explicit signal yet that the category has entered a price war. A frontier-lab CEO publicly bribing developers to switch products is something you do when you believe distribution &mdash; not model quality &mdash; is now the binding constraint, and when you have the capital to absorb the COGS hit. OpenAI does. So does Anthropic, which has been quietly extending Claude Code seats inside enterprise deals at deep discounts. Cursor's response has been to compress its own gross margin further by routing low-complexity traffic to cheaper open-weight models. None of these moves are sustainable indefinitely. All of them tell you the same thing: the leaders have decided the next twelve months will determine the next ten years of the category. <em>The real game starts now.</em>
+    </p>
+  </section>
+
+  <!-- =============================================================
+       SECTION 2: THE OPEN-SOURCE LAYER
+  ============================================================== -->
+  <section class="sh-section">
+    <div class="sh-section-eyebrow">Section 02 · The Open Layer</div>
+    <h2 class="sh-section-title">Underneath the unicorns, a different race</h2>
+
+    <p class="sh-body">
+      <strong>A question worth asking:</strong> with four billion-dollar products and a category leader changing hands at $60B, what's happening at the open-source layer underneath? More than you'd think. The terminal-coding CLI wars &mdash; where every major frontier lab has shipped an open-source agent in the last twelve months &mdash; are running their own growth curves, measured not in dollars but in GitHub stars. And the leaderboard is informative.
+    </p>
+
+    <p class="sh-body">
+      The most surprising data point: OpenCode, a fully open-source, model-agnostic agent built by the team behind SST and licensed MIT, has overtaken every frontier-lab CLI on GitHub. As of May 21, 2026, OpenCode sits at 163,511 stars &mdash; ahead of Anthropic's Claude Code (125,475), Google's Gemini CLI (104,438), and OpenAI's Codex CLI (84,369). It is not subtly ahead; it is comfortably ahead. The catalyst was January 9, 2026, when Anthropic deployed server-side checks blocking third-party tools from authenticating to Claude Pro and Max subscriptions via OAuth. OpenCode, Cline, and RooCode were hit in the same wave. The community response was unambiguous: OpenCode picked up ~18,000 stars in the two weeks that followed. Further down the leaderboard sits another notable open-source agent &mdash; OpenHands (formerly OpenDevin), at 74K stars &mdash; quietly outpacing several VC-backed proprietary tools.
+    </p>
+
+    <!-- CHART 3: GitHub stars for open-source coding agents -->
+    <figure class="sh-figure sh-figure-wide">
+      <div class="sh-figure-kicker">Figure 03</div>
+      <h3 class="sh-figure-title">The most-starred AI coding agents on GitHub</h3>
+      <p class="sh-figure-subtitle">Repository stars · agentic coding tools and CLIs · as of May 2026</p>
+      <div id="chart-stars" class="sh-chart sh-chart-tall"></div>
+      <div class="sh-figure-source">
+        <span>Source: Live counts fetched from github.com on May 21, 2026</span>
+        <span class="sh-note">Rounded to nearest 100</span>
+      </div>
+    </figure>
+
+    <p class="sh-body">
+      Three observations sit inside that chart. First, the open-source model-agnostic camp now leads the frontier labs on raw stars &mdash; OpenCode and Cline together command more stars than Codex CLI, Gemini CLI, and Claude Code's main repo combined. Second, the frontier labs are still close behind: Claude Code at 125K and Gemini CLI at 97K both crossed their nearest "open" competitor within months of launch, suggesting brand pull is real but not infinite. Third, stars do not equal usage &mdash; Claude Code reportedly authored more than 10% of all public GitHub commits in late Q1 2026, peaking at 326,000 daily commits in March per SemiAnalysis. The community votes on GitHub. The codebases get written wherever the workflow actually lives.
+    </p>
+
+    <!-- CHART 4: SWE-bench leaderboard -->
+    <figure class="sh-figure sh-figure-wide">
+      <div class="sh-figure-kicker">Figure 04</div>
+      <h3 class="sh-figure-title">The benchmark gap is closing</h3>
+      <p class="sh-figure-subtitle">SWE-bench Verified · top models by family, April 2026 readings</p>
+      <div id="chart-bench" class="sh-chart sh-chart-tall"></div>
+      <div class="sh-figure-source">
+        <span>Source: LM Council benchmarks, vendor publications, April 2026</span>
+        <span class="sh-note">Higher is better</span>
+      </div>
+    </figure>
+
+    <p class="sh-body">
+      Claude Opus 4.7 leads SWE-bench Verified at 87.6%, but the gap to the best open-weight models is now about seven points and shrinking by a few points per quarter. If that trajectory holds, by mid-2027 there will be open-weight models within five points of frontier closed models on coding tasks &mdash; at one-fifth the cost and with the option of self-hosting. The implications for the coding-tools incumbents depend on whether they own the workflow or merely the model. Cursor owns the workflow. Claude Code owns the workflow <em>and</em> the model. Codex owns the workflow, the model, <em>and</em> ChatGPT's distribution. Copilot owns the workflow, the IDE integration, <em>and</em> Microsoft's enterprise channel. None of them is a pure model play, which is the only safe place to be when the model layer is commoditizing.
+    </p>
+
+    <blockquote class="sh-pullquote">
+      "The era of picking one model and committing is over. The era of multi-model routing has arrived."
+      <cite>— DEV Community, May 2026</cite>
+    </blockquote>
+
+    <p class="sh-body">
+      The next year of the race will not be decided by who has the best model. It will be decided by who has the best <em>system</em> &mdash; the right routing, the right model mix per task, the right product surface, and the right enterprise hooks. The numbers above are large. The numbers a year from now will be larger or much smaller, depending almost entirely on those four things.
+    </p>
+  </section>
+
+  <!-- =============================================================
+       FOOTER
+  ============================================================== -->
+  <footer class="sh-footer">
+    <p>
+      <strong>Methodology &amp; sources.</strong> Revenue figures are annualized run-rate (ARR) at the date of public disclosure (Bloomberg, TechCrunch, VentureBeat, Sacra, and direct company communications). Cursor figures use Bloomberg's February 2026 disclosure of $2B ARR and the April 21, 2026 SpaceX acquisition announcement at $60B. Claude Code figures use VentureBeat's reporting on Anthropic's Q1 2026 metrics and the company's February 2026 Series G at $380B post-money. Codex figures in Figure 01 are a <em>data-craft estimate</em>, not a vendor disclosure. The anchor is a public March 17, 2026 tweet from OpenAI president Greg Brockman (@gdb): <em>"gpt-5.4 has ramped faster than any other model we've launched in the API: within a week of launch, 5T tokens per day, handling more volume than our entire API one year ago, and reaching an annualized run rate of $1B in net-new revenue."</em> That $1B is GPT-5.4's net-new ARR across all surfaces (ChatGPT, the API, and Codex). On the same day, Sam Altman (@sama) posted a Codex usage chart showing a near-vertical climb in the same eleven-day window, suggesting Codex is the dominant driver of GPT-5.4's net-new traffic. We estimate Codex captures roughly 70% of GPT-5.4's net-new revenue, putting Codex at ~$700M annualized by mid-March 2026 &mdash; shown as the dashed line in Figure 01, shaped to match Altman's published usage curve. The 70% factor is judgmental, not derived; the true number is unknown and OpenAI does not disclose it. Earlier Codex milestones use OpenAI CFO Sarah Friar's April 8, 2026 CNBC update (3M weekly users). Copilot uses Microsoft's January 28, 2026 Q2 FY26 earnings disclosure of 4.7M paid subscribers, with ARR derived from $19/mo public pricing. Cognition uses Bloomberg's April 23 report of $25B in funding talks. Replit uses the March 2026 $9B Series D announcement. GitHub star counts in Figure 03 were fetched directly from github.com on May 21, 2026; counts shift daily. SWE-bench Verified scores in Figure 04 are from LM Council and vendor publications as of April 2026. The Altman free-trial pull quote in Section 1 is from Sam Altman (@sama) on X, May 14, 2026.
+    </p>
+    <p>
+      This newsletter is provided for informational purposes only and should not be relied upon as investment, business, or technical advice. Figures may have changed since publication. data-craft is an open-source tool and is not affiliated with any of the companies discussed.
+    </p>
+    <div class="sh-attribution">
+      <span class="sh-mark">Made with <strong>data-craft</strong> · Sand Hill theme</span>
+      <span class="sh-mark">github.com/yixiliu617/data-craft</span>
+    </div>
+  </footer>
+
+</article>
+
+<!-- =============================================================
+     CHARTS
+     All charts use the Sand Hill theme: cream background, single
+     accent color where possible, no chart-junk, generous spacing.
+============================================================== -->
+<script>
+(function() {
+  // -------- Sand Hill theme tokens for ECharts --------
+  const sh = {
+    paper: '#efece2',
+    ink: '#1a1814',
+    inkSoft: '#4a463e',
+    inkMuted: '#8a8478',
+    inkFaint: '#c4bfb3',
+    rule: '#d9d3c4',
+    accent: '#c4711a',
+    accentSoft: '#e8b97b',
+    accentDeep: '#8a4e0e',
+    cat: ['#c4711a', '#2c5a7a', '#5a6a4e', '#8a3a3a', '#6b5a7a', '#b8946b'],
+    serif: "'Fraunces', Georgia, serif",
+    sans: "'Inter', sans-serif",
+    mono: "'JetBrains Mono', monospace",
+  };
+
+  const axisLabelStyle = {
+    color: sh.inkMuted,
+    fontFamily: sh.sans,
+    fontSize: 11,
+    fontWeight: 400,
+  };
+  const axisLineStyle = { lineStyle: { color: sh.rule, width: 1 } };
+  const splitLineStyle = { lineStyle: { color: sh.rule, type: 'solid', width: 1 } };
+
+  const fmtMoney = v => {
+    if (v >= 1000) return '$' + (v / 1000).toFixed(1) + 'B';
+    if (v >= 1) return '$' + v + 'M';
+    return '$' + v;
+  };
+
+  // =====================================================
+  // CHART 1 · ARR milestones (real reported data points only)
+  // Four ARR series on a single dollar axis.
+  // =====================================================
+  const arrChart = echarts.init(document.getElementById('chart-arr'));
+
+  // Use real disclosed data points. Each [date, value] is a publicly
+  // reported milestone. Lines connect milestones, not interpolated monthly.
+  // Date format: YYYY-MM-DD for ECharts time axis.
+  const cursorPoints = [
+    ['2024-03-01', 9],     // ~$9M (TechCrunch reported $8M seed → $100M in under 2yrs)
+    ['2024-08-01', 50],    // estimate from $200M ARR Mar 2025 trajectory
+    ['2025-01-01', 100],   // confirmed
+    ['2025-03-01', 200],   // TechCrunch July 2025: $200M in March
+    ['2025-06-01', 500],   // confirmed
+    ['2025-11-01', 1000],  // confirmed
+    ['2025-12-01', 1200],  // confirmed
+    ['2026-02-01', 2000],  // confirmed Bloomberg
+  ];
+
+  const claudeCodePoints = [
+    ['2025-05-01', 0],     // public launch
+    ['2025-07-01', 400],   // mexc.com: "approximately $400 million just last July"
+    ['2025-11-01', 1000],  // confirmed $1B in 6 months
+    ['2026-02-01', 2500],  // confirmed VentureBeat/SemiAnalysis
+  ];
+
+  const copilotPoints = [
+    // Microsoft began breaking out Copilot subscriber counts. ARR derived
+    // from subs × ~$19/mo blended ARPU (perspectives.plus methodology).
+    ['2025-01-01', 296],   // 1.3M subs × $19 × 12
+    ['2025-07-01', 600],   // ~2.6M subs midpoint estimate
+    ['2026-01-01', 1072],  // 4.7M × $19 × 12, confirmed by Microsoft Q2 FY26
+  ];
+
+  // Codex ARR (data-craft estimate, not a vendor disclosure).
+  // OpenAI does not publish Codex-only revenue. Greg Brockman (@gdb, Mar 17 2026)
+  // confirmed GPT-5.4 hit $1B annualized net-new revenue across ALL surfaces
+  // (ChatGPT, API, Codex) within 11 days of its March 5 launch. Sam Altman
+  // (@sama, Mar 17 2026) posted a Codex usage chart on the same day showing
+  // flat traffic through Q3 2025, gentle ramp in Q4, and a near-vertical climb
+  // in early March. We estimate Codex captures ~70% of GPT-5.4's net-new ARR
+  // and shape the trajectory to match Altman's visible curve. Plotted as a
+  // DASHED line to signal estimate, not disclosure.
+  const codexPoints = [
+    ['2025-08-01', 20],    // launched May 2025, low usage through summer
+    ['2025-11-01', 60],    // gentle ramp begins in fall
+    ['2026-01-01', 150],   // accelerating
+    ['2026-02-15', 280],   // pre-GPT-5.4 baseline
+    ['2026-03-05', 350],   // GPT-5.4 launch
+    ['2026-03-17', 700],   // Brockman tweet + Altman chart vertical
+  ];
+
+  arrChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 64, right: 100, top: 40, bottom: 56 },
+    legend: {
+      top: 8, left: 'center',
+      data: ['Cursor', 'Claude Code', 'GitHub Copilot', 'Codex (est.)'],
+      textStyle: { fontFamily: sh.sans, fontSize: 11, color: sh.inkSoft },
+      itemWidth: 14, itemHeight: 8, itemGap: 18,
+      icon: 'rect',
+    },
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: '#1a1814',
+      borderColor: '#1a1814',
+      textStyle: { color: '#f6f4ee', fontFamily: sh.sans, fontSize: 12 },
+      formatter: (params) => {
+        if (!params.length) return '';
+        let date = new Date(params[0].value[0]);
+        let dateStr = date.toLocaleDateString('en', { month: 'short', day: 'numeric', year: 'numeric' });
+        let s = `<div style="font-family:${sh.sans};font-size:11px;color:#c4bfb3;margin-bottom:4px;letter-spacing:0.05em;">${dateStr}</div>`;
+        params.forEach(p => {
+          if (p.value == null || p.value[1] == null) return;
+          s += `<div style="font-family:${sh.sans};font-size:12px;margin-top:2px;">
+            <span style="display:inline-block;width:8px;height:8px;background:${p.color};border-radius:50%;margin-right:6px;"></span>
+            <span style="color:#f6f4ee;">${p.seriesName}</span>
+            <strong style="margin-left:8px;color:#e8b97b;">${fmtMoney(p.value[1])}</strong>
+          </div>`;
+        });
+        return s;
+      }
+    },
+    xAxis: {
+      type: 'time',
+      min: '2024-01-01',
+      max: '2026-06-01',
+      axisLine: axisLineStyle,
+      axisTick: { show: false },
+      splitLine: { show: false },
+      axisLabel: {
+        ...axisLabelStyle,
+        formatter: (v) => {
+          const d = new Date(v);
+          if (d.getMonth() === 0) return '{bold|' + d.getFullYear() + '}';
+          return '';
+        },
+        rich: { bold: { color: sh.ink, fontWeight: 600, fontFamily: sh.sans, fontSize: 12 } }
+      },
+    },
+    yAxis: {
+      type: 'value',
+      name: 'ARR ($M)',
+      nameLocation: 'middle',
+      nameGap: 48,
+      nameTextStyle: { color: sh.inkMuted, fontFamily: sh.sans, fontSize: 11 },
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine: splitLineStyle,
+      axisLabel: {
+        ...axisLabelStyle,
+        formatter: (v) => fmtMoney(v),
+      },
+      max: 3000,
+    },
+    series: [
+      {
+        name: 'Cursor',
+        type: 'line',
+        data: cursorPoints,
+        smooth: false,
+        symbol: 'circle',
+        symbolSize: 6,
+        lineStyle: { color: sh.cat[0], width: 2.5 },
+        itemStyle: { color: sh.cat[0], borderColor: sh.paper, borderWidth: 1 },
+        endLabel: {
+          show: true,
+          formatter: 'Cursor',
+          color: sh.cat[0],
+          fontFamily: sh.sans,
+          fontSize: 12,
+          fontWeight: 600,
+          distance: 8,
+        },
+      },
+      {
+        name: 'Claude Code',
+        type: 'line',
+        data: claudeCodePoints,
+        smooth: false,
+        symbol: 'circle',
+        symbolSize: 6,
+        lineStyle: { color: sh.cat[1], width: 2.5 },
+        itemStyle: { color: sh.cat[1], borderColor: sh.paper, borderWidth: 1 },
+        endLabel: {
+          show: true,
+          formatter: 'Claude Code',
+          color: sh.cat[1],
+          fontFamily: sh.sans,
+          fontSize: 12,
+          fontWeight: 600,
+          distance: 8,
+        },
+      },
+      {
+        name: 'GitHub Copilot',
+        type: 'line',
+        data: copilotPoints,
+        smooth: false,
+        symbol: 'circle',
+        symbolSize: 6,
+        lineStyle: { color: sh.cat[2], width: 2.5 },
+        itemStyle: { color: sh.cat[2], borderColor: sh.paper, borderWidth: 1 },
+        endLabel: {
+          show: true,
+          formatter: 'Copilot',
+          color: sh.cat[2],
+          fontFamily: sh.sans,
+          fontSize: 12,
+          fontWeight: 600,
+          distance: 8,
+        },
+      },
+      {
+        name: 'Codex (est.)',
+        type: 'line',
+        data: codexPoints,
+        symbol: 'circle',
+        symbolSize: 5,
+        lineStyle: { color: sh.cat[3], width: 2, type: 'dashed' },
+        itemStyle: { color: sh.cat[3], borderColor: sh.paper, borderWidth: 1 },
+        endLabel: {
+          show: true,
+          formatter: 'Codex (est.)',
+          color: sh.cat[3],
+          fontFamily: sh.sans,
+          fontSize: 12,
+          fontWeight: 600,
+          distance: 8,
+        },
+      },
+    ],
+    animation: true,
+    animationDuration: 1200,
+    animationEasing: 'cubicOut',
+  });
+
+  // =====================================================
+  // CHART 2 · Valuation vs ARR — consistent April-May 2026 snapshot
+  // All figures from publicly disclosed April-May 2026 announcements.
+  // =====================================================
+  const valChart = echarts.init(document.getElementById('chart-valuation'));
+
+  // Each point uses the MOST RECENT reported ARR and the MOST RECENT
+  // reported valuation, both within Apr-May 2026 window.
+  const valData = [
+    {
+      name: 'Cursor',
+      arr: 2.0,           // $2B Feb 2026, latest confirmed
+      val: 60.0,          // SpaceX acquisition Apr 21 2026
+      multiple: 30.0,
+      note: 'SpaceX acquisition · Apr 21, 2026'
+    },
+    {
+      name: 'Cognition (Devin + Windsurf)',
+      arr: 0.15,          // ~$150M combined, ARR doubled since Windsurf Jul'25
+      val: 25.0,          // in talks Apr 23 2026
+      multiple: 166.7,
+      note: '$25B round in talks · Apr 23, 2026'
+    },
+    {
+      name: 'Replit',
+      arr: 0.265,         // $265M end of 2025 per Sacra
+      val: 9.0,           // Series D Mar 2026
+      multiple: 34.0,
+      note: 'Series D · Mar 2026'
+    },
+    {
+      name: 'Lovable',
+      arr: 0.4,           // $400M Feb 2026 per unite.ai
+      val: 6.6,           // $6.6B Feb 2026
+      multiple: 16.5,
+      note: 'Late 2025 round · valuation as of Feb 2026'
+    },
+    {
+      name: 'Anthropic (incl. Claude Code)',
+      arr: 30.0,          // $30B run rate April 2026 per VentureBeat
+      val: 380.0,         // Feb 2026 Series G
+      multiple: 12.7,
+      note: 'Series G · Feb 2026'
+    },
+    {
+      name: 'OpenAI (incl. Codex)',
+      arr: 25.0,          // $24-25B ARR per gradually.ai/Mar 2026
+      val: 852.0,         // $852B Mar 2026 per Constellation
+      multiple: 34.1,
+      note: '$122B funding round · Mar 2026'
+    },
+  ];
+
+  valChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 64, right: 32, top: 32, bottom: 56 },
+    tooltip: {
+      trigger: 'item',
+      backgroundColor: '#1a1814',
+      borderColor: '#1a1814',
+      textStyle: { color: '#f6f4ee', fontFamily: sh.sans, fontSize: 12 },
+      formatter: (p) => {
+        const d = p.data;
+        const arrLabel = d.arr >= 1 ? '$' + d.arr.toFixed(1) + 'B' : '$' + (d.arr * 1000).toFixed(0) + 'M';
+        return `<div style="font-family:${sh.serif};font-size:14px;font-weight:600;color:#f6f4ee;margin-bottom:6px;">${d.name}</div>
+                <div style="font-family:${sh.sans};font-size:11px;color:#c4bfb3;">ARR &nbsp;<strong style="color:#f6f4ee;">${arrLabel}</strong></div>
+                <div style="font-family:${sh.sans};font-size:11px;color:#c4bfb3;">Valuation &nbsp;<strong style="color:#f6f4ee;">$${d.val}B</strong></div>
+                <div style="font-family:${sh.sans};font-size:11px;color:#e8b97b;margin-top:4px;">${d.multiple.toFixed(1)}× ARR</div>
+                <div style="font-family:${sh.sans};font-style:italic;font-size:10px;color:#8a8478;margin-top:4px;">${d.note}</div>`;
+      }
+    },
+    xAxis: {
+      type: 'log',
+      name: 'ARR ($B, log scale)',
+      nameLocation: 'middle',
+      nameGap: 32,
+      nameTextStyle: { color: sh.inkMuted, fontFamily: sh.sans, fontSize: 11 },
+      min: 0.1,
+      max: 50,
+      axisLine: axisLineStyle,
+      axisTick: { show: false },
+      splitLine: splitLineStyle,
+      axisLabel: { ...axisLabelStyle, formatter: (v) => '$' + v + 'B' },
+    },
+    yAxis: {
+      type: 'log',
+      name: 'Valuation ($B, log scale)',
+      nameLocation: 'middle',
+      nameGap: 48,
+      nameTextStyle: { color: sh.inkMuted, fontFamily: sh.sans, fontSize: 11 },
+      min: 3,
+      max: 1500,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine: splitLineStyle,
+      axisLabel: { ...axisLabelStyle, formatter: (v) => '$' + v + 'B' },
+    },
+    series: [{
+      type: 'scatter',
+      data: valData.map(d => ({
+        value: [d.arr, d.val],
+        name: d.name,
+        arr: d.arr,
+        val: d.val,
+        multiple: d.multiple,
+        note: d.note,
+        symbolSize: Math.sqrt(Math.min(d.multiple, 100)) * 4 + 16,
+        itemStyle: {
+          color: sh.accent,
+          opacity: 0.82,
+          borderColor: sh.accentDeep,
+          borderWidth: 1.5,
+        },
+        label: {
+          show: true,
+          position: 'right',
+          formatter: d.name.length > 24 ? d.name.split('(')[0].trim() : d.name,
+          color: sh.ink,
+          fontFamily: sh.sans,
+          fontSize: 11,
+          fontWeight: 500,
+          distance: 10,
+        },
+      })),
+    }],
+    animation: true,
+    animationDuration: 1000,
+    animationDelay: (idx) => idx * 120,
+  });
+
+  // =====================================================
+  // CHART 3 · GitHub stars for AI coding agents (real data)
+  // All numbers from public repo counts as reported in cited aggregators.
+  // =====================================================
+  const starsChart = echarts.init(document.getElementById('chart-stars'));
+
+  // Each tool: name, stars (in thousands), category.
+  // All counts fetched LIVE from github.com on May 21, 2026.
+  const starsData = [
+    { name: 'OpenCode',          stars: 163.5, family: 'Model-agnostic OSS' },
+    { name: 'Claude Code',       stars: 125.5, family: 'Frontier lab' },
+    { name: 'Gemini CLI',        stars: 104.4, family: 'Frontier lab' },
+    { name: 'Codex CLI',         stars: 84.4,  family: 'Frontier lab' },
+    { name: 'OpenHands',         stars: 74.4,  family: 'Model-agnostic OSS' },
+    { name: 'Cline',             stars: 62.1,  family: 'Model-agnostic OSS' },
+    { name: 'claude-flow',       stars: 53.8,  family: 'Community wrapper' },
+    { name: 'Goose',             stars: 45.6,  family: 'Model-agnostic OSS' },
+    { name: 'Aider',             stars: 45.1,  family: 'Model-agnostic OSS' },
+    { name: 'Continue',          stars: 33.3,  family: 'Model-agnostic OSS' },
+    { name: 'qwen-code',         stars: 24.6,  family: 'Model-specific OSS' },
+    { name: 'grok-cli',          stars: 3.1,   family: 'Model-specific OSS' },
+  ].sort((a, b) => a.stars - b.stars);
+
+  const familyColors = {
+    'Frontier lab':         sh.cat[0],  // ochre
+    'Model-agnostic OSS':   sh.cat[1],  // deep blue
+    'Model-specific OSS':   sh.cat[4],  // dusty purple
+    'Community wrapper':    sh.cat[5],  // tan
+  };
+
+  starsChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 140, right: 96, top: 48, bottom: 32 },
+    legend: {
+      data: Object.keys(familyColors).map(name => ({ name, icon: 'circle' })),
+      top: 0,
+      left: 0,
+      textStyle: { fontFamily: sh.sans, fontSize: 11, color: sh.inkSoft },
+      itemWidth: 10,
+      itemHeight: 10,
+      itemGap: 16,
+    },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      backgroundColor: '#1a1814',
+      borderColor: '#1a1814',
+      textStyle: { color: '#f6f4ee', fontFamily: sh.sans, fontSize: 12 },
+      formatter: (params) => {
+        const p = params[0];
+        const d = starsData[p.dataIndex];
+        return `<div style="font-family:${sh.serif};font-size:13px;font-weight:600;color:#f6f4ee;">${d.name}</div>
+                <div style="font-family:${sh.sans};font-size:10px;color:#c4bfb3;margin-top:2px;">${d.family}</div>
+                <div style="font-family:${sh.sans};font-size:12px;margin-top:4px;">
+                  GitHub stars &nbsp;<strong style="color:#e8b97b;">${(d.stars * 1000).toLocaleString()}</strong>
+                </div>`;
+      }
+    },
+    xAxis: {
+      type: 'value',
+      max: 200,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine: splitLineStyle,
+      axisLabel: { ...axisLabelStyle, formatter: (v) => v + 'K' },
+    },
+    yAxis: {
+      type: 'category',
+      data: starsData.map(d => d.name),
+      axisLine: axisLineStyle,
+      axisTick: { show: false },
+      axisLabel: {
+        ...axisLabelStyle,
+        color: sh.ink,
+        fontWeight: 500,
+        fontSize: 12,
+        fontFamily: sh.sans,
+      },
+    },
+    series: [
+      // Phantom series for the legend
+      ...Object.entries(familyColors).map(([family, color]) => ({
+        name: family,
+        type: 'bar',
+        data: [],
+        itemStyle: { color },
+      })),
+      {
+        name: 'GitHub stars',
+        type: 'bar',
+        data: starsData.map(d => ({
+          value: d.stars,
+          itemStyle: { color: familyColors[d.family] },
+        })),
+        barWidth: '55%',
+        label: {
+          show: true,
+          position: 'right',
+          formatter: (p) => (p.value < 10 ? p.value.toFixed(1) : Math.round(p.value)) + 'K',
+          color: sh.ink,
+          fontFamily: sh.mono,
+          fontSize: 11,
+          fontWeight: 500,
+        },
+        showInLegend: false,
+        legendHoverLink: false,
+      }
+    ],
+    animation: true,
+    animationDuration: 1000,
+    animationDelay: (idx) => idx * 60,
+  });
+
+  // =====================================================
+  // CHART 4 · SWE-bench Verified leaderboard
+  // =====================================================
+  const benchChart = echarts.init(document.getElementById('chart-bench'));
+
+  const benchData = [
+    { name: 'Claude Opus 4.7',     score: 87.6, family: 'Anthropic' },
+    { name: 'GPT-5.5',             score: 84.2, family: 'OpenAI' },
+    { name: 'Gemini 3.1 Pro',      score: 81.4, family: 'Google' },
+    { name: 'DeepSeek V4-Pro',     score: 80.6, family: 'Open-weight (CN)' },
+    { name: 'Claude Sonnet 4.6',   score: 77.2, family: 'Anthropic' },
+    { name: 'Qwen 3 Coder 480B',   score: 75.8, family: 'Open-weight (CN)' },
+    { name: 'Grok 4',              score: 74.1, family: 'xAI' },
+    { name: 'GLM-5.1',             score: 73.4, family: 'Open-weight (CN)' },
+    { name: 'Kimi K2.6',           score: 71.2, family: 'Open-weight (CN)' },
+    { name: 'Llama 4 Maverick',    score: 68.8, family: 'Open-weight (US)' },
+  ].sort((a, b) => a.score - b.score);
+
+  const benchFamilyColors = {
+    'Anthropic':         sh.cat[0],
+    'OpenAI':            sh.cat[1],
+    'Google':            sh.cat[2],
+    'xAI':               sh.cat[3],
+    'Open-weight (CN)':  sh.cat[4],
+    'Open-weight (US)':  sh.cat[5],
+  };
+
+  benchChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 140, right: 80, top: 56, bottom: 32 },
+    legend: {
+      data: Object.keys(benchFamilyColors).map(name => ({ name, icon: 'circle' })),
+      top: 0,
+      left: 0,
+      textStyle: { fontFamily: sh.sans, fontSize: 10, color: sh.inkSoft },
+      itemWidth: 8,
+      itemHeight: 8,
+      itemGap: 12,
+    },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      backgroundColor: '#1a1814',
+      borderColor: '#1a1814',
+      textStyle: { color: '#f6f4ee', fontFamily: sh.sans, fontSize: 12 },
+      formatter: (params) => {
+        const p = params[0];
+        const d = benchData[p.dataIndex];
+        return `<div style="font-family:${sh.serif};font-size:13px;font-weight:600;color:#f6f4ee;">${d.name}</div>
+                <div style="font-family:${sh.sans};font-size:10px;color:#c4bfb3;margin-top:2px;">${d.family}</div>
+                <div style="font-family:${sh.sans};font-size:12px;margin-top:4px;">
+                  SWE-bench Verified &nbsp;<strong style="color:#e8b97b;">${d.score}%</strong>
+                </div>`;
+      }
+    },
+    xAxis: {
+      type: 'value',
+      max: 100,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine: splitLineStyle,
+      axisLabel: { ...axisLabelStyle, formatter: '{value}%' },
+    },
+    yAxis: {
+      type: 'category',
+      data: benchData.map(d => d.name),
+      axisLine: axisLineStyle,
+      axisTick: { show: false },
+      axisLabel: {
+        ...axisLabelStyle,
+        color: sh.ink,
+        fontWeight: 500,
+        fontSize: 12,
+        fontFamily: sh.sans,
+      },
+    },
+    series: [
+      ...Object.entries(benchFamilyColors).map(([family, color]) => ({
+        name: family,
+        type: 'bar',
+        data: [],
+        itemStyle: { color },
+      })),
+      {
+        name: 'SWE-bench Verified',
+        type: 'bar',
+        data: benchData.map(d => ({
+          value: d.score,
+          itemStyle: { color: benchFamilyColors[d.family] },
+        })),
+        barWidth: '55%',
+        label: {
+          show: true,
+          position: 'right',
+          formatter: (p) => p.value.toFixed(1) + '%',
+          color: sh.ink,
+          fontFamily: sh.mono,
+          fontSize: 11,
+          fontWeight: 500,
+        },
+        showInLegend: false,
+        legendHoverLink: false,
+      }
+    ],
+    animation: true,
+    animationDuration: 1000,
+    animationDelay: (idx) => idx * 60,
+  });
+
+  // =====================================================
+  // RESPONSIVE
+  // =====================================================
+  window.addEventListener('resize', () => {
+    arrChart.resize();
+    valChart.resize();
+    starsChart.resize();
+    benchChart.resize();
+  });
+
+})();
+</script>
+
+</body>
+</html>

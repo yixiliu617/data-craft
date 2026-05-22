@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Briefing №04: AI Music Wars · data-craft</title>
+
+<!--
+  data-craft · Helvetica Riot theme · v1 golden example #4
+  Topic: The AI Music Wars (May 2026)
+  Style reference: Bauhaus posters · Swiss design · Memphis Group
+  Strict primary palette · giant Helvetica · geometric shapes as data
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+
+<style>
+  /* ================================================================
+     HELVETICA RIOT THEME · DESIGN TOKENS
+     Bauhaus primaries + Swiss-design grid + a bit of Memphis attitude.
+  ================================================================ */
+  :root {
+    /* The strict primary palette */
+    --hr-paper: #f5f1e8;        /* warm off-white background */
+    --hr-ink: #0a0a0a;           /* near-black for type and rules */
+    --hr-red: #e63946;           /* primary red */
+    --hr-yellow: #ffd60a;        /* primary yellow */
+    --hr-blue: #1d3557;          /* primary blue (deep navy-blue) */
+    --hr-blue-bright: #2a6df4;   /* electric blue for variety */
+    --hr-ink-soft: #2c2c2c;
+    --hr-ink-muted: #6b6b6b;
+    --hr-line: #d4cfc1;          /* dividing rules */
+    --hr-paper-2: #ebe6d8;       /* slightly darker surface */
+
+    /* Typography */
+    --hr-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --hr-mono: 'JetBrains Mono', monospace;
+
+    /* Layout */
+    --hr-page-max: 1280px;
+    --hr-gutter: 32px;
+  }
+
+  /* ================================================================
+     RESET & BASE
+  ================================================================ */
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    font-family: var(--hr-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    color: var(--hr-ink);
+    background: var(--hr-paper);
+    font-feature-settings: "ss01", "cv11";
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--hr-yellow); color: var(--hr-ink); }
+
+  /* ================================================================
+     LAYOUT
+  ================================================================ */
+  .hr-page {
+    position: relative;
+    max-width: var(--hr-page-max);
+    margin: 0 auto;
+    padding: 32px var(--hr-gutter) 80px;
+  }
+
+  /* ================================================================
+     MASTHEAD — Swiss-style top bar with rule + brand
+  ================================================================ */
+  .hr-masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0 16px;
+    border-bottom: 3px solid var(--hr-ink);
+    margin-bottom: 32px;
+  }
+  .hr-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--hr-mono);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--hr-ink);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .hr-brand-shape {
+    width: 14px; height: 14px;
+    background: var(--hr-red);
+    border-radius: 50%;
+  }
+  .hr-meta {
+    display: flex;
+    gap: 24px;
+    font-family: var(--hr-mono);
+    font-size: 11px;
+    color: var(--hr-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .hr-meta strong {
+    color: var(--hr-ink);
+    margin-left: 6px;
+    font-weight: 600;
+  }
+
+  /* ================================================================
+     HERO — giant headline with rotated number + geometric decor
+  ================================================================ */
+  .hr-hero {
+    position: relative;
+    padding: 48px 0 56px;
+    margin-bottom: 48px;
+    border-bottom: 3px solid var(--hr-ink);
+  }
+  .hr-hero-issue {
+    position: absolute;
+    top: 24px;
+    right: 0;
+    width: 160px;
+    height: 160px;
+    background: var(--hr-yellow);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transform: rotate(7deg);
+    box-shadow: 6px 6px 0 var(--hr-ink);
+    z-index: 1;
+  }
+  .hr-hero-issue-num {
+    font-family: var(--hr-sans);
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--hr-ink);
+    letter-spacing: -0.04em;
+  }
+  .hr-hero-issue-label {
+    font-family: var(--hr-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--hr-ink);
+    margin-top: 4px;
+  }
+  .hr-hero-kicker {
+    display: inline-block;
+    font-family: var(--hr-mono);
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--hr-paper);
+    background: var(--hr-red);
+    padding: 4px 10px;
+    margin-bottom: 24px;
+  }
+  h1.hr-title {
+    font-family: var(--hr-sans);
+    font-size: clamp(56px, 8.5vw, 128px);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.045em;
+    color: var(--hr-ink);
+    margin-bottom: 32px;
+    max-width: 880px;
+  }
+  h1.hr-title em {
+    font-style: normal;
+    color: var(--hr-red);
+    position: relative;
+    display: inline-block;
+  }
+  h1.hr-title em::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    bottom: 4px;
+    height: 14px;
+    background: var(--hr-yellow);
+    z-index: -1;
+  }
+  .hr-deck {
+    font-family: var(--hr-sans);
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--hr-ink-soft);
+    max-width: 720px;
+    font-weight: 400;
+  }
+  .hr-deck strong {
+    color: var(--hr-ink);
+    font-weight: 700;
+    background: var(--hr-yellow);
+    padding: 1px 6px;
+  }
+
+  /* ================================================================
+     SECTION HEADS
+  ================================================================ */
+  .hr-section {
+    margin-bottom: 80px;
+  }
+  .hr-section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--hr-ink);
+  }
+  .hr-section-num {
+    font-family: var(--hr-mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--hr-red);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+  }
+  .hr-section-title {
+    font-family: var(--hr-sans);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 800;
+    line-height: 1;
+    color: var(--hr-ink);
+    letter-spacing: -0.03em;
+  }
+
+  .hr-lede {
+    font-family: var(--hr-sans);
+    font-size: 18px;
+    line-height: 1.5;
+    color: var(--hr-ink-soft);
+    max-width: 760px;
+    margin-bottom: 36px;
+  }
+  .hr-lede strong { color: var(--hr-ink); font-weight: 700; }
+  .hr-lede em {
+    background: var(--hr-yellow);
+    font-style: normal;
+    padding: 1px 4px;
+    font-weight: 600;
+  }
+
+  /* ================================================================
+     GRID
+  ================================================================ */
+  .hr-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+  .hr-tile {
+    grid-column: span 12;
+    background: var(--hr-paper);
+    border: 3px solid var(--hr-ink);
+    padding: 24px;
+    position: relative;
+  }
+  .hr-tile.span-6 { grid-column: span 6; }
+  .hr-tile.span-4 { grid-column: span 4; }
+  .hr-tile.span-8 { grid-column: span 8; }
+  .hr-tile.span-5 { grid-column: span 5; }
+  .hr-tile.span-7 { grid-column: span 7; }
+  .hr-tile.tile-yellow { background: var(--hr-yellow); }
+  .hr-tile.tile-red    { background: var(--hr-red); color: var(--hr-paper); }
+  .hr-tile.tile-red *  { color: var(--hr-paper); }
+  .hr-tile.tile-blue   { background: var(--hr-blue); color: var(--hr-paper); }
+  .hr-tile.tile-blue * { color: var(--hr-paper); }
+
+  .hr-tile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid currentColor;
+  }
+  .hr-tile-kicker {
+    font-family: var(--hr-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+  .hr-tile-title {
+    font-family: var(--hr-sans);
+    font-size: 22px;
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    margin-top: 4px;
+  }
+  .hr-tile-tag {
+    font-family: var(--hr-mono);
+    font-size: 10px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.7;
+  }
+  .hr-chart { width: 100%; height: 320px; }
+  .hr-chart-tall { height: 400px; }
+
+  /* ================================================================
+     GIANT NUMBER TILES
+  ================================================================ */
+  .hr-bignum {
+    font-family: var(--hr-sans);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.04em;
+    margin: 8px 0 12px;
+  }
+  .hr-bignum.size-1 { font-size: 100px; }
+  .hr-bignum.size-2 { font-size: 80px; }
+  .hr-bignum.size-3 { font-size: 64px; }
+  .hr-bignum-sub {
+    font-family: var(--hr-sans);
+    font-size: 15px;
+    line-height: 1.4;
+    font-weight: 500;
+    opacity: 0.85;
+  }
+
+  /* ================================================================
+     LEADERBOARD TABLE
+  ================================================================ */
+  .hr-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--hr-sans);
+    font-size: 14px;
+  }
+  .hr-table thead th {
+    text-align: left;
+    padding: 12px 12px 10px;
+    font-family: var(--hr-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--hr-ink-muted);
+    border-bottom: 3px solid var(--hr-ink);
+    white-space: nowrap;
+  }
+  .hr-table thead th.num { text-align: right; }
+  .hr-table tbody td {
+    padding: 16px 12px;
+    border-bottom: 1px solid var(--hr-line);
+    vertical-align: top;
+  }
+  .hr-table tbody tr:last-child td { border-bottom: none; }
+  .hr-table td.num {
+    text-align: right;
+    font-family: var(--hr-mono);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .hr-table td.label {
+    font-weight: 700;
+    font-size: 16px;
+    letter-spacing: -0.01em;
+  }
+  .hr-table td.label small {
+    display: block;
+    font-family: var(--hr-mono);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--hr-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 4px;
+  }
+  .hr-tag {
+    display: inline-block;
+    font-family: var(--hr-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border: 2px solid currentColor;
+  }
+  .hr-tag.red { background: var(--hr-red); color: var(--hr-paper); border-color: var(--hr-red); }
+  .hr-tag.yellow { background: var(--hr-yellow); color: var(--hr-ink); border-color: var(--hr-ink); }
+  .hr-tag.blue { background: var(--hr-blue); color: var(--hr-paper); border-color: var(--hr-blue); }
+  .hr-tag.ink { background: var(--hr-ink); color: var(--hr-paper); border-color: var(--hr-ink); }
+  .hr-tag.outline { background: transparent; color: var(--hr-ink); border-color: var(--hr-ink); }
+
+  /* ================================================================
+     LAWSUIT TIMELINE / GRID
+  ================================================================ */
+  .hr-lawsuit-grid {
+    display: grid;
+    grid-template-columns: 100px repeat(3, 1fr);
+    gap: 1px;
+    background: var(--hr-ink);
+    border: 3px solid var(--hr-ink);
+  }
+  .hr-lawsuit-cell {
+    background: var(--hr-paper);
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.4;
+  }
+  .hr-lawsuit-cell.header {
+    background: var(--hr-ink);
+    color: var(--hr-paper);
+    font-family: var(--hr-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    display: flex;
+    align-items: center;
+  }
+  .hr-lawsuit-cell.row-label {
+    background: var(--hr-paper-2);
+    font-family: var(--hr-sans);
+    font-size: 16px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+  }
+  .hr-lawsuit-cell.settled {
+    background: var(--hr-yellow);
+  }
+  .hr-lawsuit-cell.fighting {
+    background: var(--hr-red);
+    color: var(--hr-paper);
+  }
+  .hr-lawsuit-cell strong {
+    font-family: var(--hr-mono);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  /* ================================================================
+     QUOTE
+  ================================================================ */
+  .hr-quote {
+    background: var(--hr-ink);
+    color: var(--hr-paper);
+    padding: 36px 40px;
+    margin: 32px 0;
+    position: relative;
+  }
+  .hr-quote::before {
+    content: '"';
+    position: absolute;
+    top: -8px; left: 24px;
+    font-family: var(--hr-sans);
+    font-size: 120px;
+    font-weight: 900;
+    line-height: 1;
+    color: var(--hr-yellow);
+  }
+  .hr-quote-text {
+    font-family: var(--hr-sans);
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.015em;
+    padding-left: 64px;
+  }
+  .hr-quote-text em {
+    color: var(--hr-yellow);
+    font-style: normal;
+  }
+  .hr-quote-cite {
+    margin-top: 16px;
+    padding-left: 64px;
+    font-family: var(--hr-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--hr-paper);
+    opacity: 0.7;
+  }
+
+  /* ================================================================
+     FOOTER
+  ================================================================ */
+  .hr-footer {
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 3px solid var(--hr-ink);
+    font-family: var(--hr-mono);
+    font-size: 11px;
+    color: var(--hr-ink-muted);
+    line-height: 1.7;
+  }
+  .hr-footer p { margin-bottom: 14px; }
+  .hr-footer strong { color: var(--hr-ink); font-weight: 700; }
+  .hr-footer em {
+    background: var(--hr-yellow);
+    font-style: normal;
+    padding: 1px 4px;
+    color: var(--hr-ink);
+  }
+  .hr-footer-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--hr-line);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  /* ================================================================
+     RESPONSIVE
+  ================================================================ */
+  @media (max-width: 920px) {
+    .hr-tile.span-6, .hr-tile.span-8, .hr-tile.span-4, .hr-tile.span-5, .hr-tile.span-7 { grid-column: span 12; }
+    .hr-hero-issue { width: 90px; height: 90px; }
+    .hr-hero-issue-num { font-size: 36px; }
+    h1.hr-title { font-size: 52px; }
+    .hr-bignum.size-1 { font-size: 64px; }
+    .hr-bignum.size-2 { font-size: 52px; }
+    .hr-lawsuit-grid { grid-template-columns: 80px repeat(3, 1fr); }
+    .hr-meta { display: none; }
+  }
+
+  /* ================================================================
+     PRINT
+  ================================================================ */
+  @media print {
+    body { background: white; }
+    .hr-tile { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hr-page">
+
+  <!-- ============================================================
+       MASTHEAD
+  ============================================================= -->
+  <div class="hr-masthead">
+    <div class="hr-brand">
+      <div class="hr-brand-shape"></div>
+      <span>data-craft · the briefing</span>
+    </div>
+    <div class="hr-meta">
+      <span>ISSUE<strong>04</strong></span>
+      <span>SECTOR<strong>CULTURE × AI</strong></span>
+      <span>2026<strong>·05·21</strong></span>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       HERO
+  ============================================================= -->
+  <header class="hr-hero">
+    <div class="hr-hero-issue">
+      <div class="hr-hero-issue-num">04</div>
+      <div class="hr-hero-issue-label">The Briefing</div>
+    </div>
+    <div class="hr-hero-kicker">AI · Music · The Big Fight</div>
+    <h1 class="hr-title">
+      Big music sued.<br>
+      Big music <em>lost.</em><br>
+      Twice.
+    </h1>
+    <p class="hr-deck">
+      In June 2024, the three major labels sued two AI music companies for copyright infringement. They asked for billions. Eighteen months later: <strong>Warner settled with both</strong>. <strong>Universal settled with one</strong>. <strong>Sony is still fighting</strong>. Meanwhile Suno is at $300M ARR and <strong>raising at $5 billion</strong>. Here's the scoreboard for the AI music wars.
+    </p>
+  </header>
+
+  <!-- ============================================================
+       SECTION 1 — THE LAWSUITS
+  ============================================================= -->
+  <section class="hr-section">
+    <div class="hr-section-head">
+      <div class="hr-section-num">§01</div>
+      <h2 class="hr-section-title">The lawsuit scoreboard.</h2>
+    </div>
+
+    <p class="hr-lede">
+      The Recording Industry Association of America filed twin lawsuits on <strong>June 24, 2024</strong>. The complaints alleged that Suno and Udio trained on copyrighted recordings without authorization. The statutory damage exposure: <em>up to $150,000 per work infringed</em> &mdash; potentially billions across the dataset. Two years later, the labels have produced three different answers.
+    </p>
+
+    <div class="hr-lawsuit-grid">
+      <div class="hr-lawsuit-cell header"></div>
+      <div class="hr-lawsuit-cell header">Warner Music</div>
+      <div class="hr-lawsuit-cell header">Universal Music</div>
+      <div class="hr-lawsuit-cell header">Sony Music</div>
+
+      <div class="hr-lawsuit-cell row-label">Suno</div>
+      <div class="hr-lawsuit-cell settled">
+        <strong>Settled · Licensed</strong>
+        Nov 25, 2025. Walked away with equity and a licensing deal. Suno songs can now feature Warner artists.
+      </div>
+      <div class="hr-lawsuit-cell fighting">
+        <strong>Still in court</strong>
+        Summary judgment hearing scheduled <strong>July 2026</strong>. Suno arguing fair use.
+      </div>
+      <div class="hr-lawsuit-cell fighting">
+        <strong>Still in court</strong>
+        Same case. Sony holding out for a precedent-setting fair-use ruling.
+      </div>
+
+      <div class="hr-lawsuit-cell row-label">Udio</div>
+      <div class="hr-lawsuit-cell settled">
+        <strong>Settled · Joint platform</strong>
+        Nov 2025. Co-launching a Warner + Udio licensed AI music subscription service in 2026.
+      </div>
+      <div class="hr-lawsuit-cell settled">
+        <strong>Settled · Co-launching</strong>
+        Oct 2025. UMG and Udio building a licensed walled-garden AI music platform together.
+      </div>
+      <div class="hr-lawsuit-cell fighting">
+        <strong>Still in court</strong>
+        S.D.N.Y. Last major holdout. Fair-use ruling pending.
+      </div>
+    </div>
+
+    <div class="hr-quote">
+      <div class="hr-quote-text">
+        Two of the three majors traded the lawsuit for <em>equity-and-licensing</em> partnerships. One is still betting on a court ruling that establishes the precedent the entire industry will live under.
+      </div>
+      <div class="hr-quote-cite">— Chartlex, "Music Industry AI Lawsuits Tracker 2026"</div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 2 — THE COMPANIES
+  ============================================================= -->
+  <section class="hr-section">
+    <div class="hr-section-head">
+      <div class="hr-section-num">§02</div>
+      <h2 class="hr-section-title">The players.</h2>
+    </div>
+
+    <p class="hr-lede">
+      Five companies own the AI music conversation in 2026. Two of them have ARR you can put on a chart. One of them is owned by a $11B parent that just declared war on the other two. Here's how they stack up.
+    </p>
+
+    <!-- Big number tiles -->
+    <div class="hr-grid" style="margin-bottom: 24px;">
+      <div class="hr-tile span-4 tile-yellow">
+        <div class="hr-tile-head" style="border-color: var(--hr-ink);">
+          <span class="hr-tile-kicker" style="color: var(--hr-ink);">// Suno · Q1 2026</span>
+        </div>
+        <div class="hr-bignum size-2" style="color: var(--hr-ink);">$300M</div>
+        <div class="hr-bignum-sub" style="color: var(--hr-ink);">annualized revenue<br>↑ 50% in three months</div>
+      </div>
+      <div class="hr-tile span-4 tile-red">
+        <div class="hr-tile-head" style="border-color: var(--hr-paper);">
+          <span class="hr-tile-kicker">// Suno · Series D Talks</span>
+        </div>
+        <div class="hr-bignum size-2">$5B</div>
+        <div class="hr-bignum-sub">target valuation, May 2026<br>2× the November 2025 round</div>
+      </div>
+      <div class="hr-tile span-4 tile-blue">
+        <div class="hr-tile-head" style="border-color: var(--hr-paper);">
+          <span class="hr-tile-kicker">// ElevenLabs Music</span>
+        </div>
+        <div class="hr-bignum size-2">14M</div>
+        <div class="hr-bignum-sub">songs at app launch<br>$11B parent · April 1, 2026</div>
+      </div>
+    </div>
+
+    <!-- Valuation chart + table side by side -->
+    <div class="hr-grid">
+      <div class="hr-tile span-7">
+        <div class="hr-tile-head">
+          <div>
+            <span class="hr-tile-kicker">// Fig 01</span>
+            <h3 class="hr-tile-title">Suno's valuation ramp</h3>
+          </div>
+          <span class="hr-tile-tag">May 2024 → May 2026</span>
+        </div>
+        <div id="chart-valuation" class="hr-chart"></div>
+      </div>
+
+      <div class="hr-tile span-5">
+        <div class="hr-tile-head">
+          <div>
+            <span class="hr-tile-kicker">// Fig 02 · estimates</span>
+            <h3 class="hr-tile-title">Market share <em style="font-style:normal;color:var(--hr-red);">(est.)</em></h3>
+          </div>
+          <span class="hr-tile-tag">MAU · Apr 2026</span>
+        </div>
+        <div id="chart-share" class="hr-chart"></div>
+      </div>
+    </div>
+
+    <!-- Full players table -->
+    <div class="hr-grid" style="margin-top: 24px;">
+      <div class="hr-tile">
+        <div class="hr-tile-head">
+          <div>
+            <span class="hr-tile-kicker">// Table 01</span>
+            <h3 class="hr-tile-title">The full lineup.</h3>
+          </div>
+          <span class="hr-tile-tag">Updated 2026-05-21</span>
+        </div>
+        <table class="hr-table">
+          <thead>
+            <tr>
+              <th style="width: 22%">Company</th>
+              <th style="width: 12%">Valuation</th>
+              <th style="width: 10%">ARR</th>
+              <th style="width: 14%">Users</th>
+              <th style="width: 16%">Position</th>
+              <th>Licensing</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">Suno<small>Cambridge, MA · 2022</small></td>
+              <td class="num">$2.45B<small style="font-family:var(--hr-mono);color:var(--hr-ink-muted);font-size:10px;font-weight:500;text-transform:uppercase;display:block;margin-top:4px;">Series C, Nov 2025</small></td>
+              <td class="num">$300M</td>
+              <td>~15M MAU<br>2M paid</td>
+              <td>Consumer leader</td>
+              <td><span class="hr-tag yellow">WMG only</span> &nbsp; <span class="hr-tag red">UMG, Sony pending</span></td>
+            </tr>
+            <tr>
+              <td class="label">Udio<small>Cambridge, MA · 2023</small></td>
+              <td class="num">private<small style="font-family:var(--hr-mono);color:var(--hr-ink-muted);font-size:10px;font-weight:500;text-transform:uppercase;display:block;margin-top:4px;">Series A, $10M+</small></td>
+              <td class="num">n/a</td>
+              <td>musician<br>favored</td>
+              <td>Audio fidelity</td>
+              <td><span class="hr-tag yellow">UMG + WMG</span> &nbsp; <span class="hr-tag red">Sony pending</span></td>
+            </tr>
+            <tr>
+              <td class="label">ElevenLabs Music<small>London / NYC · 2022</small></td>
+              <td class="num">$11B<small style="font-family:var(--hr-mono);color:var(--hr-ink-muted);font-size:10px;font-weight:500;text-transform:uppercase;display:block;margin-top:4px;">parent · Feb 2026</small></td>
+              <td class="num">bundled</td>
+              <td>14M songs<br>at launch</td>
+              <td>Enterprise · clean license</td>
+              <td><span class="hr-tag blue">Merlin + Kobalt deals</span></td>
+            </tr>
+            <tr>
+              <td class="label">Stable Audio<small>inside Stability AI</small></td>
+              <td class="num">parent<br>private</td>
+              <td class="num">n/a</td>
+              <td>open-source<br>+ commercial</td>
+              <td>Open model</td>
+              <td><span class="hr-tag ink">Commercial-trained</span></td>
+            </tr>
+            <tr>
+              <td class="label">Riffusion<small>San Francisco · 2022</small></td>
+              <td class="num">small</td>
+              <td class="num">n/a</td>
+              <td>niche</td>
+              <td>Loops &amp; variations</td>
+              <td><span class="hr-tag outline">Specialized</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       SECTION 3 — THE STAKES
+  ============================================================= -->
+  <section class="hr-section">
+    <div class="hr-section-head">
+      <div class="hr-section-num">§03</div>
+      <h2 class="hr-section-title">What's at stake.</h2>
+    </div>
+
+    <p class="hr-lede">
+      The Sony fair-use ruling, expected <em>summer 2026</em>, will set the precedent every AI music company &mdash; and probably every AI media company &mdash; lives under. If Suno wins, every label settlement gets re-evaluated. If Sony wins, the licensed walled-garden becomes the only game in town. Meanwhile, an even bigger lawsuit just dropped.
+    </p>
+
+    <div class="hr-grid">
+      <div class="hr-tile span-6 tile-red">
+        <div class="hr-tile-head" style="border-color: var(--hr-paper);">
+          <span class="hr-tile-kicker">// The $3B suit</span>
+        </div>
+        <div class="hr-bignum size-3">$3B</div>
+        <div class="hr-bignum-sub">
+          UMG, Concord, and ABKCO filed a $3 billion <strong>publishing</strong> lawsuit against Anthropic in <strong>January 2026</strong> &mdash; the largest non-class-action copyright suit currently active in the AI space.
+        </div>
+      </div>
+      <div class="hr-tile span-6 tile-yellow">
+        <div class="hr-tile-head" style="border-color: var(--hr-ink);">
+          <span class="hr-tile-kicker" style="color: var(--hr-ink);">// Statutory exposure</span>
+        </div>
+        <div class="hr-bignum size-3" style="color: var(--hr-ink);">$150K</div>
+        <div class="hr-bignum-sub" style="color: var(--hr-ink);">
+          per infringed work. Multiplied across the training datasets, theoretical damages run into the billions. Settlements have so far been a tiny fraction of that exposure.
+        </div>
+      </div>
+    </div>
+
+    <div class="hr-grid" style="margin-top: 20px;">
+      <div class="hr-tile">
+        <div class="hr-tile-head">
+          <div>
+            <span class="hr-tile-kicker">// Fig 03</span>
+            <h3 class="hr-tile-title">The timeline.</h3>
+          </div>
+          <span class="hr-tile-tag">Two years, three outcomes</span>
+        </div>
+        <div id="chart-timeline" class="hr-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================= -->
+  <footer class="hr-footer">
+    <p>
+      <strong>Methodology &amp; sources.</strong> Suno valuation history: $500M (May 2024), $2.45B (November 19, 2025 Series C, $250M led by Menlo Ventures with Nvidia NVentures, Lightspeed, Hallwood, Matrix); Series D at ~$5B reportedly in talks per Digital Music News, May 4, 2026 (round not yet closed at time of publication). Suno ARR ($300M, ~2M paid subscribers out of ~15M MAU) sourced from TechCrunch via Chartlex's "AI Music Generator Comparison 2026" (April 2026). RIAA suits filed June 24, 2024 against Suno (D. Mass.) and Udio (S.D.N.Y.). Warner Music settlements: with Suno November 25, 2025, with Udio late November 2025; both include licensing deals and joint platform plans. Universal Music settlement with Udio: October 2025, co-launching licensed AI music platform in 2026. Sony Music: continuing both suits; fair-use ruling expected summer 2026 per Chartlex tracker. Statutory damages of $150,000 per work from the Copyright Act, 17 U.S.C. § 504(c)(2). $3B publishing suit filed January 2026 by UMG, Concord, and ABKCO against Anthropic. ElevenLabs Music launch April 1, 2026 (iOS); 14M community-generated songs cited via VoteMyAI / aimagicx coverage. ElevenLabs $11B valuation from $500M Series C, February 2026. <em>Market share figures in Fig 02 are data-craft estimates,</em> not vendor disclosures &mdash; only Suno's ~15M MAU figure is publicly sourced (AIMagicX competitive analysis, April 2026); the share allocations for ElevenLabs Music, Udio, Stable Audio, and the residual "Other" bucket are our interpolations from competitive coverage, and are flagged as "est." in both the chart label and tooltip.
+    </p>
+    <p>
+      This briefing is provided for informational purposes only and does not constitute legal, business, or investment advice. Ongoing litigation status may change; readers should consult primary sources for current case status. data-craft is an open-source tool and is not affiliated with any of the companies or labels discussed.
+    </p>
+    <div class="hr-footer-bar">
+      <span>data-craft · <em>helvetica riot</em> theme · §04 · 2026-05-21</span>
+      <span>github.com/yixiliu617/data-craft</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- ============================================================
+     CHARTS
+============================================================= -->
+<script>
+(function() {
+  const hr = {
+    ink: '#0a0a0a',
+    inkSoft: '#2c2c2c',
+    inkMuted: '#6b6b6b',
+    paper: '#f5f1e8',
+    paper2: '#ebe6d8',
+    line: '#d4cfc1',
+    red: '#e63946',
+    yellow: '#ffd60a',
+    blue: '#1d3557',
+    blueBright: '#2a6df4',
+    sans: "'Inter', sans-serif",
+    mono: "'JetBrains Mono', monospace",
+  };
+
+  const axisLabel = { color: hr.inkMuted, fontFamily: hr.mono, fontSize: 10, fontWeight: 600 };
+  const axisLine = { lineStyle: { color: hr.ink, width: 2 } };
+  const splitLine = { lineStyle: { color: hr.line, type: 'solid', width: 1 } };
+
+  // ===================================================================
+  // CHART · Suno valuation ramp (bar chart, big bauhaus bars)
+  // ===================================================================
+  const valChart = echarts.init(document.getElementById('chart-valuation'));
+  // Verified milestones
+  const valData = [
+    { d: 'May 24', v: 0.5,  label: '$500M',  note: 'Series B' },
+    { d: 'Oct 25', v: 2.0,  label: '$2.0B',  note: 'late-2025 talks' },
+    { d: 'Nov 25', v: 2.45, label: '$2.45B', note: 'Series C closed' },
+    { d: 'May 26', v: 5.0,  label: '$5.0B',  note: 'Series D in talks' },
+  ];
+
+  valChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 56, right: 64, top: 24, bottom: 56 },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      backgroundColor: hr.ink,
+      borderColor: hr.ink,
+      textStyle: { color: hr.paper, fontFamily: hr.sans, fontSize: 13 },
+      formatter: (params) => {
+        const idx = params[0].dataIndex;
+        const d = valData[idx];
+        return `<div style="font-family:${hr.mono};font-size:10px;color:${hr.yellow};text-transform:uppercase;letter-spacing:0.08em;margin-bottom:6px;">${d.d}</div>
+                <div style="font-family:${hr.sans};font-size:22px;font-weight:800;color:${hr.paper};">${d.label}</div>
+                <div style="font-family:${hr.mono};font-size:10px;color:${hr.paper};opacity:0.8;margin-top:4px;text-transform:uppercase;letter-spacing:0.06em;">${d.note}</div>`;
+      }
+    },
+    xAxis: {
+      type: 'category',
+      data: valData.map(d => d.d),
+      axisLine,
+      axisTick: { show: false },
+      axisLabel: { ...axisLabel, fontSize: 12, fontWeight: 700, color: hr.ink },
+    },
+    yAxis: {
+      type: 'value',
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine,
+      axisLabel: { ...axisLabel, formatter: '${value}B' },
+      max: 6,
+    },
+    series: [{
+      type: 'bar',
+      data: valData.map((d, i) => ({
+        value: d.v,
+        itemStyle: {
+          color: i === valData.length - 1 ? hr.red : (i === valData.length - 2 ? hr.blue : hr.ink),
+          borderColor: hr.ink,
+          borderWidth: 2,
+        },
+        label: {
+          show: true,
+          position: 'top',
+          formatter: d.label,
+          color: hr.ink,
+          fontFamily: hr.sans,
+          fontSize: 15,
+          fontWeight: 800,
+          distance: 8,
+        },
+      })),
+      barWidth: '52%',
+    }],
+    animation: true,
+    animationDuration: 800,
+    animationDelay: (idx) => idx * 120,
+  });
+
+  // ===================================================================
+  // CHART · Market share donut · ESTIMATES
+  // Only Suno's ~15M MAU is publicly sourced (AIMagicX, April 2026).
+  // Other figures are interpolations from competitive coverage and are
+  // labeled "est." in the tooltip and chart subtitle.
+  // ===================================================================
+  const shareChart = echarts.init(document.getElementById('chart-share'));
+  const shareData = [
+    { name: 'Suno',             value: 15.0, color: hr.red,      sourced: true  },  // AIMagicX
+    { name: 'ElevenLabs Music', value: 5.5,  color: hr.blue,     sourced: false },  // est.
+    { name: 'Udio',             value: 4.0,  color: hr.yellow,   sourced: false },  // est.
+    { name: 'Stable Audio',     value: 1.8,  color: hr.ink,      sourced: false },  // est.
+    { name: 'Other',            value: 2.7,  color: hr.inkMuted, sourced: false },  // residual
+  ];
+  const shareTotal = shareData.reduce((a,b) => a + b.value, 0);
+
+  shareChart.setOption({
+    backgroundColor: 'transparent',
+    tooltip: {
+      backgroundColor: hr.ink,
+      borderColor: hr.ink,
+      textStyle: { color: hr.paper, fontFamily: hr.sans, fontSize: 13 },
+      formatter: (p) => {
+        const d = shareData.find(s => s.name === p.name);
+        const tag = d && d.sourced ? '' : ' (est.)';
+        return `<div style="font-family:${hr.sans};font-size:16px;font-weight:800;">${p.name}</div>
+                <div style="font-family:${hr.mono};font-size:11px;color:${hr.yellow};margin-top:4px;">~${p.value}M MAU${tag} · ${(p.value/shareTotal*100).toFixed(0)}%</div>`;
+      },
+    },
+    series: [{
+      type: 'pie',
+      radius: ['42%', '78%'],
+      center: ['50%', '54%'],
+      avoidLabelOverlap: true,
+      itemStyle: {
+        borderColor: hr.paper,
+        borderWidth: 4,
+      },
+      label: {
+        show: true,
+        position: 'outside',
+        formatter: (p) => {
+          const d = shareData.find(s => s.name === p.name);
+          const tag = d && d.sourced ? '' : ' est.';
+          return `{a|${p.name}}\n{b|${(p.value/shareTotal*100).toFixed(0)}%${tag}}`;
+        },
+        rich: {
+          a: { fontFamily: hr.sans, fontSize: 13, fontWeight: 700, color: hr.ink, lineHeight: 16 },
+          b: { fontFamily: hr.mono, fontSize: 11, fontWeight: 600, color: hr.inkMuted, lineHeight: 14 },
+        },
+      },
+      labelLine: { lineStyle: { color: hr.ink, width: 1 }, length: 10, length2: 8 },
+      data: shareData.map(d => ({
+        name: d.name,
+        value: d.value,
+        itemStyle: { color: d.color },
+      })),
+    }],
+    animation: true,
+    animationDuration: 1000,
+  });
+
+  // ===================================================================
+  // CHART · Lawsuit timeline (Gantt-style)
+  // ===================================================================
+  const tlChart = echarts.init(document.getElementById('chart-timeline'));
+  // Events: { date, label, who, color, lane }
+  // Lane 0 = Warner, Lane 1 = UMG, Lane 2 = Sony
+  // Convert dates to chart x-positions (months from June 2024)
+  const monthsFromStart = (y, m) => (y - 2024) * 12 + (m - 6);  // June 2024 = 0
+  const events = [
+    // Filing event at start
+    { x: monthsFromStart(2024, 6), label: 'RIAA files', who: 'all',  color: hr.ink },
+    // UMG settles with Udio Oct 2025
+    { x: monthsFromStart(2025, 10), label: 'UMG ↔ Udio settle', who: 'umg', color: hr.yellow },
+    // Warner settles with both Nov 2025
+    { x: monthsFromStart(2025, 11), label: 'WMG settles both', who: 'wmg', color: hr.yellow },
+    // Sony fair-use hearing July 2026
+    { x: monthsFromStart(2026, 7), label: 'Sony ruling exp.', who: 'sony', color: hr.red },
+    // $3B Anthropic suit Jan 2026
+    { x: monthsFromStart(2026, 1), label: '$3B Anthropic suit', who: 'all', color: hr.red },
+  ];
+
+  // Build series: one horizontal "bar" per major label, spanning their litigation period
+  const lanes = [
+    { name: 'Warner Music',     end: monthsFromStart(2025, 11), settled: true,  color: hr.yellow },
+    { name: 'Universal Music',  end: monthsFromStart(2025, 10), settled: true,  color: hr.yellow },  // settled with Udio; still in court with Suno
+    { name: 'Universal vs Suno', end: monthsFromStart(2026, 5),  settled: false, color: hr.red },
+    { name: 'Sony Music',       end: monthsFromStart(2026, 5),  settled: false, color: hr.red },
+  ];
+
+  // Custom render: bar from 0 to end, color by settled status
+  const today = monthsFromStart(2026, 5); // May 2026
+  const maxX = monthsFromStart(2026, 8); // August 2026
+
+  tlChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 130, right: 80, top: 36, bottom: 56 },
+    tooltip: {
+      trigger: 'axis',
+      axisPointer: { type: 'shadow' },
+      backgroundColor: hr.ink,
+      borderColor: hr.ink,
+      textStyle: { color: hr.paper, fontFamily: hr.sans, fontSize: 13 },
+      formatter: (params) => {
+        const p = params[0];
+        const lane = lanes[p.dataIndex];
+        const months = p.value;
+        const endDate = new Date(2024, 5 + months, 1);
+        const endStr = endDate.toLocaleDateString('en', { month: 'short', year: 'numeric' });
+        return `<div style="font-family:${hr.sans};font-size:14px;font-weight:800;">${lane.name}</div>
+                <div style="font-family:${hr.mono};font-size:10px;color:${hr.yellow};margin-top:6px;text-transform:uppercase;letter-spacing:0.06em;">
+                  ${lane.settled ? 'SETTLED ' + endStr : 'STILL IN COURT'}
+                </div>`;
+      }
+    },
+    xAxis: {
+      type: 'value',
+      min: -1,
+      max: maxX + 1,
+      axisLine: { show: false },
+      axisTick: { show: false },
+      splitLine,
+      axisLabel: {
+        ...axisLabel,
+        formatter: (v) => {
+          const date = new Date(2024, 5 + v, 1);
+          return date.toLocaleDateString('en', { month: 'short', year: '2-digit' });
+        },
+        interval: 5,
+      },
+    },
+    yAxis: {
+      type: 'category',
+      data: lanes.map(l => l.name).reverse(),
+      axisLine: { show: false },
+      axisTick: { show: false },
+      axisLabel: {
+        color: hr.ink,
+        fontFamily: hr.sans,
+        fontSize: 13,
+        fontWeight: 700,
+      },
+    },
+    series: [{
+      type: 'bar',
+      data: lanes.map(l => ({
+        value: l.end,
+        itemStyle: {
+          color: l.color,
+          borderColor: hr.ink,
+          borderWidth: 2,
+        },
+        label: {
+          show: true,
+          position: 'right',
+          formatter: l.settled ? '✓ settled' : '⚡ active',
+          color: hr.ink,
+          fontFamily: hr.mono,
+          fontSize: 11,
+          fontWeight: 700,
+        },
+      })).reverse(),
+      barWidth: '52%',
+      // Annotation markers via markLine
+      markLine: {
+        symbol: 'none',
+        lineStyle: { color: hr.ink, width: 1, type: 'dashed' },
+        label: {
+          color: hr.ink,
+          fontFamily: hr.mono,
+          fontSize: 10,
+          fontWeight: 700,
+        },
+        data: [
+          { name: 'today', xAxis: today,
+            lineStyle: { color: hr.red, width: 2 },
+            label: { formatter: 'TODAY', color: hr.red, position: 'insideEndTop' } },
+          { name: 'ruling', xAxis: monthsFromStart(2026, 7),
+            lineStyle: { color: hr.ink, width: 2, type: 'solid' },
+            label: { formatter: 'SONY\nRULING', color: hr.ink, position: 'insideEndBottom' } },
+        ],
+      },
+    }],
+    animation: true,
+    animationDuration: 1000,
+  });
+
+  // Resize
+  window.addEventListener('resize', () => {
+    valChart.resize();
+    shareChart.resize();
+    tlChart.resize();
+  });
+
+})();
+</script>
+
+</body>
+</html>
