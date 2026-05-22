@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Briefing №05: The Coffee Wars · data-craft</title>
+
+<!--
+  data-craft · Reading Room theme · v1 golden example #5
+  Topic: The 2026 D2C / specialty coffee chain landscape
+  Style: Penguin Classics · vintage cookbook · library editorial
+  Parchment + forest green + ochre — the literary-warm slot
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700;9..144,800&family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+
+<style>
+  :root {
+    /* Parchment surfaces */
+    --sp-paper: #fbf4e8;
+    --sp-paper-2: #f5ecda;
+    --sp-paper-3: #efe3c8;
+    --sp-cream-edge: #fbf4e8;
+    /* Warm ink */
+    --sp-ink: #2a2520;
+    --sp-ink-soft: #4a4039;
+    --sp-ink-muted: #7a6f63;
+    --sp-line: #d4cab0;
+    /* Strict palette */
+    --sp-forest: #c4622d;
+    --sp-forest-deep: #9c4d20;
+    --sp-fern: #7a8b6f;
+    --sp-ochre: #d4a04a;
+    --sp-rust: #a04a2c;
+    --sp-cocoa: #2c3e54;
+    --sp-up: #7a8b6f;
+    --sp-down: #a04a2c;
+
+    --sp-serif: 'Fraunces', Georgia, serif;
+    --sp-sans: 'DM Sans', -apple-system, sans-serif;
+    --sp-mono: 'DM Mono', 'JetBrains Mono', monospace;
+
+    --sp-radius: 4px;
+    --sp-radius-lg: 8px;
+
+    --sp-page-max: 1200px;
+    --sp-gutter: 32px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    font-family: var(--sp-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--sp-ink-soft);
+    background: var(--sp-paper);
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    position: relative;
+  }
+  ::selection { background: var(--sp-ochre); color: var(--sp-paper); }
+
+  /* Aged-paper grain */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.40;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.15 0 0 0 0 0.10 0 0 0 0 0.06 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .sp-page {
+    position: relative;
+    z-index: 1;
+    max-width: var(--sp-page-max);
+    margin: 0 auto;
+    padding: 40px var(--sp-gutter) 80px;
+  }
+
+  /* MASTHEAD */
+  .sp-masthead-wrapper { margin-bottom: 48px; }
+  .sp-masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--sp-ink);
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .sp-masthead::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0; right: 0;
+    height: 1px;
+    background: var(--sp-ink);
+  }
+  .sp-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .sp-brand-mark {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--sp-forest);
+    position: relative;
+    flex-shrink: 0;
+  }
+  .sp-brand-mark::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 1.5px solid var(--sp-paper);
+  }
+  .sp-brand-mark::before {
+    content: '';
+    position: absolute;
+    inset: 14px;
+    border-radius: 50%;
+    background: var(--sp-ochre);
+  }
+  .sp-brand-text {
+    font-family: var(--sp-serif);
+    font-variation-settings: "opsz" 60;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--sp-ink);
+    letter-spacing: -0.01em;
+    line-height: 1;
+  }
+  .sp-brand-sub {
+    font-family: var(--sp-mono);
+    font-size: 11px;
+    color: var(--sp-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    margin-top: 4px;
+  }
+  .sp-meta {
+    display: flex;
+    gap: 28px;
+    font-family: var(--sp-mono);
+    font-size: 11px;
+    color: var(--sp-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .sp-meta strong {
+    color: var(--sp-ink);
+    margin-left: 6px;
+    font-weight: 500;
+  }
+
+  /* HERO */
+  .sp-hero {
+    padding: 32px 0 56px;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--sp-line);
+    position: relative;
+  }
+  .sp-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--sp-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    color: var(--sp-forest);
+    margin-bottom: 28px;
+    font-weight: 500;
+  }
+  .sp-eyebrow::before {
+    content: '';
+    width: 22px;
+    height: 1px;
+    background: var(--sp-forest);
+  }
+  h1.sp-title {
+    font-family: var(--sp-serif);
+    font-variation-settings: "opsz" 144;
+    font-size: clamp(56px, 9vw, 120px);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    color: var(--sp-ink);
+    margin-bottom: 32px;
+    max-width: 920px;
+  }
+  h1.sp-title em {
+    font-style: italic;
+    color: var(--sp-forest);
+    font-weight: 500;
+  }
+  .sp-deck {
+    font-family: var(--sp-sans);
+    font-size: 21px;
+    line-height: 1.5;
+    color: var(--sp-ink-soft);
+    max-width: 760px;
+    font-weight: 400;
+  }
+  .sp-deck strong { color: var(--sp-ink); font-weight: 600; }
+  .sp-deck em { color: var(--sp-forest); font-style: normal; font-weight: 500; }
+  .sp-byline {
+    margin-top: 32px;
+    font-family: var(--sp-mono);
+    font-size: 12px;
+    color: var(--sp-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .sp-byline strong { color: var(--sp-ink); font-weight: 500; }
+  .sp-byline-dot {
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    background: var(--sp-ochre);
+  }
+
+  /* SECTION */
+  .sp-section { margin-bottom: 72px; }
+  .sp-section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--sp-line);
+  }
+  .sp-section-num {
+    font-family: var(--sp-mono);
+    font-size: 12px;
+    color: var(--sp-forest);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+  }
+  .sp-section-title {
+    font-family: var(--sp-serif);
+    font-variation-settings: "opsz" 144;
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 600;
+    line-height: 1;
+    color: var(--sp-ink);
+    letter-spacing: -0.025em;
+  }
+  .sp-section-title em {
+    font-style: italic;
+    color: var(--sp-forest);
+    font-weight: 500;
+  }
+  .sp-lede {
+    font-family: var(--sp-sans);
+    font-size: 18px;
+    line-height: 1.55;
+    color: var(--sp-ink-soft);
+    max-width: 780px;
+    margin-bottom: 40px;
+  }
+  .sp-lede strong { color: var(--sp-ink); font-weight: 600; }
+  .sp-lede em { color: var(--sp-forest); font-style: normal; font-weight: 500; }
+
+  /* GRID */
+  .sp-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 20px;
+  }
+  .sp-tile {
+    grid-column: span 12;
+    background: var(--sp-cream-edge);
+    border: 1px solid var(--sp-line);
+    border-radius: var(--sp-radius-lg);
+    padding: 28px;
+    position: relative;
+  }
+  .sp-tile.span-6 { grid-column: span 6; }
+  .sp-tile.span-4 { grid-column: span 4; }
+  .sp-tile.span-8 { grid-column: span 8; }
+  .sp-tile.span-5 { grid-column: span 5; }
+  .sp-tile.span-7 { grid-column: span 7; }
+
+  .sp-tile.tile-forest {
+    background: var(--sp-forest);
+    color: var(--sp-paper);
+    border-color: var(--sp-forest);
+  }
+  .sp-tile.tile-forest * { color: var(--sp-paper); }
+  .sp-tile.tile-fern {
+    background: var(--sp-fern);
+    color: var(--sp-paper);
+    border-color: var(--sp-fern);
+  }
+  .sp-tile.tile-fern * { color: var(--sp-paper); }
+  .sp-tile.tile-cocoa {
+    background: var(--sp-cocoa);
+    color: var(--sp-paper);
+    border-color: var(--sp-cocoa);
+  }
+  .sp-tile.tile-cocoa * { color: var(--sp-paper); }
+  .sp-tile.tile-ochre {
+    background: var(--sp-ochre);
+    color: var(--sp-ink);
+    border-color: var(--sp-ochre);
+  }
+  .sp-tile.tile-rust {
+    background: var(--sp-rust);
+    color: var(--sp-paper);
+    border-color: var(--sp-rust);
+  }
+  .sp-tile.tile-rust * { color: var(--sp-paper); }
+
+  .sp-tile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid currentColor;
+  }
+  .sp-tile-kicker {
+    font-family: var(--sp-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--sp-forest);
+    font-weight: 600;
+  }
+  .sp-tile.tile-forest .sp-tile-kicker,
+  .sp-tile.tile-cocoa .sp-tile-kicker,
+  .sp-tile.tile-rust .sp-tile-kicker { color: var(--sp-ochre); }
+  .sp-tile.tile-fern .sp-tile-kicker { color: var(--sp-forest-deep); }
+  .sp-tile.tile-ochre .sp-tile-kicker { color: var(--sp-forest-deep); }
+  .sp-tile-title {
+    font-family: var(--sp-serif);
+    font-variation-settings: "opsz" 60;
+    font-size: 26px;
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    color: var(--sp-ink);
+    margin-top: 6px;
+  }
+  .sp-tile.tile-forest .sp-tile-title,
+  .sp-tile.tile-cocoa .sp-tile-title,
+  .sp-tile.tile-fern .sp-tile-title,
+  .sp-tile.tile-rust .sp-tile-title { color: var(--sp-paper); }
+  .sp-tile-tag {
+    font-family: var(--sp-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sp-ink-muted);
+  }
+  .sp-tile.tile-forest .sp-tile-tag,
+  .sp-tile.tile-cocoa .sp-tile-tag,
+  .sp-tile.tile-fern .sp-tile-tag,
+  .sp-tile.tile-rust .sp-tile-tag { color: var(--sp-paper); opacity: 0.75; }
+
+  .sp-chart { width: 100%; height: 340px; }
+
+  /* BIG NUMBER */
+  .sp-bignum {
+    font-family: var(--sp-serif);
+    font-variation-settings: "opsz" 144;
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.035em;
+    margin: 12px 0 12px;
+  }
+  .sp-bignum.size-1 { font-size: 96px; }
+  .sp-bignum.size-2 { font-size: 76px; }
+  .sp-bignum.size-3 { font-size: 56px; }
+  .sp-bignum-sub {
+    font-family: var(--sp-sans);
+    font-size: 16px;
+    line-height: 1.4;
+    font-weight: 400;
+    opacity: 0.95;
+  }
+  .sp-bignum-sub strong { font-weight: 600; }
+
+  /* TABLE */
+  .sp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--sp-sans);
+    font-size: 14px;
+  }
+  .sp-table thead th {
+    text-align: left;
+    padding: 14px 12px 12px;
+    font-family: var(--sp-mono);
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sp-ink-muted);
+    border-bottom: 2px solid var(--sp-ink);
+    white-space: nowrap;
+  }
+  .sp-table thead th.num { text-align: right; }
+  .sp-table tbody td {
+    padding: 18px 12px;
+    border-bottom: 1px solid var(--sp-line);
+    vertical-align: top;
+  }
+  .sp-table tbody tr:last-child td { border-bottom: none; }
+  .sp-table td.num {
+    text-align: right;
+    font-family: var(--sp-mono);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--sp-ink);
+  }
+  .sp-table td.label {
+    font-family: var(--sp-serif);
+    font-size: 19px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--sp-ink);
+  }
+  .sp-table td.label small {
+    display: block;
+    font-family: var(--sp-mono);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--sp-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+  .sp-table td.up   { color: var(--sp-up); }
+  .sp-table td.down { color: var(--sp-down); }
+  .sp-tag {
+    display: inline-block;
+    font-family: var(--sp-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 4px 10px;
+    border-radius: var(--sp-radius);
+    background: var(--sp-paper-2);
+    color: var(--sp-ink);
+    border: 1px solid var(--sp-line);
+  }
+  .sp-tag.forest { background: var(--sp-forest); color: var(--sp-paper); border-color: var(--sp-forest); }
+  .sp-tag.fern   { background: var(--sp-fern); color: var(--sp-paper); border-color: var(--sp-fern); }
+  .sp-tag.cocoa  { background: var(--sp-cocoa); color: var(--sp-paper); border-color: var(--sp-cocoa); }
+  .sp-tag.ochre  { background: var(--sp-ochre); color: var(--sp-ink); border-color: var(--sp-ochre); }
+  .sp-tag.rust   { background: var(--sp-rust); color: var(--sp-paper); border-color: var(--sp-rust); }
+
+  /* PULL QUOTE */
+  .sp-pullquote {
+    margin: 48px auto;
+    max-width: 880px;
+    padding: 36px 48px;
+    background: var(--sp-paper-2);
+    border-radius: var(--sp-radius-lg);
+    border-left: 4px solid var(--sp-forest);
+    position: relative;
+  }
+  .sp-pullquote-mark {
+    position: absolute;
+    top: -8px;
+    left: 28px;
+    font-family: var(--sp-serif);
+    font-variation-settings: "opsz" 144;
+    font-size: 96px;
+    font-weight: 600;
+    line-height: 1;
+    color: var(--sp-forest);
+    font-style: italic;
+  }
+  .sp-pullquote-text {
+    font-family: var(--sp-serif);
+    font-variation-settings: "opsz" 60;
+    font-size: 26px;
+    line-height: 1.35;
+    color: var(--sp-ink);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+    padding-left: 36px;
+  }
+  .sp-pullquote-text em {
+    font-style: italic;
+    color: var(--sp-forest);
+  }
+  .sp-pullquote-cite {
+    margin-top: 18px;
+    padding-left: 36px;
+    font-family: var(--sp-mono);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--sp-ink-muted);
+  }
+
+  /* FOOTER */
+  .sp-footer {
+    margin-top: 96px;
+    padding-top: 32px;
+    border-top: 2px solid var(--sp-ink);
+    font-family: var(--sp-mono);
+    font-size: 11px;
+    color: var(--sp-ink-muted);
+    line-height: 1.7;
+  }
+  .sp-footer p { margin-bottom: 14px; }
+  .sp-footer strong { color: var(--sp-ink); font-weight: 500; }
+  .sp-footer em { color: var(--sp-forest); font-style: normal; font-weight: 500; }
+  .sp-footer-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--sp-line);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  @media (max-width: 920px) {
+    .sp-tile.span-6, .sp-tile.span-8, .sp-tile.span-4, .sp-tile.span-5, .sp-tile.span-7 { grid-column: span 12; }
+    h1.sp-title { font-size: 52px; }
+    .sp-bignum.size-1 { font-size: 64px; }
+    .sp-bignum.size-2 { font-size: 52px; }
+    .sp-meta { display: none; }
+    .sp-pullquote { padding: 28px 24px 28px 36px; }
+    .sp-pullquote-text { font-size: 20px; padding-left: 24px; }
+  }
+
+  @media print {
+    body { background: white; }
+    body::before,
+    .sp-tile { background: white; break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sp-page">
+
+  <div class="sp-masthead-wrapper">
+    <div class="sp-masthead">
+      <div class="sp-brand">
+        <div class="sp-brand-mark"></div>
+        <div>
+          <div class="sp-brand-text">data-craft</div>
+          <div class="sp-brand-sub">The Briefing · №05</div>
+        </div>
+      </div>
+      <div class="sp-meta">
+        <span>SECTOR<strong>F&amp;B · D2C</strong></span>
+        <span>SPRING<strong>2026</strong></span>
+        <span>2026<strong>·05·22</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <header class="sp-hero">
+    <div class="sp-eyebrow">The Coffee Wars · A 2026 Roundup</div>
+    <h1 class="sp-title">
+      Five chains.<br>
+      Five playbooks.<br>
+      <em>One latte.</em>
+    </h1>
+    <p class="sp-deck">
+      Starbucks just had its best quarter in two years. Dutch Bros grew revenue <em>31%</em>. 7 Brew opened a new shop every 31 hours. Black Rock IPO'd. Black Rifle's market cap is still under $200 million. Five very different bets on how Americans want their coffee in 2026 &mdash; and the scoreboard says all five are working.
+    </p>
+    <div class="sp-byline">
+      <span>data-craft</span>
+      <div class="sp-byline-dot"></div>
+      <span>May 22, 2026</span>
+      <div class="sp-byline-dot"></div>
+      <span>9 min read</span>
+    </div>
+  </header>
+
+  <section class="sp-section">
+    <div class="sp-section-head">
+      <div class="sp-section-num">§01</div>
+      <h2 class="sp-section-title">The five at a <em>glance.</em></h2>
+    </div>
+
+    <p class="sp-lede">
+      The American coffee chain landscape has fragmented in the most interesting way: <strong>one giant in turnaround</strong>, <strong>two breakout challengers</strong>, <strong>one fresh IPO</strong>, and <strong>one stubborn niche brand</strong>. Together they represent five completely different theories of what specialty coffee should be in 2026.
+    </p>
+
+    <div class="sp-grid">
+      <div class="sp-tile span-4 tile-cocoa">
+        <div class="sp-tile-head" style="border-color: rgba(251,244,232,0.3);">
+          <div><div class="sp-tile-kicker">// Starbucks · Q2 FY26</div></div>
+        </div>
+        <div class="sp-bignum size-2" style="color: var(--sp-ochre);">$9.5B</div>
+        <div class="sp-bignum-sub">quarterly revenue, <strong>+9% YoY</strong><br>first turnaround quarter in 2+ years</div>
+      </div>
+      <div class="sp-tile span-4 tile-forest">
+        <div class="sp-tile-head" style="border-color: rgba(251,244,232,0.3);">
+          <div><div class="sp-tile-kicker">// Dutch Bros · Q1 2026</div></div>
+        </div>
+        <div class="sp-bignum size-2">+31%</div>
+        <div class="sp-bignum-sub">revenue growth, $464M quarter<br>1,177 shops &mdash; <strong>+165 in 12 months</strong></div>
+      </div>
+      <div class="sp-tile span-4 tile-fern">
+        <div class="sp-tile-head" style="border-color: rgba(251,244,232,0.3);">
+          <div><div class="sp-tile-kicker">// 7 Brew · Calendar 2025</div></div>
+        </div>
+        <div class="sp-bignum size-2">+281</div>
+        <div class="sp-bignum-sub">net new shops opened in 2025<br>602 total &mdash; <strong>one every ~31 hours</strong></div>
+      </div>
+      <div class="sp-tile span-6 tile-ochre">
+        <div class="sp-tile-head" style="border-color: rgba(42,37,32,0.3);">
+          <div><div class="sp-tile-kicker">// Black Rock · Q1 2026</div></div>
+        </div>
+        <div class="sp-bignum size-3" style="color: var(--sp-ink);">190 shops</div>
+        <div class="sp-bignum-sub" style="color: var(--sp-ink);">
+          The newest public listing (Nasdaq: BRCB). Drive-thru premium operator out of Beaverton, OR. <strong>Q1 revenue $55M (+24% YoY)</strong>. Targeting <strong>1,000 stores</strong>.
+        </div>
+      </div>
+      <div class="sp-tile span-6">
+        <div class="sp-tile-head">
+          <div>
+            <div class="sp-tile-kicker">// Black Rifle · TTM</div>
+            <h3 class="sp-tile-title">The wholesale comeback story</h3>
+          </div>
+          <span class="sp-tile-tag">NYSE: BRCC</span>
+        </div>
+        <div class="sp-bignum size-3" style="color: var(--sp-rust);">$418M</div>
+        <div class="sp-bignum-sub" style="color: var(--sp-ink-soft);">
+          TTM revenue. Market cap just $193M &mdash; trading at &lt;0.5× sales as the veteran-focused brand pivots from cafés to wholesale. Q1 2026 EBITDA up <strong>7×</strong>.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section">
+    <div class="sp-section-head">
+      <div class="sp-section-num">§02</div>
+      <h2 class="sp-section-title">Growth, by the <em>numbers.</em></h2>
+    </div>
+
+    <p class="sp-lede">
+      The clearest story in the data: <strong>scale and growth don't have to trade off</strong>. Starbucks at $38B TTM is still growing same-store sales at 6%. Dutch Bros at $1.9B TTM is growing total revenue 31%. The category is not zero-sum &mdash; Americans are buying more specialty coffee from more places, full stop.
+    </p>
+
+    <div class="sp-grid">
+      <div class="sp-tile span-7">
+        <div class="sp-tile-head">
+          <div>
+            <div class="sp-tile-kicker">// Fig 01</div>
+            <h3 class="sp-tile-title">Quarterly revenue by chain</h3>
+          </div>
+          <span class="sp-tile-tag">Q1 2026 · all figures public filings</span>
+        </div>
+        <div id="chart-revenue" class="sp-chart"></div>
+      </div>
+      <div class="sp-tile span-5">
+        <div class="sp-tile-head">
+          <div>
+            <div class="sp-tile-kicker">// Fig 02</div>
+            <h3 class="sp-tile-title">YoY revenue growth</h3>
+          </div>
+          <span class="sp-tile-tag">Q1 2026</span>
+        </div>
+        <div id="chart-growth" class="sp-chart"></div>
+      </div>
+    </div>
+
+    <div class="sp-grid" style="margin-top: 20px;">
+      <div class="sp-tile span-12">
+        <div class="sp-tile-head">
+          <div>
+            <div class="sp-tile-kicker">// Fig 03</div>
+            <h3 class="sp-tile-title">Store footprint, end of <em style="font-style: italic; color: var(--sp-forest);">Q1 2026</em></h3>
+          </div>
+          <span class="sp-tile-tag">global for SBUX · U.S. for others</span>
+        </div>
+        <div id="chart-stores" class="sp-chart"></div>
+      </div>
+    </div>
+
+    <div class="sp-pullquote">
+      <div class="sp-pullquote-mark">"</div>
+      <div class="sp-pullquote-text">
+        Our second quarter marked the turn in our turnaround as our <em>Back to Starbucks</em> plan drove both top and bottom line growth.
+      </div>
+      <div class="sp-pullquote-cite">— Brian Niccol, CEO, Starbucks · Q2 FY26 earnings call, April 28, 2026</div>
+    </div>
+  </section>
+
+  <section class="sp-section">
+    <div class="sp-section-head">
+      <div class="sp-section-num">§03</div>
+      <h2 class="sp-section-title">The full <em>lineup.</em></h2>
+    </div>
+
+    <p class="sp-lede">
+      Side by side, the five chains tell their own stories. Look at the AUV column &mdash; <strong>Dutch Bros at $2.1M per shop</strong>, 7 Brew right behind at $2.0M, even with smaller footprints and lower prices than Starbucks. The challengers aren't winning on coffee; they're winning on <em>throughput</em>.
+    </p>
+
+    <div class="sp-grid">
+      <div class="sp-tile">
+        <div class="sp-tile-head">
+          <div>
+            <div class="sp-tile-kicker">// Table 01</div>
+            <h3 class="sp-tile-title">D2C coffee chains, side by side</h3>
+          </div>
+          <span class="sp-tile-tag">May 2026</span>
+        </div>
+        <table class="sp-table">
+          <thead>
+            <tr>
+              <th style="width: 19%">Chain</th>
+              <th class="num" style="width: 11%">TTM Rev</th>
+              <th class="num" style="width: 11%">Q1 26 Rev</th>
+              <th class="num" style="width: 9%">YoY</th>
+              <th class="num" style="width: 10%">Shops</th>
+              <th class="num" style="width: 10%">AUV</th>
+              <th style="width: 30%">2026 narrative</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">Starbucks<small>SBUX · Nasdaq · 1971</small></td>
+              <td class="num">$38.5B</td>
+              <td class="num">$9.5B</td>
+              <td class="num up">+9%</td>
+              <td class="num">~17,000</td>
+              <td class="num">$1.8M</td>
+              <td>Niccol turnaround working. China deconsolidating. <span class="sp-tag cocoa">Incumbent</span></td>
+            </tr>
+            <tr>
+              <td class="label">Dutch Bros<small>BROS · NYSE · 1992</small></td>
+              <td class="num">$1.9B</td>
+              <td class="num">$464M</td>
+              <td class="num up">+31%</td>
+              <td class="num">1,177</td>
+              <td class="num">$2.1M</td>
+              <td>Targeting 2,029 shops by 2029. Raised guidance Q1. <span class="sp-tag forest">Breakout</span></td>
+            </tr>
+            <tr>
+              <td class="label">7 Brew<small>private · 2017</small></td>
+              <td class="num">est. ~$1.2B</td>
+              <td class="num">private</td>
+              <td class="num up">+90% est.</td>
+              <td class="num">602+</td>
+              <td class="num">$2.0M</td>
+              <td>Fastest unit growth in the category. <span class="sp-tag fern">Dark horse</span></td>
+            </tr>
+            <tr>
+              <td class="label">Black Rock<small>BRCB · Nasdaq · 2008</small></td>
+              <td class="num">~$208M</td>
+              <td class="num">$55M</td>
+              <td class="num up">+24%</td>
+              <td class="num">190</td>
+              <td class="num">$1.3M</td>
+              <td>Fresh IPO (Fall 2025). Premium drive-thru, 100% company-owned. <span class="sp-tag ochre">New listing</span></td>
+            </tr>
+            <tr>
+              <td class="label">Black Rifle<small>BRCC · NYSE · 2014</small></td>
+              <td class="num">$418M</td>
+              <td class="num">$109M</td>
+              <td class="num up">+21%</td>
+              <td class="num">37+</td>
+              <td class="num">n/a</td>
+              <td>Wholesale-led pivot. Veteran-focused. Cap $193M. <span class="sp-tag rust">Niche</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sp-section">
+    <div class="sp-section-head">
+      <div class="sp-section-num">§04</div>
+      <h2 class="sp-section-title">Five <em>playbooks.</em></h2>
+    </div>
+
+    <p class="sp-lede">
+      Each chain has a recognizable strategic shape. None of them is trying to be Starbucks. Some aren't even trying to compete with each other.
+    </p>
+
+    <div class="sp-grid">
+      <div class="sp-tile span-6">
+        <div class="sp-tile-head">
+          <div>
+            <div class="sp-tile-kicker">// Starbucks</div>
+            <h3 class="sp-tile-title">"Back to Starbucks"</h3>
+          </div>
+        </div>
+        <p style="font-family: var(--sp-sans); font-size: 15px; line-height: 1.6; color: var(--sp-ink-soft);">
+          The turnaround playbook: simplify the menu, fix throughput, restore the "third place" feel, deconsolidate the troubled China business (and pocket <strong>$3.1B</strong> from Boyu Capital in the process). After 8 quarters of declining US transactions, transactions are positive again. The hard part &mdash; convincing investors this isn't just a bounce &mdash; is now the only question.
+        </p>
+      </div>
+      <div class="sp-tile span-6">
+        <div class="sp-tile-head">
+          <div>
+            <div class="sp-tile-kicker">// Dutch Bros</div>
+            <h3 class="sp-tile-title">"Fortressing" + food</h3>
+          </div>
+        </div>
+        <p style="font-family: var(--sp-sans); font-size: 15px; line-height: 1.6; color: var(--sp-ink-soft);">
+          Open shops faster than anyone in the category, densify markets where you've already won, and start attaching food &mdash; rolled out to <strong>485 shops</strong> by Q1. Path to 2,029 stores by 2029 stays clear. The seventh straight quarter of positive transactions says people are coming back, not just paying more.
+        </p>
+      </div>
+      <div class="sp-tile span-6">
+        <div class="sp-tile-head">
+          <div>
+            <div class="sp-tile-kicker">// 7 Brew</div>
+            <h3 class="sp-tile-title">Build, build, build</h3>
+          </div>
+        </div>
+        <p style="font-family: var(--sp-sans); font-size: 15px; line-height: 1.6; color: var(--sp-ink-soft);">
+          Privately held, no quarterly filings to chase &mdash; just <strong>one new shop every 31 hours</strong> through 2025. The format is six-window drive-thru, no seating, energy-drink-style menu. The AUV at <strong>$2.0M</strong> proves the format works. Whether 7 Brew ever IPOs is the next chapter.
+        </p>
+      </div>
+      <div class="sp-tile span-6">
+        <div class="sp-tile-head">
+          <div>
+            <div class="sp-tile-kicker">// Black Rock + Black Rifle</div>
+            <h3 class="sp-tile-title">Different bets, same name</h3>
+          </div>
+        </div>
+        <p style="font-family: var(--sp-sans); font-size: 15px; line-height: 1.6; color: var(--sp-ink-soft);">
+          The two "Black" coffees couldn't be more different. Black Rock is a tight drive-thru operator with <strong>13 straight positive comp quarters</strong> and a 1,000-store target. Black Rifle gave up on growing its retail footprint and now runs an asset-light wholesale + ready-to-drink play. Both grew 21&ndash;24% in Q1 &mdash; same destination, opposite roads.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="sp-footer">
+    <p>
+      <strong>Methodology &amp; sources.</strong> All figures sourced from public quarterly filings, earnings calls, and investor relations releases.
+      <strong>Starbucks (SBUX)</strong>: Q2 FY26 results (quarter ended March 29, 2026, reported April 28, 2026), per Starbucks investor relations. Quarterly revenue $9.53B, global comparable sales +6.2%, North America comparable sales +7.1%, U.S. comp transactions positive for first time in 8 quarters. TTM revenue $38.47B per Macrotrends. China deconsolidation per Q2 FY26 earnings call.
+      <strong>Dutch Bros (BROS)</strong>: Q1 2026 results (quarter ended March 31, 2026, reported May 6, 2026) per SEC 8-K filing. Revenue $464.4M (+30.8% YoY), 1,177 shops, +41 new shops in Q1, raised 2026 guidance to $2.05B&ndash;$2.08B. 2029 store target per management commentary.
+      <strong>7 Brew</strong>: Privately held; no SEC filings. <em>Q1 2026 revenue and TTM revenue are data-craft estimates</em> derived from public reports of 602 stores at year-end 2025 and reported AUV of approximately $2.0M per shop (QSR Magazine, March 2026). Store count and +281 net openings in 2025 per QSR Magazine. <em>Growth rate "+90% est." is a derived figure based on 2024-to-2025 store count growth; treat as indicative.</em>
+      <strong>Black Rock Coffee Bar (BRCB)</strong>: Q1 2026 results (reported May 12, 2026) per company press release. Revenue $55.1M (+23.7% YoY), 190 shops as of March 31, 2026, same-shop sales +5.2%, store-level profit margin 29.6%. 1,000-shop target per company guidance.
+      <strong>Black Rifle (BRCC)</strong>: Q1 2026 results (reported May 5, 2026) per BRCC investor relations. Revenue $109.2M (+21.4% YoY), Adjusted EBITDA $7.3M (+7&times; YoY). TTM revenue $418M and market cap of $193M as of May 18, 2026 per PitchBook. Outpost count from World Coffee Portal.
+      AUV figures (Dutch Bros $2.1M, 7 Brew ~$2.0M, Black Rock $1.3M, Starbucks ~$1.8M) sourced from QSR Magazine analysis, March 2026.
+    </p>
+    <p>
+      This briefing is for informational purposes only and does not constitute investment advice. Past performance is not indicative of future results. data-craft is an open-source tool and is not affiliated with any of the companies discussed.
+    </p>
+    <div class="sp-footer-bar">
+      <span>data-craft · <em>sunday press</em> theme · §05 · 2026-05-22</span>
+      <span>github.com/yixiliu617/data-craft</span>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+(function() {
+  const rr = {
+    paper: '#fbf4e8', paper2: '#f5ecda',
+    ink: '#2a2520', inkSoft: '#4a4039', inkMuted: '#7a6f63', line: '#d4cab0',
+    forest: '#c4622d', forestDeep: '#9c4d20', fern: '#7a8b6f',
+    ochre: '#d4a04a', rust: '#a04a2c', cocoa: '#2c3e54',
+    serif: "'Fraunces', Georgia, serif",
+    sans: "'DM Sans', sans-serif",
+    mono: "'DM Mono', monospace",
+  };
+
+  const axisLabel = { color: rr.inkMuted, fontFamily: rr.mono, fontSize: 11, fontWeight: 500 };
+  const axisLine = { lineStyle: { color: rr.ink, width: 1 } };
+  const splitLine = { lineStyle: { color: rr.line, type: 'solid', width: 1 } };
+
+  // Revenue chart
+  const revChart = echarts.init(document.getElementById('chart-revenue'));
+  const revData = [
+    { name: 'Starbucks',   value: 9530, color: rr.cocoa,  sourced: true },
+    { name: 'Dutch Bros',  value: 464,  color: rr.forest, sourced: true },
+    { name: '7 Brew',      value: 285,  color: rr.fern,   sourced: false },
+    { name: 'Black Rifle', value: 109,  color: rr.rust,   sourced: true },
+    { name: 'Black Rock',  value: 55,   color: rr.ochre,  sourced: true },
+  ];
+  revChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 100, right: 70, top: 16, bottom: 32 },
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      backgroundColor: rr.ink, borderColor: rr.ink, borderRadius: 4,
+      textStyle: { color: rr.paper, fontFamily: rr.sans, fontSize: 13 },
+      formatter: (params) => {
+        const p = params[0]; const d = revData[p.dataIndex];
+        const est = d.sourced ? '' : ' <span style="color:' + rr.ochre + ';">(est.)</span>';
+        const fmt = d.value >= 1000 ? '$' + (d.value/1000).toFixed(1) + 'B' : '$' + d.value + 'M';
+        return `<div style="font-family:${rr.serif};font-size:16px;font-weight:600;color:${rr.paper};">${d.name}</div>
+                <div style="font-family:${rr.mono};font-size:13px;color:${rr.ochre};margin-top:6px;">${fmt} Q1 2026${est}</div>`;
+      }
+    },
+    xAxis: {
+      type: 'value', axisLine: { show: false }, axisTick: { show: false }, splitLine,
+      axisLabel: { ...axisLabel, formatter: (v) => v >= 1000 ? '$' + (v/1000).toFixed(0) + 'B' : '$' + v + 'M' },
+    },
+    yAxis: {
+      type: 'category', data: revData.map(d => d.name).reverse(),
+      axisLine, axisTick: { show: false },
+      axisLabel: { color: rr.ink, fontFamily: rr.serif, fontSize: 14, fontWeight: 600 },
+    },
+    series: [{
+      type: 'bar',
+      data: revData.map(d => ({
+        value: d.value,
+        itemStyle: { color: d.color, borderRadius: [0, 3, 3, 0] },
+      })).reverse(),
+      barWidth: '50%',
+      label: {
+        show: true, position: 'right',
+        formatter: (p) => {
+          const d = revData[revData.length - 1 - p.dataIndex];
+          const fmt = d.value >= 1000 ? '$' + (d.value/1000).toFixed(1) + 'B' : '$' + d.value + 'M';
+          return fmt + (d.sourced ? '' : ' est.');
+        },
+        color: rr.ink, fontFamily: rr.mono, fontSize: 11, fontWeight: 600,
+      },
+    }],
+    animation: true, animationDuration: 800, animationDelay: (idx) => idx * 80,
+  });
+
+  // Growth chart
+  const growthChart = echarts.init(document.getElementById('chart-growth'));
+  const growthData = [
+    { name: 'Dutch Bros',  value: 31, color: rr.forest },
+    { name: 'Black Rock',  value: 24, color: rr.ochre },
+    { name: 'Black Rifle', value: 21, color: rr.rust },
+    { name: 'Starbucks',   value: 9,  color: rr.cocoa },
+  ];
+  growthChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 100, right: 56, top: 16, bottom: 32 },
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      backgroundColor: rr.ink, borderColor: rr.ink, borderRadius: 4,
+      textStyle: { color: rr.paper, fontFamily: rr.sans, fontSize: 13 },
+      formatter: (params) => {
+        const p = params[0]; const d = growthData[p.dataIndex];
+        return `<div style="font-family:${rr.serif};font-size:16px;font-weight:600;color:${rr.paper};">${d.name}</div>
+                <div style="font-family:${rr.mono};font-size:13px;color:${rr.ochre};margin-top:6px;">+${d.value}% YoY revenue</div>`;
+      }
+    },
+    xAxis: {
+      type: 'value', max: 35, axisLine: { show: false }, axisTick: { show: false }, splitLine,
+      axisLabel: { ...axisLabel, formatter: '{value}%' },
+    },
+    yAxis: {
+      type: 'category', data: growthData.map(d => d.name).reverse(),
+      axisLine, axisTick: { show: false },
+      axisLabel: { color: rr.ink, fontFamily: rr.serif, fontSize: 14, fontWeight: 600 },
+    },
+    series: [{
+      type: 'bar',
+      data: growthData.map(d => ({
+        value: d.value,
+        itemStyle: { color: d.color, borderRadius: [0, 3, 3, 0] },
+      })).reverse(),
+      barWidth: '50%',
+      label: {
+        show: true, position: 'right',
+        formatter: (p) => '+' + p.value + '%',
+        color: rr.ink, fontFamily: rr.mono, fontSize: 13, fontWeight: 700,
+      },
+    }],
+    animation: true, animationDuration: 800, animationDelay: (idx) => idx * 80,
+  });
+
+  // Stores chart
+  const storesChart = echarts.init(document.getElementById('chart-stores'));
+  const storeData = [
+    { name: 'Starbucks',   value: 17000, color: rr.cocoa,  note: 'global' },
+    { name: 'Dutch Bros',  value: 1177,  color: rr.forest, note: 'U.S. only' },
+    { name: '7 Brew',      value: 602,   color: rr.fern,   note: 'end of 2025' },
+    { name: 'Black Rock',  value: 190,   color: rr.ochre,  note: 'U.S. only' },
+    { name: 'Black Rifle', value: 37,    color: rr.rust,   note: 'outposts' },
+  ];
+  storesChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 60, right: 24, top: 32, bottom: 60 },
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      backgroundColor: rr.ink, borderColor: rr.ink, borderRadius: 4,
+      textStyle: { color: rr.paper, fontFamily: rr.sans, fontSize: 13 },
+      formatter: (params) => {
+        const p = params[0]; const d = storeData[p.dataIndex];
+        return `<div style="font-family:${rr.serif};font-size:16px;font-weight:600;color:${rr.paper};">${d.name}</div>
+                <div style="font-family:${rr.mono};font-size:13px;color:${rr.ochre};margin-top:6px;">${d.value.toLocaleString()} ${d.note}</div>`;
+      }
+    },
+    xAxis: {
+      type: 'category', data: storeData.map(d => d.name),
+      axisLine, axisTick: { show: false },
+      axisLabel: { color: rr.ink, fontFamily: rr.serif, fontSize: 15, fontWeight: 600 },
+    },
+    yAxis: {
+      type: 'log', min: 10, max: 30000,
+      axisLine: { show: false }, axisTick: { show: false }, splitLine,
+      axisLabel: { ...axisLabel, formatter: (v) => v >= 1000 ? (v/1000).toFixed(0) + 'K' : v },
+    },
+    series: [{
+      type: 'bar',
+      data: storeData.map(d => ({
+        value: d.value,
+        itemStyle: { color: d.color, borderRadius: [4, 4, 0, 0] },
+      })),
+      barWidth: '52%',
+      label: {
+        show: true, position: 'top',
+        formatter: (p) => p.value.toLocaleString(),
+        color: rr.ink, fontFamily: rr.mono, fontSize: 12, fontWeight: 700, distance: 8,
+      },
+    }],
+    animation: true, animationDuration: 1000, animationDelay: (idx) => idx * 100,
+  });
+
+  window.addEventListener('resize', () => {
+    revChart.resize(); growthChart.resize(); storesChart.resize();
+  });
+})();
+</script>
+
+</body>
+</html>

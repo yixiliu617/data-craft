@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Briefing №06: SpaceX IPO · data-craft</title>
+
+<!--
+  data-craft · Apollo White theme · v1 golden example #6
+  Topic: SpaceX, on the eve of its $2T IPO (May 2026)
+  Style: SpaceX press kit · NASA spec sheet · clean modernist aerospace
+  Pale blue-grey ground + electric blue accent + deep space ink
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+
+<style>
+  :root {
+    /* Surfaces - pale blue-grey ground, the SpaceX press-kit feel */
+    --aw-paper: #f7f9fc;
+    --aw-paper-2: #eef2f7;
+    --aw-paper-3: #e5ecf3;
+    --aw-card: #ffffff;
+    --aw-line: #dde3ec;
+    --aw-line-strong: #c4cdda;
+
+    /* Ink - deep space, slight blue undertone */
+    --aw-ink: #0a1628;
+    --aw-ink-soft: #3a4358;
+    --aw-ink-muted: #6a7388;
+    --aw-ink-quiet: #8a92a4;
+
+    /* Strict palette - electric blue + supports */
+    --aw-blue: #0052ff;
+    --aw-blue-deep: #003fcc;
+    --aw-sky: #5891f8;
+    --aw-cyan: #00b8d9;            /* Used very sparingly for charts */
+    --aw-steel: #2e3b52;
+    --aw-signal: #dc2626;          /* Red marker - warnings, key callouts */
+
+    /* Semantic */
+    --aw-up: #16a34a;
+    --aw-down: #dc2626;
+
+    /* Typography */
+    --aw-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    --aw-mono: 'JetBrains Mono', monospace;
+
+    /* Layout */
+    --aw-page-max: 1280px;
+    --aw-gutter: 32px;
+    --aw-radius: 6px;
+    --aw-radius-lg: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    font-family: var(--aw-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    color: var(--aw-ink-soft);
+    background: var(--aw-paper);
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    font-feature-settings: "ss01", "cv11", "tnum";
+  }
+  ::selection { background: var(--aw-blue); color: var(--aw-card); }
+
+  /* Subtle grid overlay - barely visible, evokes drafting paper */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.6;
+    background-image:
+      linear-gradient(rgba(10, 22, 40, 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(10, 22, 40, 0.025) 1px, transparent 1px);
+    background-size: 80px 80px;
+  }
+
+  .aw-page {
+    position: relative;
+    z-index: 1;
+    max-width: var(--aw-page-max);
+    margin: 0 auto;
+    padding: 32px var(--aw-gutter) 80px;
+  }
+
+  /* MASTHEAD - precise, technical */
+  .aw-masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 0 16px;
+    border-bottom: 1px solid var(--aw-line);
+    margin-bottom: 56px;
+  }
+  .aw-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  /* Mark = a precise geometric icon (small square with crosshair) */
+  .aw-brand-mark {
+    width: 28px; height: 28px;
+    background: var(--aw-blue);
+    border-radius: var(--aw-radius);
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .aw-brand-mark::before {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 1.5px;
+    background: var(--aw-card);
+  }
+  .aw-brand-mark::after {
+    content: '';
+    position: absolute;
+    width: 1.5px;
+    height: 12px;
+    background: var(--aw-card);
+  }
+  .aw-brand-text {
+    font-family: var(--aw-sans);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--aw-ink);
+    letter-spacing: -0.005em;
+  }
+  .aw-brand-text small {
+    font-family: var(--aw-mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--aw-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    margin-left: 12px;
+    padding-left: 12px;
+    border-left: 1px solid var(--aw-line);
+  }
+  .aw-meta {
+    display: flex;
+    gap: 24px;
+    font-family: var(--aw-mono);
+    font-size: 11px;
+    color: var(--aw-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .aw-meta strong { color: var(--aw-ink); margin-left: 6px; font-weight: 600; }
+  .aw-meta-status {
+    color: var(--aw-blue);
+    font-weight: 600;
+  }
+  .aw-meta-status::before {
+    content: '●';
+    margin-right: 6px;
+    color: var(--aw-blue);
+  }
+
+  /* HERO - aerospace press release feel */
+  .aw-hero {
+    padding: 0 0 56px;
+    margin-bottom: 56px;
+    border-bottom: 1px solid var(--aw-line);
+    position: relative;
+  }
+  .aw-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--aw-mono);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--aw-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    margin-bottom: 28px;
+    padding: 4px 10px;
+    background: rgba(0, 82, 255, 0.08);
+    border-radius: var(--aw-radius);
+  }
+  h1.aw-title {
+    font-family: var(--aw-sans);
+    font-size: clamp(56px, 8vw, 104px);
+    font-weight: 700;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    color: var(--aw-ink);
+    margin-bottom: 32px;
+    max-width: 980px;
+  }
+  h1.aw-title em {
+    font-style: normal;
+    color: var(--aw-blue);
+    font-weight: 700;
+  }
+  .aw-deck {
+    font-family: var(--aw-sans);
+    font-size: 19px;
+    line-height: 1.5;
+    color: var(--aw-ink-soft);
+    max-width: 760px;
+    font-weight: 400;
+  }
+  .aw-deck strong { color: var(--aw-ink); font-weight: 600; }
+  .aw-deck em {
+    color: var(--aw-blue);
+    font-style: normal;
+    font-weight: 600;
+  }
+  .aw-byline {
+    margin-top: 28px;
+    font-family: var(--aw-mono);
+    font-size: 11px;
+    color: var(--aw-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+  .aw-byline strong { color: var(--aw-ink); font-weight: 600; }
+  .aw-byline-dot {
+    width: 3px; height: 3px;
+    border-radius: 50%;
+    background: var(--aw-blue);
+  }
+
+  /* SECTION */
+  .aw-section { margin-bottom: 72px; }
+  .aw-section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 20px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--aw-line);
+  }
+  .aw-section-num {
+    font-family: var(--aw-mono);
+    font-size: 12px;
+    color: var(--aw-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    font-weight: 600;
+  }
+  .aw-section-title {
+    font-family: var(--aw-sans);
+    font-size: clamp(28px, 3.5vw, 40px);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--aw-ink);
+    letter-spacing: -0.025em;
+  }
+  .aw-section-title em {
+    font-style: normal;
+    color: var(--aw-blue);
+    font-weight: 700;
+  }
+  .aw-lede {
+    font-family: var(--aw-sans);
+    font-size: 17px;
+    line-height: 1.6;
+    color: var(--aw-ink-soft);
+    max-width: 800px;
+    margin-bottom: 32px;
+  }
+  .aw-lede strong { color: var(--aw-ink); font-weight: 600; }
+  .aw-lede em { color: var(--aw-blue); font-style: normal; font-weight: 600; }
+
+  /* GRID */
+  .aw-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 16px;
+  }
+  .aw-tile {
+    grid-column: span 12;
+    background: var(--aw-card);
+    border: 1px solid var(--aw-line);
+    border-radius: var(--aw-radius-lg);
+    padding: 24px;
+    position: relative;
+  }
+  .aw-tile.span-6 { grid-column: span 6; }
+  .aw-tile.span-4 { grid-column: span 4; }
+  .aw-tile.span-8 { grid-column: span 8; }
+  .aw-tile.span-5 { grid-column: span 5; }
+  .aw-tile.span-7 { grid-column: span 7; }
+  .aw-tile.span-3 { grid-column: span 3; }
+
+  /* Color tiles */
+  .aw-tile.tile-blue {
+    background: var(--aw-blue);
+    color: var(--aw-card);
+    border-color: var(--aw-blue);
+  }
+  .aw-tile.tile-blue * { color: var(--aw-card); }
+  .aw-tile.tile-steel {
+    background: var(--aw-steel);
+    color: var(--aw-card);
+    border-color: var(--aw-steel);
+  }
+  .aw-tile.tile-steel * { color: var(--aw-card); }
+  .aw-tile.tile-ink {
+    background: var(--aw-ink);
+    color: var(--aw-card);
+    border-color: var(--aw-ink);
+  }
+  .aw-tile.tile-ink * { color: var(--aw-card); }
+
+  .aw-tile-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--aw-line);
+  }
+  .aw-tile.tile-blue .aw-tile-head,
+  .aw-tile.tile-steel .aw-tile-head,
+  .aw-tile.tile-ink .aw-tile-head { border-color: rgba(255,255,255,0.18); }
+  .aw-tile-kicker {
+    font-family: var(--aw-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.16em;
+    color: var(--aw-blue);
+    font-weight: 600;
+  }
+  .aw-tile.tile-blue .aw-tile-kicker,
+  .aw-tile.tile-steel .aw-tile-kicker,
+  .aw-tile.tile-ink .aw-tile-kicker { color: rgba(255,255,255,0.7); }
+  .aw-tile-title {
+    font-family: var(--aw-sans);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.015em;
+    color: var(--aw-ink);
+    margin-top: 4px;
+  }
+  .aw-tile.tile-blue .aw-tile-title,
+  .aw-tile.tile-steel .aw-tile-title,
+  .aw-tile.tile-ink .aw-tile-title { color: var(--aw-card); }
+  .aw-tile-tag {
+    font-family: var(--aw-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--aw-ink-muted);
+  }
+  .aw-tile.tile-blue .aw-tile-tag,
+  .aw-tile.tile-steel .aw-tile-tag,
+  .aw-tile.tile-ink .aw-tile-tag { color: rgba(255,255,255,0.6); }
+
+  .aw-chart { width: 100%; height: 320px; }
+
+  /* BIG NUMBER - the aerospace spec-sheet feel */
+  .aw-bignum {
+    font-family: var(--aw-sans);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+    margin: 8px 0 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .aw-bignum.size-1 { font-size: 88px; }
+  .aw-bignum.size-2 { font-size: 64px; }
+  .aw-bignum.size-3 { font-size: 48px; }
+  .aw-bignum-sub {
+    font-family: var(--aw-sans);
+    font-size: 14px;
+    line-height: 1.45;
+    font-weight: 400;
+    opacity: 0.95;
+  }
+  .aw-bignum-sub strong { font-weight: 600; }
+
+  /* KPI STRIP - for the launch stats hero strip */
+  .aw-kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    background: var(--aw-card);
+    border: 1px solid var(--aw-line);
+    border-radius: var(--aw-radius-lg);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .aw-kpi {
+    padding: 20px 24px;
+    border-right: 1px solid var(--aw-line);
+  }
+  .aw-kpi:last-child { border-right: none; }
+  .aw-kpi-label {
+    font-family: var(--aw-mono);
+    font-size: 10px;
+    color: var(--aw-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .aw-kpi-value {
+    font-family: var(--aw-sans);
+    font-size: 28px;
+    font-weight: 800;
+    color: var(--aw-ink);
+    letter-spacing: -0.02em;
+    line-height: 1;
+    margin-bottom: 4px;
+    font-variant-numeric: tabular-nums;
+  }
+  .aw-kpi-value .blue { color: var(--aw-blue); }
+  .aw-kpi-meta {
+    font-family: var(--aw-mono);
+    font-size: 10px;
+    color: var(--aw-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+  .aw-kpi-meta .up { color: var(--aw-up); }
+  .aw-kpi-meta .down { color: var(--aw-down); }
+
+  /* TABLE */
+  .aw-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: var(--aw-sans);
+    font-size: 13px;
+  }
+  .aw-table thead th {
+    text-align: left;
+    padding: 12px 12px 10px;
+    font-family: var(--aw-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--aw-ink-muted);
+    border-bottom: 1px solid var(--aw-line);
+    white-space: nowrap;
+  }
+  .aw-table thead th.num { text-align: right; }
+  .aw-table tbody td {
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--aw-line);
+    vertical-align: top;
+  }
+  .aw-table tbody tr:last-child td { border-bottom: none; }
+  .aw-table td.num {
+    text-align: right;
+    font-family: var(--aw-mono);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+    color: var(--aw-ink);
+  }
+  .aw-table td.label {
+    font-family: var(--aw-sans);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--aw-ink);
+  }
+  .aw-table td.label small {
+    display: block;
+    font-family: var(--aw-mono);
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--aw-ink-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 3px;
+  }
+  .aw-table td.up   { color: var(--aw-up); }
+  .aw-table td.down { color: var(--aw-down); }
+
+  .aw-tag {
+    display: inline-block;
+    font-family: var(--aw-mono);
+    font-size: 9px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    padding: 3px 8px;
+    border-radius: var(--aw-radius);
+    background: var(--aw-paper-2);
+    color: var(--aw-ink-soft);
+    border: 1px solid var(--aw-line);
+  }
+  .aw-tag.blue   { background: var(--aw-blue); color: var(--aw-card); border-color: var(--aw-blue); }
+  .aw-tag.steel  { background: var(--aw-steel); color: var(--aw-card); border-color: var(--aw-steel); }
+  .aw-tag.ghost  { background: transparent; color: var(--aw-ink-muted); border-color: var(--aw-line); }
+  .aw-tag.signal { background: var(--aw-signal); color: var(--aw-card); border-color: var(--aw-signal); }
+
+  /* PULL QUOTE - aerospace-style callout */
+  .aw-callout {
+    margin: 32px auto;
+    padding: 28px 32px;
+    background: var(--aw-card);
+    border: 1px solid var(--aw-line);
+    border-left: 4px solid var(--aw-blue);
+    border-radius: var(--aw-radius-lg);
+    position: relative;
+  }
+  .aw-callout-label {
+    font-family: var(--aw-mono);
+    font-size: 10px;
+    color: var(--aw-blue);
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .aw-callout-text {
+    font-family: var(--aw-sans);
+    font-size: 21px;
+    line-height: 1.4;
+    color: var(--aw-ink);
+    font-weight: 500;
+    letter-spacing: -0.015em;
+  }
+  .aw-callout-text strong {
+    color: var(--aw-blue);
+    font-weight: 700;
+  }
+  .aw-callout-cite {
+    margin-top: 14px;
+    font-family: var(--aw-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--aw-ink-muted);
+  }
+
+  /* FOOTER */
+  .aw-footer {
+    margin-top: 80px;
+    padding-top: 28px;
+    border-top: 1px solid var(--aw-line);
+    font-family: var(--aw-mono);
+    font-size: 11px;
+    color: var(--aw-ink-muted);
+    line-height: 1.7;
+  }
+  .aw-footer p { margin-bottom: 14px; }
+  .aw-footer strong { color: var(--aw-ink); font-weight: 600; }
+  .aw-footer em { color: var(--aw-blue); font-style: normal; font-weight: 600; }
+  .aw-footer-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--aw-line);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+  }
+
+  @media (max-width: 920px) {
+    .aw-tile.span-6, .aw-tile.span-8, .aw-tile.span-4, .aw-tile.span-5, .aw-tile.span-7, .aw-tile.span-3 { grid-column: span 12; }
+    h1.aw-title { font-size: 48px; }
+    .aw-bignum.size-1 { font-size: 56px; }
+    .aw-bignum.size-2 { font-size: 44px; }
+    .aw-kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    .aw-kpi { border-right: none; border-bottom: 1px solid var(--aw-line); }
+    .aw-meta { display: none; }
+  }
+
+  @media print {
+    body { background: white; }
+    body::before { display: none; }
+    .aw-tile { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="aw-page">
+
+  <!-- MASTHEAD -->
+  <div class="aw-masthead">
+    <div class="aw-brand">
+      <div class="aw-brand-mark"></div>
+      <div class="aw-brand-text">data-craft<small>The Briefing · №06</small></div>
+    </div>
+    <div class="aw-meta">
+      <span>SECTOR<strong>AEROSPACE</strong></span>
+      <span>STATUS<span class="aw-meta-status">S-1 FILED</span></span>
+      <span>2026<strong>·05·22</strong></span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <header class="aw-hero">
+    <div class="aw-eyebrow">SpaceX IPO · Pre-Listing Briefing</div>
+    <h1 class="aw-title">
+      A trillion-dollar<br>
+      private rocket company<br>
+      goes <em>public.</em>
+    </h1>
+    <p class="aw-deck">
+      SpaceX filed confidentially for an IPO on <strong>April 1, 2026</strong>. Bankers have lined up 21 underwriters. The target valuation has climbed from $1.75 trillion to <em>over $2 trillion</em>, which would make it the largest IPO in market history. Behind the headline: 165 Falcon 9 launches in 2025, 12 million Starlink subscribers, a 5-for-1 stock split last month, and an all-stock merger with xAI. Here's the dossier.
+    </p>
+    <div class="aw-byline">
+      <span>data-craft</span>
+      <div class="aw-byline-dot"></div>
+      <span>May 22, 2026</span>
+      <div class="aw-byline-dot"></div>
+      <span>11 min read</span>
+    </div>
+  </header>
+
+  <!-- KPI STRIP - the spec-sheet hero -->
+  <div class="aw-kpi-strip">
+    <div class="aw-kpi">
+      <div class="aw-kpi-label">Target Valuation</div>
+      <div class="aw-kpi-value"><span class="blue">$2T+</span></div>
+      <div class="aw-kpi-meta">up from $400B (Jul 2025) · <span class="up">5× in 10 months</span></div>
+    </div>
+    <div class="aw-kpi">
+      <div class="aw-kpi-label">2025 Revenue</div>
+      <div class="aw-kpi-value">$15-16B</div>
+      <div class="aw-kpi-meta">2026E $22-30B · <span class="up">+45-90% YoY</span></div>
+    </div>
+    <div class="aw-kpi">
+      <div class="aw-kpi-label">Starlink Subscribers</div>
+      <div class="aw-kpi-value">12M+</div>
+      <div class="aw-kpi-meta">consumer broadband · 35+ new markets</div>
+    </div>
+    <div class="aw-kpi">
+      <div class="aw-kpi-label">2025 Falcon 9 Launches</div>
+      <div class="aw-kpi-value">165</div>
+      <div class="aw-kpi-meta">~74% for internal Starlink deployment</div>
+    </div>
+  </div>
+
+  <!-- SECTION 1 - The IPO -->
+  <section class="aw-section">
+    <div class="aw-section-head">
+      <div class="aw-section-num">§01</div>
+      <h2 class="aw-section-title">The largest IPO in <em>market history.</em></h2>
+    </div>
+
+    <p class="aw-lede">
+      A $2 trillion IPO is not a number that exists in the public-markets historical record. The current record &mdash; <strong>Saudi Aramco at $1.7 trillion</strong> (December 2019) &mdash; would be eclipsed. The next-largest US IPO in history (Alibaba, 2014) raised $25B; SpaceX could raise <em>$75B</em>. Twenty-one underwriters are involved. Thirty percent of shares are reportedly reserved for retail investors.
+    </p>
+
+    <div class="aw-grid">
+      <div class="aw-tile span-4 tile-blue">
+        <div class="aw-tile-head">
+          <div><div class="aw-tile-kicker">// Target Raise</div></div>
+        </div>
+        <div class="aw-bignum size-1">$75B</div>
+        <div class="aw-bignum-sub">primary offering size<br><strong>3× Alibaba</strong>, the previous US record</div>
+      </div>
+      <div class="aw-tile span-4 tile-steel">
+        <div class="aw-tile-head">
+          <div><div class="aw-tile-kicker">// Valuation Climb</div></div>
+        </div>
+        <div class="aw-bignum size-1">5×</div>
+        <div class="aw-bignum-sub">in 10 months: $400B (Jul 2025) &rarr; <strong>$2T+ (May 2026)</strong></div>
+      </div>
+      <div class="aw-tile span-4 tile-ink">
+        <div class="aw-tile-head">
+          <div><div class="aw-tile-kicker">// Banks Lined Up</div></div>
+        </div>
+        <div class="aw-bignum size-1">21</div>
+        <div class="aw-bignum-sub">underwriters confirmed<br>typical mega-IPO uses 8-12</div>
+      </div>
+    </div>
+
+    <div class="aw-callout">
+      <div class="aw-callout-label">// Context</div>
+      <div class="aw-callout-text">
+        Most major indexes will <strong>need to include SpaceX immediately</strong>. Some have already adjusted governance rules to accelerate its inclusion &mdash; meaning even investors who avoid the stock will likely hold it through index funds.
+      </div>
+      <div class="aw-callout-cite">— per TECHi, "SpaceX IPO: S-1 Watch, Nasdaq Timeline and Index-Demand Risk," May 18, 2026</div>
+    </div>
+  </section>
+
+  <!-- SECTION 2 - Revenue trajectory -->
+  <section class="aw-section">
+    <div class="aw-section-head">
+      <div class="aw-section-num">§02</div>
+      <h2 class="aw-section-title">The revenue engine: <em>Starlink.</em></h2>
+    </div>
+
+    <p class="aw-lede">
+      The narrative the bankers are selling: <strong>SpaceX is no longer a launch company</strong>. It's a vertically-integrated satellite-internet platform whose biggest customer is itself. Starlink accounts for <em>70-80% of total revenue</em> by management projections. The launch business &mdash; what most people still think SpaceX is &mdash; brought in $4.1B in 2025 versus Starlink's $11.8B.
+    </p>
+
+    <div class="aw-grid">
+      <div class="aw-tile span-7">
+        <div class="aw-tile-head">
+          <div>
+            <div class="aw-tile-kicker">// Fig 01</div>
+            <h3 class="aw-tile-title">Revenue by segment, 2023 &rarr; 2026E</h3>
+          </div>
+          <span class="aw-tile-tag">$ billions · 2026 figures projected</span>
+        </div>
+        <div id="chart-revenue" class="aw-chart"></div>
+      </div>
+
+      <div class="aw-tile span-5">
+        <div class="aw-tile-head">
+          <div>
+            <div class="aw-tile-kicker">// Fig 02</div>
+            <h3 class="aw-tile-title">Starlink subscriber growth</h3>
+          </div>
+          <span class="aw-tile-tag">millions · monthly</span>
+        </div>
+        <div id="chart-subs" class="aw-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 - The launch cadence -->
+  <section class="aw-section">
+    <div class="aw-section-head">
+      <div class="aw-section-num">§03</div>
+      <h2 class="aw-section-title">Launch cadence is the <em>moat.</em></h2>
+    </div>
+
+    <p class="aw-lede">
+      In 2025, SpaceX launched <strong>165 Falcon 9 missions</strong>. The rest of the world combined: ~120. About <em>74% of SpaceX launches were for its own Starlink constellation</em> &mdash; meaning the company is its own biggest customer, and that customer is growing 90%+ year over year.
+    </p>
+
+    <div class="aw-grid">
+      <div class="aw-tile span-12">
+        <div class="aw-tile-head">
+          <div>
+            <div class="aw-tile-kicker">// Fig 03</div>
+            <h3 class="aw-tile-title">Annual launches, SpaceX vs. <em style="font-style: normal; color: var(--aw-blue); font-weight: 700;">rest of world</em></h3>
+          </div>
+          <span class="aw-tile-tag">orbital launches · 2020 - 2025</span>
+        </div>
+        <div id="chart-launches" class="aw-chart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4 - The full lineup table -->
+  <section class="aw-section">
+    <div class="aw-section-head">
+      <div class="aw-section-num">§04</div>
+      <h2 class="aw-section-title">The full <em>dossier.</em></h2>
+    </div>
+
+    <p class="aw-lede">
+      Every number that will be on the cover of the S-1. Sourced from Sacra, The Information, Bloomberg, and SpaceX's own disclosures where available. Where figures are projections or industry estimates, they're labeled.
+    </p>
+
+    <div class="aw-grid">
+      <div class="aw-tile">
+        <div class="aw-tile-head">
+          <div>
+            <div class="aw-tile-kicker">// Table 01</div>
+            <h3 class="aw-tile-title">SpaceX, by the numbers</h3>
+          </div>
+          <span class="aw-tile-tag">As of May 2026</span>
+        </div>
+        <table class="aw-table">
+          <thead>
+            <tr>
+              <th style="width: 28%">Metric</th>
+              <th class="num" style="width: 14%">2024</th>
+              <th class="num" style="width: 14%">2025</th>
+              <th class="num" style="width: 14%">2026E</th>
+              <th class="num" style="width: 8%">Trend</th>
+              <th style="width: 22%">Notes</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label">Total Revenue<small>$ billions</small></td>
+              <td class="num">$8.7B</td>
+              <td class="num">$15-16B</td>
+              <td class="num">$22-30B est.</td>
+              <td class="num up">+75%</td>
+              <td>Driven by Starlink subscriptions <span class="aw-tag blue">core engine</span></td>
+            </tr>
+            <tr>
+              <td class="label">Starlink Revenue<small>satellite broadband</small></td>
+              <td class="num">$5.8B est.</td>
+              <td class="num">$11.8B</td>
+              <td class="num">$20B est.</td>
+              <td class="num up">+70%</td>
+              <td>70-80% of total revenue</td>
+            </tr>
+            <tr>
+              <td class="label">Launch Revenue<small>external customers</small></td>
+              <td class="num">$3.8B est.</td>
+              <td class="num">$4.1B</td>
+              <td class="num">$4.5B est.</td>
+              <td class="num up">+8%</td>
+              <td>Pentagon and NASA contracts <span class="aw-tag ghost">slow growth</span></td>
+            </tr>
+            <tr>
+              <td class="label">Net Income<small>profit / (loss)</small></td>
+              <td class="num down">($2.1B) est.</td>
+              <td class="num down">($5B)</td>
+              <td class="num">~$0 est.</td>
+              <td class="num">&mdash;</td>
+              <td>Per <em style="font-style: normal; color: var(--aw-blue);">The Information</em>; not GAAP-verified <span class="aw-tag signal">unverified</span></td>
+            </tr>
+            <tr>
+              <td class="label">Starlink Subscribers<small>cumulative</small></td>
+              <td class="num">~4.7M</td>
+              <td class="num">9-10M</td>
+              <td class="num">25M est.</td>
+              <td class="num up">+150%</td>
+              <td>Direct-to-cell adds 10M+ MAU</td>
+            </tr>
+            <tr>
+              <td class="label">Falcon 9 Launches<small>annual</small></td>
+              <td class="num">134</td>
+              <td class="num">165</td>
+              <td class="num">~200 est.</td>
+              <td class="num up">+23%</td>
+              <td>~74% for internal Starlink <span class="aw-tag steel">self-customer</span></td>
+            </tr>
+            <tr>
+              <td class="label">Valuation<small>last private mark</small></td>
+              <td class="num">$210B</td>
+              <td class="num">$400B</td>
+              <td class="num blue" style="color: var(--aw-blue);">$2T+ target</td>
+              <td class="num up">+5×</td>
+              <td>5-for-1 split, May 2026 <span class="aw-tag blue">pre-IPO</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5 - The risks -->
+  <section class="aw-section">
+    <div class="aw-section-head">
+      <div class="aw-section-num">§05</div>
+      <h2 class="aw-section-title">What can go <em>wrong.</em></h2>
+    </div>
+
+    <p class="aw-lede">
+      Four things investors should price in. None are unique to SpaceX, but at $2T the margin for error is small.
+    </p>
+
+    <div class="aw-grid">
+      <div class="aw-tile span-6">
+        <div class="aw-tile-head">
+          <div>
+            <div class="aw-tile-kicker">// Risk 01 · Profitability</div>
+            <h3 class="aw-tile-title">$5B loss on $15B revenue</h3>
+          </div>
+          <span class="aw-tile-tag aw-tag signal" style="position: static;">unverified</span>
+        </div>
+        <p style="font-family: var(--aw-sans); font-size: 14px; line-height: 1.55; color: var(--aw-ink-soft);">
+          The Information reports SpaceX lost <strong>~$5B on $18.5B revenue</strong> in 2025 (other sources put revenue lower at $15-16B). At a $2T valuation, that implies a <em>110-130× sales</em> multiple &mdash; richer than any megacap tech listed today. Investors are paying for the future, not the present.
+        </p>
+      </div>
+      <div class="aw-tile span-6">
+        <div class="aw-tile-head">
+          <div>
+            <div class="aw-tile-kicker">// Risk 02 · Governance</div>
+            <h3 class="aw-tile-title">Founder concentration</h3>
+          </div>
+        </div>
+        <p style="font-family: var(--aw-sans); font-size: 14px; line-height: 1.55; color: var(--aw-ink-soft);">
+          Elon Musk retains super-voting Class B shares post-IPO. The xAI merger (closed Feb 2026, all-stock, $1.25T combined valuation) consolidates more economic interest in Musk-linked entities. <strong>Lock-up dynamics</strong> mean early shareholders may not be able to sell for 180 days.
+        </p>
+      </div>
+      <div class="aw-tile span-6">
+        <div class="aw-tile-head">
+          <div>
+            <div class="aw-tile-kicker">// Risk 03 · Execution</div>
+            <h3 class="aw-tile-title">Starship still un-operational</h3>
+          </div>
+        </div>
+        <p style="font-family: var(--aw-sans); font-size: 14px; line-height: 1.55; color: var(--aw-ink-soft);">
+          Most of the 2026E revenue projections assume <strong>Starship V3 enters reliable service in late 2026</strong>. The March 2026 test was successful, but commercial cadence is unproven. A 6-12 month slip in Starship operations would compress 2027-28 revenue meaningfully.
+        </p>
+      </div>
+      <div class="aw-tile span-6">
+        <div class="aw-tile-head">
+          <div>
+            <div class="aw-tile-kicker">// Risk 04 · Competition</div>
+            <h3 class="aw-tile-title">Amazon Kuiper + AST scaling</h3>
+          </div>
+        </div>
+        <p style="font-family: var(--aw-sans); font-size: 14px; line-height: 1.55; color: var(--aw-ink-soft);">
+          Kuiper has <strong>1,500+ satellites deployed</strong> as of May 2026, planning continuous deployment via ULA, Blue Origin, Ariane, and even Falcon 9. AST SpaceMobile is scaling direct-to-cell with AT&amp;T and Verizon backing. <strong>Starlink's first-mover lead is real but shrinking</strong>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="aw-footer">
+    <p>
+      <strong>Methodology &amp; sources.</strong> All figures verified against multiple primary and secondary sources as of May 22, 2026. <strong>IPO details</strong>: SpaceX confidentially filed S-1 on April 1, 2026 (TechCrunch). Target valuation reportedly raised from $1.75T to "above $2T" per Bloomberg, May 2026. 21 underwriters confirmed. Potential raise of $75B. IPO timing reportedly as early as June 2026.
+      <strong>Revenue figures</strong>: 2025 revenue of $15-16B per Sacra, with The Information reporting $18.5B and $5B loss. 2026E revenue range $22-30B per spacexstock.com analysis. Starlink revenue $11.8B in 2025 per Quilty Space; projected ~$20B in 2026.
+      <strong>Operational data</strong>: 165 Falcon 9 launches in 2025, with 43 for external customers per Sacra (implying ~74% internal Starlink usage). Starlink 12M+ subscribers per Sacra; direct-to-cell at ~10M MAU per multiple sources, projected to exceed 25M by end of 2026.
+      <em>2024 revenue breakdowns (Starlink $5.8B est., Launch $3.8B est., total $8.7B) and 2024 Net Income loss are data-craft estimates derived from 2025 growth-rate-back-calculation; treat as indicative.</em> 2026 Net Income near-zero projection per spacexstock.com.
+      <strong>Corporate events</strong>: 5-for-1 stock split executed May 2026, adjusting per-share fair value from $526.59 to ~$105.32. xAI merger closed February 2026 as all-stock deal, combined entity valued ~$1.25T. Brookfield amassed $2B pre-IPO stake.
+      <strong>Comparison context</strong>: Saudi Aramco IPO ($25.6B raise, Dec 2019, $1.7T valuation) and Alibaba IPO ($25B raise, Sep 2014) per public market records.
+      <strong>Competition</strong>: Kuiper deployment data per Amazon disclosures and AST SpaceMobile data per company filings.
+    </p>
+    <p>
+      This briefing is provided for informational purposes only and does not constitute investment, legal, or financial advice. Pre-IPO valuations and projected figures are inherently speculative. data-craft is an open-source tool and is not affiliated with SpaceX, Anthropic, or any of the companies discussed.
+    </p>
+    <div class="aw-footer-bar">
+      <span>data-craft · <em>apollo white</em> theme · §06 · 2026-05-22</span>
+      <span>github.com/yixiliu617/data-craft</span>
+    </div>
+  </footer>
+
+</div>
+
+<!-- CHARTS -->
+<script>
+(function() {
+  const aw = {
+    paper: '#f7f9fc',
+    card: '#ffffff',
+    line: '#dde3ec',
+    ink: '#0a1628',
+    inkSoft: '#3a4358',
+    inkMuted: '#6a7388',
+    blue: '#0052ff',
+    blueDeep: '#003fcc',
+    sky: '#5891f8',
+    cyan: '#00b8d9',
+    steel: '#2e3b52',
+    signal: '#dc2626',
+    sans: "'Inter', sans-serif",
+    mono: "'JetBrains Mono', monospace",
+  };
+
+  const axisLabel = { color: aw.inkMuted, fontFamily: aw.mono, fontSize: 10, fontWeight: 500 };
+  const axisLine = { lineStyle: { color: aw.line, width: 1 } };
+  const splitLine = { lineStyle: { color: aw.line, type: 'dashed', width: 1 } };
+
+  // CHART · Revenue by segment, stacked bars
+  const revChart = echarts.init(document.getElementById('chart-revenue'));
+  const years = ['2023', '2024', '2025', '2026E'];
+  const starlinkRev = [1.4, 5.8, 11.8, 20];
+  const launchRev   = [3.5, 3.8, 4.1, 4.5];
+  const otherRev    = [0.5, 0.5, 0.5, 1.0];  // xAI, Starshield, etc.
+  const isEst       = [false, true, false, true];  // 2024 estimated, 2026 projected
+
+  revChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 50, right: 70, top: 30, bottom: 30 },
+    legend: {
+      data: ['Starlink', 'Launch', 'Other'],
+      top: 0, right: 0,
+      textStyle: { color: aw.inkSoft, fontFamily: aw.mono, fontSize: 10 },
+      itemWidth: 10, itemHeight: 10, itemGap: 14, icon: 'rect',
+    },
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      backgroundColor: aw.ink, borderColor: aw.ink, borderRadius: 6,
+      textStyle: { color: aw.card, fontFamily: aw.sans, fontSize: 13 },
+      formatter: (params) => {
+        const idx = params[0].dataIndex;
+        const total = (starlinkRev[idx] + launchRev[idx] + otherRev[idx]).toFixed(1);
+        const est = isEst[idx] ? ' <span style="color:'+aw.signal+';">(est.)</span>' : '';
+        return `<div style="font-family:${aw.sans};font-size:14px;font-weight:700;color:${aw.card};">${years[idx]}${est}</div>
+                <div style="font-family:${aw.mono};font-size:11px;color:${aw.sky};margin-top:6px;">Total: $${total}B</div>
+                <div style="font-family:${aw.mono};font-size:10px;color:${aw.card};opacity:0.8;margin-top:4px;">
+                  Starlink $${starlinkRev[idx]}B · Launch $${launchRev[idx]}B · Other $${otherRev[idx]}B
+                </div>`;
+      }
+    },
+    xAxis: {
+      type: 'category', data: years,
+      axisLine, axisTick: { show: false },
+      axisLabel: { color: aw.ink, fontFamily: aw.sans, fontSize: 13, fontWeight: 600 },
+    },
+    yAxis: {
+      type: 'value', max: 30,
+      axisLine: { show: false }, axisTick: { show: false }, splitLine,
+      axisLabel: { ...axisLabel, formatter: '${value}B' },
+    },
+    series: [
+      {
+        name: 'Starlink', type: 'bar', stack: 'rev',
+        data: starlinkRev.map((v, i) => ({
+          value: v,
+          itemStyle: { color: aw.blue, borderRadius: i === 3 ? [0,0,0,0] : 0 },
+        })),
+        barWidth: '52%',
+      },
+      {
+        name: 'Launch', type: 'bar', stack: 'rev',
+        data: launchRev,
+        itemStyle: { color: aw.sky },
+        barWidth: '52%',
+      },
+      {
+        name: 'Other', type: 'bar', stack: 'rev',
+        data: otherRev.map((v, i) => ({
+          value: v,
+          itemStyle: { color: aw.steel, borderRadius: [4, 4, 0, 0] },
+        })),
+        barWidth: '52%',
+        label: {
+          show: true,
+          position: 'top',
+          formatter: (p) => {
+            const idx = p.dataIndex;
+            const total = (starlinkRev[idx] + launchRev[idx] + otherRev[idx]).toFixed(0);
+            return '$' + total + 'B' + (isEst[idx] ? ' est.' : '');
+          },
+          color: aw.ink,
+          fontFamily: aw.mono,
+          fontSize: 11,
+          fontWeight: 700,
+          distance: 8,
+        },
+      },
+    ],
+    animation: true, animationDuration: 800, animationDelay: (idx) => idx * 100,
+  });
+
+  // CHART · Starlink subscriber growth (line)
+  const subsChart = echarts.init(document.getElementById('chart-subs'));
+  const subsLabels = ['Q1·24', 'Q3·24', 'Q1·25', 'Q3·25', 'Q1·26', 'Q4·26E'];
+  const subsData   = [2.6, 3.8, 5.0, 7.5, 12.0, 25.0];
+  const subsEst    = [false, false, false, false, false, true];
+
+  subsChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 44, right: 28, top: 20, bottom: 32 },
+    tooltip: {
+      trigger: 'axis',
+      backgroundColor: aw.ink, borderColor: aw.ink, borderRadius: 6,
+      textStyle: { color: aw.card, fontFamily: aw.sans, fontSize: 13 },
+      formatter: (params) => {
+        const p = params[0];
+        const idx = p.dataIndex;
+        const est = subsEst[idx] ? ' <span style="color:'+aw.signal+';">(est.)</span>' : '';
+        return `<div style="font-family:${aw.mono};font-size:10px;color:${aw.sky};text-transform:uppercase;letter-spacing:0.06em;">${subsLabels[idx]}${est}</div>
+                <div style="font-family:${aw.sans};font-size:18px;font-weight:700;color:${aw.card};margin-top:4px;">${p.value}M subs</div>`;
+      }
+    },
+    xAxis: {
+      type: 'category', data: subsLabels,
+      axisLine, axisTick: { show: false },
+      axisLabel: { ...axisLabel, fontSize: 10 },
+    },
+    yAxis: {
+      type: 'value', max: 30,
+      axisLine: { show: false }, axisTick: { show: false }, splitLine,
+      axisLabel: { ...axisLabel, formatter: '{value}M' },
+    },
+    series: [{
+      name: 'Subs', type: 'line', data: subsData,
+      smooth: 0.3,
+      lineStyle: { color: aw.blue, width: 2.5 },
+      itemStyle: { color: aw.blue, borderColor: aw.card, borderWidth: 2 },
+      symbol: 'circle',
+      symbolSize: 8,
+      areaStyle: {
+        color: {
+          type: 'linear', x: 0, y: 0, x2: 0, y2: 1,
+          colorStops: [
+            { offset: 0, color: 'rgba(0, 82, 255, 0.18)' },
+            { offset: 1, color: 'rgba(0, 82, 255, 0.0)' },
+          ],
+        },
+      },
+      label: {
+        show: true,
+        position: 'top',
+        formatter: (p) => p.value + 'M' + (subsEst[p.dataIndex] ? ' est.' : ''),
+        color: aw.ink,
+        fontFamily: aw.mono,
+        fontSize: 10,
+        fontWeight: 700,
+        distance: 8,
+      },
+    }],
+    animation: true, animationDuration: 1200,
+  });
+
+  // CHART · Annual launches - SpaceX vs Rest of World
+  const launchChart = echarts.init(document.getElementById('chart-launches'));
+  const launchYears = ['2020', '2021', '2022', '2023', '2024', '2025'];
+  const spacexLaunches = [26, 31, 61, 96, 134, 165];
+  const restLaunches   = [88, 114, 125, 127, 122, 120];
+
+  launchChart.setOption({
+    backgroundColor: 'transparent',
+    grid: { left: 52, right: 24, top: 36, bottom: 32 },
+    legend: {
+      data: ['SpaceX', 'Rest of World'],
+      top: 0, right: 0,
+      textStyle: { color: aw.inkSoft, fontFamily: aw.mono, fontSize: 10 },
+      itemWidth: 10, itemHeight: 10, itemGap: 14, icon: 'rect',
+    },
+    tooltip: {
+      trigger: 'axis', axisPointer: { type: 'shadow' },
+      backgroundColor: aw.ink, borderColor: aw.ink, borderRadius: 6,
+      textStyle: { color: aw.card, fontFamily: aw.sans, fontSize: 13 },
+      formatter: (params) => {
+        const idx = params[0].dataIndex;
+        const sx = spacexLaunches[idx];
+        const rw = restLaunches[idx];
+        const pct = (sx / (sx + rw) * 100).toFixed(0);
+        return `<div style="font-family:${aw.mono};font-size:11px;color:${aw.sky};">${launchYears[idx]}</div>
+                <div style="font-family:${aw.sans};font-size:14px;font-weight:700;color:${aw.card};margin-top:4px;">
+                  SpaceX <span style="color:${aw.blue};">${sx}</span> · World ${rw}
+                </div>
+                <div style="font-family:${aw.mono};font-size:10px;color:${aw.card};opacity:0.7;margin-top:4px;">
+                  SpaceX = ${pct}% of global launches
+                </div>`;
+      }
+    },
+    xAxis: {
+      type: 'category', data: launchYears,
+      axisLine, axisTick: { show: false },
+      axisLabel: { color: aw.ink, fontFamily: aw.sans, fontSize: 12, fontWeight: 600 },
+    },
+    yAxis: {
+      type: 'value', max: 200,
+      axisLine: { show: false }, axisTick: { show: false }, splitLine,
+      axisLabel: { ...axisLabel },
+    },
+    series: [
+      {
+        name: 'SpaceX', type: 'bar',
+        data: spacexLaunches,
+        itemStyle: { color: aw.blue, borderRadius: [4, 4, 0, 0] },
+        barWidth: '36%',
+        label: {
+          show: true, position: 'top',
+          formatter: '{c}', color: aw.blue, fontFamily: aw.mono, fontSize: 11, fontWeight: 700,
+        },
+      },
+      {
+        name: 'Rest of World', type: 'bar',
+        data: restLaunches,
+        itemStyle: { color: aw.line, borderRadius: [4, 4, 0, 0] },
+        barWidth: '36%',
+        label: {
+          show: true, position: 'top',
+          formatter: '{c}', color: aw.inkMuted, fontFamily: aw.mono, fontSize: 11, fontWeight: 600,
+        },
+      },
+    ],
+    animation: true, animationDuration: 800, animationDelay: (idx) => idx * 80,
+  });
+
+  window.addEventListener('resize', () => {
+    revChart.resize();
+    subsChart.resize();
+    launchChart.resize();
+  });
+})();
+</script>
+
+</body>
+</html>

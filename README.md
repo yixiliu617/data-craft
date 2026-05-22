@@ -1,8 +1,8 @@
 # data-craft
 
-**Beautiful, themed data displays with Claude. Four visual idioms, four voices, one skill.**
+**Beautiful, themed data displays with Claude. Six visual idioms, six voices, one skill.**
 
-`data-craft` is a Claude Skill that turns data — CSVs, JSON, pasted numbers, or whatever you describe — into self-contained HTML reports, dashboards, tearsheets, and broadsheets. Each theme is a complete visual world with prose to match: a Sand Hill essay reads like a venture brief, a Trading Floor tearsheet reads like a Bloomberg terminal, a Helvetica Riot broadsheet reads like a Bauhaus poster. No build step. No dependencies beyond a CDN. Open in a browser and ship.
+`data-craft` is a Claude Skill that turns data — CSVs, JSON, pasted numbers, or whatever you describe — into self-contained HTML reports, dashboards, tearsheets, and broadsheets. Each theme is a complete visual world with prose to match: a Sand Hill essay reads like a venture brief, a Trading Floor tearsheet reads like a Bloomberg terminal, a Helvetica Riot broadsheet reads like a Bauhaus poster, an Apollo White piece reads like a SpaceX press kit. No build step. No dependencies beyond a CDN. Open in a browser and ship.
 
 ![hero gallery](assets/gallery-hero.png)
 
@@ -10,50 +10,70 @@
 
 ## The themes
 
-Four named themes ship with v1. Each is a complete idiom — typography, color, layout, *and voice*. Pick the one that fits the story.
+Six named themes ship with v1. Each is a complete idiom — typography, color, layout, *and voice*. Pick the one that fits the story.
 
 <table>
 <tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
 ### 🏛 Sand Hill
 **Editorial · cream · serif**
 
-The longform-essay aesthetic. Cream paper, Fraunces serif, warm ochre accent. Measured magazine voice. Drop caps and pull quotes. Use for: chart-essay articles, market reports, anything you'd publish on a Substack.
+The longform-essay aesthetic. Cool cream paper, Fraunces serif, warm ochre accent. Measured magazine voice with drop caps and pull quotes. Use for: chart-essay articles, market reports, longform research.
 
-[`→ Example: The AI Coding Tools Race`](examples/ai-coding-tools.html)
+[`→ Example: AI Coding Tools Race`](examples/ai-coding-tools.html)
 
 </td>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
 ### ⬛ Pitch Black
-**Launch dashboard · black · grotesque**
+**Launch · black · grotesque**
 
 The product-launch / status-page aesthetic. Pure black, Geist sans, electric green accent. Short declarative sentences. Use for: state-of-X reports, dashboards, anything that should feel like a Vercel or Linear launch page.
 
-[`→ Example: The State of Humanoid Robotics`](examples/humanoid-robotics.html)
+[`→ Example: State of Humanoid Robotics`](examples/humanoid-robotics.html)
 
 </td>
-</tr>
-<tr>
-<td width="50%" valign="top">
+<td width="33%" valign="top">
 
 ### 📈 Trading Floor
 **Tearsheet · navy · mono**
 
-The Bloomberg terminal aesthetic. Deep midnight navy, IBM Plex Mono, amber accent. Maximum data density per square inch. Clinical voice with "as of" timestamps. Use for: equity tearsheets, KPI dashboards, anything finance-coded.
+The Bloomberg terminal aesthetic. Deep midnight navy, IBM Plex Mono everywhere, amber accent. Maximum density per square inch. Clinical voice with "as of" timestamps. Use for: equity tearsheets, finance dashboards.
 
-[`→ Example: NVDA Single-Stock Tearsheet`](examples/nvda-tearsheet.html)
+[`→ Example: NVDA Tearsheet`](examples/nvda-tearsheet.html)
 
 </td>
-<td width="50%" valign="top">
+</tr>
+<tr>
+<td width="33%" valign="top">
 
 ### 🟥 Helvetica Riot
 **Broadsheet · primaries · attitude**
 
-The Bauhaus / Swiss-design / Memphis Group aesthetic. Cream paper, Inter Black, strict red-yellow-blue palette. Geometric shapes as data containers. Confident-with-attitude voice. Use for: when the story has personality and the audience is broad.
+The Bauhaus / Swiss / Memphis aesthetic. Near-white paper, Inter Black, strict red-yellow-blue palette. Geometric shapes as data containers. Confident-with-attitude voice. Use for: culture, music, lifestyle, anything spicy.
 
 [`→ Example: AI Music Wars`](examples/ai-music-wars.html)
+
+</td>
+<td width="33%" valign="top">
+
+### ☕ Sunday Press
+**Letterpress · warm · serif**
+
+The mid-century editorial / letterpress aesthetic. Warm cream paper, Fraunces serif, terracotta and sage accents. Rounded tiles, paper-grain texture. Warm-confident voice. Use for: consumer brand, hospitality, lifestyle.
+
+[`→ Example: The Coffee Wars`](examples/d2c-coffee.html)
+
+</td>
+<td width="33%" valign="top">
+
+### 🚀 Apollo White
+**Press kit · pale blue · sans**
+
+The aerospace press-kit / NASA spec-sheet aesthetic. Pale blue-grey paper, Inter sans, electric blue accent. Drafting-paper grid overlay. Precise spec-sheet voice. Use for: aerospace, hard tech, scientific R&D, IPO previews.
+
+[`→ Example: SpaceX IPO Briefing`](examples/spacex-ipo.html)
 
 </td>
 </tr>
@@ -66,7 +86,7 @@ The Bauhaus / Swiss-design / Memphis Group aesthetic. Cream paper, Inter Black, 
 This is a Claude Skill. To use it, copy the skill folder into your local Claude skills directory:
 
 ```bash
-git clone https://github.com/yixiliu617/data-craft.git ~/.claude/skills/data-craft
+git clone https://github.com/your-handle/data-craft.git ~/.claude/skills/data-craft
 ```
 
 Then in Claude (Code, Desktop, or the API), reference the skill in your prompt. It activates whenever you ask Claude to build a data display, chart, or report. No configuration needed.
@@ -121,7 +141,7 @@ Most "make me a chart" tools produce charts. `data-craft` produces *documents*. 
 
 **Self-contained HTML.** No build step. No npm install. No backend. One file you can email, host on GitHub Pages, or paste into a Notion embed. Charts render via [ECharts](https://echarts.apache.org/) loaded from a CDN. Fonts from Google Fonts. That's it.
 
-**Real examples.** The four examples in this repo aren't lorem ipsum demos. They're complete, polished pieces on real topics — the kind of thing you'd actually publish.
+**Real examples.** The six examples in this repo aren't lorem ipsum demos. They're complete, polished pieces on real topics — the kind of thing you'd actually publish.
 
 ---
 
@@ -136,12 +156,16 @@ data-craft/
 │   ├── sand-hill.md
 │   ├── pitch-black.md
 │   ├── trading-floor.md
-│   └── helvetica-riot.md
-├── examples/              ← the four golden examples
+│   ├── helvetica-riot.md
+│   ├── sunday-press.md
+│   └── apollo-white.md
+├── examples/              ← the six golden examples
 │   ├── ai-coding-tools.html
 │   ├── humanoid-robotics.html
 │   ├── nvda-tearsheet.html
-│   └── ai-music-wars.html
+│   ├── ai-music-wars.html
+│   ├── d2c-coffee.html
+│   └── spacex-ipo.html
 ├── assets/                ← README screenshots and thumbnails
 └── docs/
     ├── prompting-guide.md ← how to get the best output
@@ -158,6 +182,8 @@ The visual languages in `data-craft` draw on a long tradition of editorial data 
 - **Pitch Black** draws on the modern product-launch aesthetic pioneered by Vercel, Linear, and Anthropic itself.
 - **Trading Floor** is an homage to the Bloomberg Terminal — the most aggressive piece of information design in modern finance — and to FT and WSJ data-desk conventions.
 - **Helvetica Riot** stands on the shoulders of Bauhaus (Bayer, Tschichold), Swiss design (Müller-Brockmann), and the Memphis Group's primary-color attitude.
+- **Sunday Press** takes from mid-century editorial design, letterpress and stationery traditions, and modern warm-design exemplars like Mailchimp's brand work, Toast restaurant menus, and Cup of Jo's layout sensibility.
+- **Apollo White** is an homage to the SpaceX press kit, NASA mission-report typography, and the clean modernist aerospace lineage that runs from Saul Bass's NASA work through to today's Heath Ceramics-meets-engineering precision.
 
 Each theme is an *interpretation* of these traditions, not a reproduction. The themes are named to evoke a vibe — they do not claim any brand affiliation. If your eye sees an influence we missed, [open an issue](https://github.com/yixiliu617/data-craft/issues) and tell us.
 
@@ -165,13 +191,13 @@ Each theme is an *interpretation* of these traditions, not a reproduction. The t
 
 ## Roadmap
 
-**v1 (current):** Four themes, four golden examples, single-file HTML output.
+**v1 (current):** Six themes, six golden examples, single-file HTML output. Full SKILL.md with theme selection logic, voice profiles, and layout patterns.
 
 **v1.1 (next):**
-- Pink Sheet — FT-style salmon-cream editorial
-- Midnight Build — Linear-coded deep blue developer aesthetic
-- Cozy Memo — Notion-friendly warm minimalist
+- Pink Sheet — FT-style salmon-cream editorial for financial journalism
+- Midnight Build — Linear-coded deep blue for developer tools
 - Better CSV/JSON ingestion shortcuts
+- Markdown-only export mode for blog posts
 
 **v2 (later):**
 - Slide-deck mode (Helvetica Riot poster → 16:9 slides)
