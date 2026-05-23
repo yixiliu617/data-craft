@@ -205,6 +205,8 @@ Every piece ends with a `Methodology & sources` block at the bottom.
 
 The footer names every figure that appears in the piece, with a date and a source. If a figure is an estimate, the footer says so explicitly. This is mandatory.
 
+If the piece contains **no estimates at all** (all figures sourced directly from primary documents), say so explicitly in the footer with a sentence like *"No estimates in this piece — all figures sourced directly from [source]."* Positive acknowledgments build credibility just as much as labeled caveats.
+
 Footer styling differs per theme (Pitch Black footer is dense mono, Sand Hill footer is small caps and serif, etc.) but the content structure is the same.
 
 ### Estimates are labeled in the rendered output
@@ -343,6 +345,14 @@ If the user provides a specific topic (e.g., "build a tearsheet on Nvidia"), the
 
 Pieces are informational, not advisory. Never recommend buying or selling a specific security. The footer should include a disclaimer for any financial piece.
 
+### 11. Long kickers in narrow tiles
+
+The mono-font "// KICKER" labels on color-block hero tiles can wrap or get visually clipped if the tile is narrow (1/3 width or less) and the kicker text exceeds ~24 characters. Keep tile kickers to **2-4 short words max** when the tile is in a 3-up or 4-up row. Examples that work: `// THE TRIUMPH`, `// Q2 FY26`, `// FIG 01`. Examples that fail: `// THE TRIUMPH · GROSS MARGIN BREAKDOWN`. If the kicker needs more context, move it to the tile body, not the kicker slot.
+
+### 12. Editorial framing inside data labels
+
+Editorial framing belongs in **prose, headlines, and callout text** — not inside chart labels, axis labels, table column headers, or data point annotations. A chart axis labeled "R&D OPEX" is correct; an axis labeled "AI COMPUTE BILLS" when the underlying figure is total R&D (which includes more than AI) is misleading even if the framing matches the editorial tone of the piece. The voice of the prose can be sharp; the labels on the data must be precise. Helvetica Riot's editorial license applies to *how you frame the numbers*, not *how you name them*.
+
 ---
 
 ## Edge cases
@@ -368,6 +378,16 @@ If they ask for "Sand Hill but darker" or "Pitch Black but with red instead of g
 ### When the user wants to mix themes in a single piece
 
 Don't. Pick one theme per piece. Suggest: "Use Sand Hill for the main report, Trading Floor for the data appendix" — different pieces, each in their own theme.
+
+### When the user requests a tone modifier
+
+If the user asks for "spicy," "punchy," "more measured," "academic," "with more attitude," "more reserved," or any similar modifier, interpret it **within the theme's existing voice range**. Don't break theme to match modifier.
+
+- **Compatible combinations** (lean in): "spicy Helvetica Riot" → sharper editorial framing, more callout-box takes, harder period-as-weapon rhythm. "Measured Sand Hill" → longer sentences, more caveats inline. "Punchy Pitch Black" → even shorter declarative bursts.
+- **Incompatible combinations** (push back gently): "spicy Apollo White" → Apollo White is precise spec-sheet voice; spicy is not in range. Offer Helvetica Riot or Pitch Black instead. "Academic Helvetica Riot" → defeats the theme's whole point; suggest Sand Hill.
+- **Universal**: never let a tone modifier override data integrity. Sharp editorial framing is fine; misrepresenting figures to fit the tone is not.
+
+When a modifier is incompatible, explain briefly and offer alternatives — don't silently produce a watered-down or theme-violating piece.
 
 ---
 
