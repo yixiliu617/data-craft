@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>data-craft demo video recorder</title>
+<style>
+  :root {
+    --paper: #f6f4ee;
+    --paper-2: #eee8da;
+    --ink: #17140f;
+    --muted: #746b5d;
+    --line: #d8d0c0;
+    --accent: #c4711a;
+    --accent-deep: #8a4e0e;
+    --green: #00b878;
+    --blue: #0052ff;
+    --red: #e23a2e;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: "SF Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background: #12100d;
+    color: var(--ink);
+    font-family: var(--sans);
+    display: grid;
+    place-items: center;
+    padding: 24px;
+  }
+
+  .shell {
+    width: min(1180px, 100%);
+  }
+
+  .stage {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    background: var(--paper);
+    border-radius: 10px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 30px 80px rgba(0,0,0,0.45);
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 54px 64px;
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 600ms ease, transform 600ms ease;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 34px;
+  }
+
+  .slide.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-deep);
+  }
+
+  h1, h2 {
+    font-family: var(--serif);
+    color: var(--ink);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    margin: 0;
+  }
+
+  h1 { font-size: 84px; max-width: 880px; }
+  h2 { font-size: 60px; max-width: 840px; }
+
+  .deck {
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1.28;
+    color: #403a32;
+    max-width: 780px;
+    margin-top: 24px;
+  }
+
+  .split {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 34px;
+    align-items: stretch;
+  }
+
+  .panel {
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+    padding: 26px;
+  }
+
+  .panel.dark {
+    background: #000;
+    color: white;
+    border-color: #262626;
+  }
+
+  .panel.navy {
+    background: #0a1428;
+    color: #e8eef8;
+    border-color: #1f2d4a;
+  }
+
+  .panel.blueprint {
+    background: #f7f9fc;
+    color: #0a1628;
+    border-color: #dde3ec;
+  }
+
+  .mono {
+    font-family: var(--mono);
+    font-size: 16px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+  }
+
+  .big {
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.04em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .theme-card {
+    border: 1px solid var(--line);
+    background: #fffaf0;
+    padding: 18px;
+    min-height: 150px;
+  }
+
+  .theme-card strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .theme-card span {
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .chart {
+    height: 230px;
+    display: flex;
+    align-items: end;
+    gap: 18px;
+    padding-top: 28px;
+  }
+
+  .bar {
+    flex: 1;
+    background: var(--accent);
+    position: relative;
+  }
+
+  .bar::after {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -30px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .bar::before {
+    content: attr(data-value);
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -24px;
+    text-align: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .caption {
+    position: absolute;
+    left: 64px;
+    right: 64px;
+    bottom: 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .controls {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 18px;
+    color: white;
+    font-family: var(--sans);
+  }
+
+  button, a.download {
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: white;
+    padding: 12px 16px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+  }
+
+  button.secondary {
+    background: #34302a;
+  }
+
+  button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
+  .status {
+    color: #cfc7b8;
+    font-size: 14px;
+  }
+
+  .progress {
+    height: 4px;
+    width: 100%;
+    background: rgba(255,255,255,0.12);
+    margin-top: 12px;
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress span {
+    display: block;
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width 200ms linear;
+  }
+</style>
+</head>
+<body>
+  <main class="shell">
+    <section id="stage" class="stage">
+      <article class="slide active">
+        <div>
+          <div class="kicker">data-craft</div>
+          <h1>Data display and briefing, rebuilt for coding agents.</h1>
+          <p class="deck">Give an agent messy data, a topic, or a market question. Get back a designed HTML briefing.</p>
+        </div>
+        <div class="caption"><span>No backend. No build step. One HTML file.</span><span>github.com/yixiliu617/data-craft</span></div>
+      </article>
+
+      <article class="slide">
+        <div>
+          <div class="kicker">The old workflow</div>
+          <h2>Charts in one tool. Notes in another. Screenshots everywhere.</h2>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <div class="mono">topic: AI coding agents
+csv: usage, stars, funding
+notes: pasted from 7 tabs
+question: what actually matters?</div>
+          </div>
+          <div class="panel">
+            <div class="big">Copy. Paste. Resize. Repeat.</div>
+            <p class="deck" style="font-size:22px">A surprisingly large part of knowledge work is still arts and crafts with spreadsheets.</p>
+          </div>
+        </div>
+        <div class="caption"><span>Before</span><span>Messy inputs, manual formatting</span></div>
+      </article>
+
+      <article class="slide">
+        <div>
+          <div class="kicker">The new workflow</div>
+          <h2>Ask for a briefing. Get an elegant HTML report.</h2>
+        </div>
+        <div class="split">
+          <div class="panel dark">
+            <div class="mono">Input:
+CSV, JSON, notes, links, or a topic
+
+Ask:
+"Build me a data-craft briefing"
+
+Output:
+charts + narrative + sources + methodology
+in one self-contained HTML file</div>
+          </div>
+          <div class="panel">
+            <div class="big">Beautiful charts. Useful notes. One artifact.</div>
+            <p class="deck" style="font-size:22px">The agent handles the formatting layer so you can focus on the thinking.</p>
+          </div>
+        </div>
+        <div class="caption"><span>New workflow</span><span>Prompt to publishable data briefing</span></div>
+      </article>
+
+      <article class="slide">
+        <div>
+          <div class="kicker">The prompt</div>
+          <h2>Ask for a briefing, not just a chart.</h2>
+        </div>
+        <div class="panel dark">
+          <div class="mono">Use data-craft.
+Build a Sand Hill chart essay on the AI coding tools market.
+Include 3 charts, a comparison table, and a methodology footer.
+Verify current figures. Label estimates.</div>
+        </div>
+        <div class="caption"><span>Prompt once</span><span>Theme + voice + charts + sources</span></div>
+      </article>
+
+      <article class="slide">
+        <div>
+          <div class="kicker">Six visual languages</div>
+          <h2>Same data. Different reader expectation.</h2>
+        </div>
+        <div class="grid">
+          <div class="theme-card"><strong>Sand Hill</strong><span>longform research</span></div>
+          <div class="theme-card"><strong>Pitch Black</strong><span>product/category dashboards</span></div>
+          <div class="theme-card"><strong>Trading Floor</strong><span>finance tearsheets</span></div>
+          <div class="theme-card"><strong>Helvetica Riot</strong><span>spicy market drama</span></div>
+          <div class="theme-card"><strong>Sunday Press</strong><span>consumer and brands</span></div>
+          <div class="theme-card"><strong>Apollo White</strong><span>hard tech dossiers</span></div>
+        </div>
+        <div class="caption"><span>Theme is not decoration</span><span>It controls layout, voice, density, and trust</span></div>
+      </article>
+
+      <article class="slide">
+        <div>
+          <div class="kicker">After</div>
+          <h2>A publishable HTML data briefing.</h2>
+        </div>
+        <div class="split">
+          <div class="panel">
+            <div class="kicker">Figure 01</div>
+            <div class="chart">
+              <div class="bar" style="height:42%" data-label="Tool A" data-value="42"></div>
+              <div class="bar" style="height:74%; background:#2c5a7a" data-label="Tool B" data-value="74"></div>
+              <div class="bar" style="height:56%; background:#5a6a4e" data-label="Tool C" data-value="56"></div>
+              <div class="bar" style="height:88%; background:#8a3a3a" data-label="Tool D" data-value="88 est."></div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="big">Charts. Prose. Sources. Caveats.</div>
+            <p class="deck" style="font-size:22px">The output is a document, not a loose chart dropped onto a blank page.</p>
+          </div>
+        </div>
+        <div class="caption"><span>After</span><span>Single self-contained HTML file</span></div>
+      </article>
+
+      <article class="slide">
+        <div>
+          <div class="kicker">Built for research work</div>
+          <h2>Data integrity is part of the design.</h2>
+        </div>
+        <div class="split">
+          <div class="panel navy">
+            <div class="mono">// METHODOLOGY
+Every figure gets a source.
+Estimates are labeled in charts.
+Current data must be verified.
+Financial pieces include disclaimers.</div>
+          </div>
+          <div class="panel blueprint">
+            <div class="big" style="color:#0052ff">Pretty is not enough.</div>
+            <p class="deck" style="font-size:22px">If the number is wrong, the design is just a nicer way to lose credibility.</p>
+          </div>
+        </div>
+        <div class="caption"><span>Research-grade defaults</span><span>Methodology footer required</span></div>
+      </article>
+
+      <article class="slide">
+        <div>
+          <div class="kicker">Use cases</div>
+          <h2>For people who live in messy information.</h2>
+        </div>
+        <div class="grid">
+          <div class="theme-card"><strong>Market briefings</strong><span>daily and weekly research</span></div>
+          <div class="theme-card"><strong>Equity tearsheets</strong><span>dense KPI views</span></div>
+          <div class="theme-card"><strong>Dashboards</strong><span>state of category</span></div>
+          <div class="theme-card"><strong>CSV to report</strong><span>structured data to story</span></div>
+          <div class="theme-card"><strong>Industry maps</strong><span>companies, metrics, themes</span></div>
+          <div class="theme-card"><strong>Visual notes</strong><span>research output that travels</span></div>
+        </div>
+        <div class="caption"><span>Investors, analysts, builders, operators, students</span><span>Anyone tired of screenshot archaeology</span></div>
+      </article>
+
+      <article class="slide">
+        <div>
+          <div class="kicker">Open source</div>
+          <h1>Try it. Break it. Tell me what workflow should exist next.</h1>
+          <p class="deck">GitHub: github.com/yixiliu617/data-craft</p>
+        </div>
+        <div class="caption"><span>data-craft</span><span>Data display and briefing for coding agents</span></div>
+      </article>
+    </section>
+
+    <div class="controls">
+      <button id="play">Play preview</button>
+      <button id="record">Record WebM</button>
+      <button id="stop" class="secondary" disabled>Stop</button>
+      <a id="download" class="download" style="display:none">Download video</a>
+      <span id="status" class="status">Ready.</span>
+    </div>
+    <div class="progress"><span id="progress"></span></div>
+  </main>
+
+<script>
+const slides = [...document.querySelectorAll('.slide')];
+const stage = document.getElementById('stage');
+const statusEl = document.getElementById('status');
+const progressEl = document.getElementById('progress');
+const playBtn = document.getElementById('play');
+const recordBtn = document.getElementById('record');
+const stopBtn = document.getElementById('stop');
+const downloadLink = document.getElementById('download');
+
+let timer = null;
+let recorder = null;
+let chunks = [];
+const slideMs = 4300;
+const totalMs = slideMs * slides.length;
+
+function showSlide(index) {
+  slides.forEach((slide, i) => slide.classList.toggle('active', i === index));
+}
+
+function playDeck() {
+  clearInterval(timer);
+  let started = Date.now();
+  showSlide(0);
+  statusEl.textContent = 'Playing demo...';
+  progressEl.style.width = '0%';
+  timer = setInterval(() => {
+    const elapsed = Date.now() - started;
+    const index = Math.min(slides.length - 1, Math.floor(elapsed / slideMs));
+    showSlide(index);
+    progressEl.style.width = Math.min(100, elapsed / totalMs * 100) + '%';
+    if (elapsed >= totalMs) {
+      clearInterval(timer);
+      progressEl.style.width = '100%';
+      statusEl.textContent = 'Preview complete.';
+      if (recorder && recorder.state === 'recording') recorder.stop();
+    }
+  }, 100);
+}
+
+async function recordDeck() {
+  downloadLink.style.display = 'none';
+  chunks = [];
+
+  const stream = await navigator.mediaDevices.getDisplayMedia({
+    video: { frameRate: 30 },
+    audio: false
+  });
+
+  recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+  recorder.ondataavailable = event => {
+    if (event.data.size) chunks.push(event.data);
+  };
+  recorder.onstop = () => {
+    stream.getTracks().forEach(track => track.stop());
+    const blob = new Blob(chunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    downloadLink.href = url;
+    downloadLink.download = 'data-craft-demo.webm';
+    downloadLink.style.display = 'inline-block';
+    statusEl.textContent = 'Recording ready. Download the WebM.';
+    recordBtn.disabled = false;
+    stopBtn.disabled = true;
+  };
+
+  recorder.start();
+  recordBtn.disabled = true;
+  stopBtn.disabled = false;
+  statusEl.textContent = 'Recording. Choose this browser tab/window when prompted.';
+  playDeck();
+}
+
+playBtn.addEventListener('click', playDeck);
+recordBtn.addEventListener('click', recordDeck);
+stopBtn.addEventListener('click', () => {
+  clearInterval(timer);
+  if (recorder && recorder.state === 'recording') recorder.stop();
+});
+</script>
+</body>
+</html>

@@ -25,6 +25,13 @@ __pycache__/
 .venv/
 venv/
 
+# Generated demo scratch assets
+assets/demo-pages/
+assets/demo-captures/
+assets/theme-full-captures/
+assets/demo-pages-contact-sheet.png
+.tmp-chrome-theme-capture/
+
 # Secrets
 .env
 .env.local

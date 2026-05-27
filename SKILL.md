@@ -400,6 +400,30 @@ When a modifier is incompatible, explain briefly and offer alternatives — don'
 5. **Save to** `/mnt/user-data/outputs/[topic-slug].html`
 6. **Present the file** to the user with `present_files` and a brief note about what you built
 
+### When the user asks for preview selection
+
+If the user asks to choose a visual direction, compare all six themes before generating the full HTML:
+
+- theme name
+- what it would make the topic feel like
+- one sample headline
+- one tradeoff
+- final recommendation
+
+Then wait for the user to pick, unless they explicitly ask you to proceed.
+
+### When the user asks for PDF export
+
+Prefer browser print for quick export. For automated export, recommend a headless browser workflow such as Playwright. Ensure the HTML has print-safe CSS and check that charts, methodology footer, and dense tables do not clip.
+
+### When the user asks for slides
+
+Do not turn data-craft into a generic slide generator by default. Offer "briefing-to-deck" as a downstream export:
+
+> "I can turn this briefing into a 6-slide executive summary using the same theme language."
+
+Keep the core data-craft artifact as a research briefing unless the user clearly asks for slides.
+
 ---
 
 ## Reference: the six golden examples

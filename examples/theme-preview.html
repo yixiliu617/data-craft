@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>data-craft theme preview</title>
+<style>
+  :root {
+    --paper: #f6f4ee;
+    --ink: #17140f;
+    --muted: #6f675b;
+    --line: #d8d0c0;
+    --accent: #c4711a;
+    --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --serif: Georgia, "Times New Roman", serif;
+    --mono: "SF Mono", Consolas, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.5;
+  }
+
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 56px 24px 80px;
+  }
+
+  header {
+    max-width: 720px;
+    margin-bottom: 40px;
+  }
+
+  .kicker {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(44px, 7vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+  }
+
+  .deck {
+    font-family: var(--serif);
+    font-size: 22px;
+    color: #403a32;
+    margin: 0;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+  }
+
+  .card {
+    border: 1px solid var(--line);
+    background: #fffaf0;
+    padding: 18px;
+    min-height: 360px;
+  }
+
+  .card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    border: 1px solid rgba(0,0,0,0.08);
+    display: block;
+    margin-bottom: 16px;
+  }
+
+  .theme {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-family: var(--serif);
+    font-size: 28px;
+    line-height: 1.05;
+    margin: 0 0 10px;
+  }
+
+  p {
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+
+  .prompt {
+    border-top: 1px solid var(--line);
+    padding-top: 12px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #3d362e;
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 620px) {
+    main { padding: 40px 18px 64px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">data-craft theme preview</div>
+    <h1>Pick the visual language before the report writes itself.</h1>
+    <p class="deck">Six themes. Six voices. Same data, different reader expectation.</p>
+  </header>
+
+  <section class="grid" aria-label="data-craft themes">
+    <article class="card">
+      <img src="../assets/thumb-sandhill.png" alt="Sand Hill theme preview">
+      <div class="theme">Sand Hill</div>
+      <h2>Editorial research</h2>
+      <p>Best for longform market reports, chart essays, and thoughtful analysis.</p>
+      <div class="prompt">Build a Sand Hill chart essay on AI coding agents.</div>
+    </article>
+
+    <article class="card">
+      <img src="../assets/thumb-pitchblack.png" alt="Pitch Black theme preview">
+      <div class="theme">Pitch Black</div>
+      <h2>Product race</h2>
+      <p>Best for state-of-category dashboards, launches, and AI tool comparisons.</p>
+      <div class="prompt">Build a Pitch Black dashboard on humanoid robotics.</div>
+    </article>
+
+    <article class="card">
+      <img src="../assets/thumb-trading.png" alt="Trading Floor theme preview">
+      <div class="theme">Trading Floor</div>
+      <h2>Finance terminal</h2>
+      <p>Best for equity tearsheets, dense KPI tables, and market dashboards.</p>
+      <div class="prompt">Build a Trading Floor tearsheet on NVDA earnings.</div>
+    </article>
+
+    <article class="card">
+      <img src="../assets/thumb-riot.png" alt="Helvetica Riot theme preview">
+      <div class="theme">Helvetica Riot</div>
+      <h2>Spicy broadsheet</h2>
+      <p>Best for lawsuits, cultural fights, founder drama, and sharp narratives.</p>
+      <div class="prompt">Build a Helvetica Riot briefing on the AI music wars.</div>
+    </article>
+
+    <article class="card">
+      <img src="../assets/thumb-sundaypress.png" alt="Sunday Press theme preview">
+      <div class="theme">Sunday Press</div>
+      <h2>Consumer editorial</h2>
+      <p>Best for brands, hospitality, consumer behavior, and warm category stories.</p>
+      <div class="prompt">Build a Sunday Press report on the coffee wars.</div>
+    </article>
+
+    <article class="card">
+      <img src="../assets/thumb-apollo.png" alt="Apollo White theme preview">
+      <div class="theme">Apollo White</div>
+      <h2>Hard-tech dossier</h2>
+      <p>Best for aerospace, semis, AI data centers, and technical briefings.</p>
+      <div class="prompt">Build an Apollo White briefing on SpaceX.</div>
+    </article>
+  </section>
+</main>
+</body>
+</html>
