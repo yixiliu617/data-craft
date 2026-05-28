@@ -10,6 +10,7 @@ OUT = ROOT / "assets" / "data-craft-demo.gif"
 
 W, H = 960, 540
 FPS = 8
+TIME_SCALE = 1.15
 FRAME_MS = int(1000 / FPS)
 
 PAPER = (246, 244, 238)
@@ -388,7 +389,7 @@ def real_result_comparison_slide(progress=0.0):
     return im
 
 
-def information_package_slide(step=4):
+def information_package_slide(step=6):
     im = blank()
     d = ImageDraw.Draw(im)
     d.text((54, 34), "FULL BRIEFING".upper(), font=F_SMALL, fill=ACCENT)
@@ -396,6 +397,7 @@ def information_package_slide(step=4):
     y0 = 172
     items = [
         ("Charts", "visual comparisons, trends, composition"),
+        ("Graphs", "relationships, networks, maps, flows"),
         ("Tables", "dense facts without losing structure"),
         ("Notes", "narrative, caveats, and interpretation"),
         ("Sources", "methodology footer for every figure"),
@@ -468,19 +470,38 @@ def paste_full_chart(im, path, box, label=None, warm=False):
         d.text((x1 + 12, y1 + 8), label, font=F_TINY, fill=ACCENT)
 
 
-def elegant_charts_slide():
+def elegant_charts_slide(step=3):
     im = blank()
     d = ImageDraw.Draw(im)
     d.text((54, 34), "VISUAL DISPLAY".upper(), font=F_SMALL, fill=ACCENT)
     draw_wrapped(d, "Elegant charts for smart visual display.", (54, 62), 780, F_H2, INK, spacing=2)
-    paste_full_chart(im, SAMPLE_CHART_2, (54, 154, 344, 448), "Valuation + market structure")
-    paste_full_chart(im, SAMPLE_CHART_1, (370, 154, 660, 448), "AI coding agents")
-    paste_full_chart(im, SAMPLE_CHART_3, (686, 154, 906, 448), "Robot specs", warm=True)
+    charts = [
+        (SAMPLE_CHART_2, (54, 154, 344, 448), "Valuation + market structure", False),
+        (SAMPLE_CHART_1, (370, 154, 660, 448), "AI coding agents", False),
+        (SAMPLE_CHART_3, (686, 154, 906, 448), "Robot specs", True),
+    ]
+    for idx, (path, box, label, warm) in enumerate(charts):
+        if idx < step:
+            paste_full_chart(im, path, box, label, warm=warm)
+        else:
+            rounded_box(d, box, (247, 239, 224), (218, 211, 196), width=1, radius=14)
+            d.text((box[0] + 12, box[1] + 8), label, font=F_TINY, fill=(166, 154, 133))
     add_footer(d)
     return im
 
 
-def full_package_slide():
+def draw_lightbulb(d):
+    d.ellipse((144, 196, 184, 236), fill=(255,244,226), outline=ACCENT, width=2)
+    d.ellipse((157, 204, 171, 218), outline=ACCENT, width=2)
+    d.line((164, 218, 164, 224), fill=ACCENT, width=2)
+    d.rectangle((158, 224, 170, 228), fill=ACCENT)
+    d.line((152, 210, 148, 210), fill=ACCENT, width=2)
+    d.line((176, 210, 180, 210), fill=ACCENT, width=2)
+    d.line((154, 200, 151, 197), fill=ACCENT, width=2)
+    d.line((174, 200, 177, 197), fill=ACCENT, width=2)
+
+
+def full_package_slide(step=4):
     im = blank()
     d = ImageDraw.Draw(im)
     d.text((54, 34), "FULL PACKAGE".upper(), font=F_SMALL, fill=ACCENT)
@@ -494,33 +515,27 @@ def full_package_slide():
     d.line((x0, y0+10, x0+38, y0+26), fill=INK, width=3)
     d.line((x0, y0+56, x0-28, y0+98), fill=INK, width=3)
     d.line((x0, y0+56, x0+28, y0+98), fill=INK, width=3)
-    d.text((74, 410), "interesting\nidea", font=F_SMALL, fill=MUTED)
-    d.ellipse((144, 196, 184, 236), fill=(255,244,226), outline=ACCENT, width=2)
-    d.ellipse((157, 204, 171, 218), outline=ACCENT, width=2)
-    d.line((164, 218, 164, 224), fill=ACCENT, width=2)
-    d.rectangle((158, 224, 170, 228), fill=ACCENT)
-    d.line((152, 210, 148, 210), fill=ACCENT, width=2)
-    d.line((176, 210, 180, 210), fill=ACCENT, width=2)
-    d.line((154, 200, 151, 197), fill=ACCENT, width=2)
-    d.line((174, 200, 177, 197), fill=ACCENT, width=2)
-    # Agent box
-    rounded_box(d, (292, 184, 646, 402), (255,250,240), (196,113,26), width=2, radius=22)
-    d.text((320, 210), "AI agent + data-craft", font=F_BODY, fill=INK)
-    draw_wrapped(d, "The agent handles themes, layouts, charts, prose, and source discipline.", (322, 258), 285, F_SMALL, MUTED, spacing=5)
-    # Output / thinking
-    rounded_box(d, (742, 214, 872, 372), (255,250,240), (196,113,26), width=2, radius=14)
-    d.text((766, 234), "HTML", font=F_SMALL, fill=ACCENT)
-    d.rectangle((764, 270, 850, 282), fill=ACCENT)
-    d.rectangle((764, 304, 836, 314), fill=(177,129,79))
-    d.rectangle((764, 338, 858, 348), fill=(90,106,78))
-    d.line((172, 276, 292, 292), fill=ACCENT, width=3)
-    d.line((646, 292, 742, 292), fill=ACCENT, width=3)
-    d.text((682, 402), "You stay focused\non the thinking.", font=F_BODY, fill=INK)
+    if step >= 2:
+        d.text((74, 410), "interesting\nidea", font=F_SMALL, fill=MUTED)
+        draw_lightbulb(d)
+    if step >= 3:
+        d.line((172, 276, 292, 292), fill=ACCENT, width=3)
+        rounded_box(d, (292, 184, 646, 402), (255,250,240), (196,113,26), width=2, radius=22)
+        d.text((320, 210), "AI agent + data-craft", font=F_BODY, fill=INK)
+        draw_wrapped(d, "The agent handles themes, layouts, charts, prose, and source discipline.", (322, 258), 285, F_SMALL, MUTED, spacing=5)
+    if step >= 4:
+        rounded_box(d, (742, 214, 872, 372), (255,250,240), (196,113,26), width=2, radius=14)
+        d.text((766, 234), "HTML", font=F_SMALL, fill=ACCENT)
+        d.rectangle((764, 270, 850, 282), fill=ACCENT)
+        d.rectangle((764, 304, 836, 314), fill=(177,129,79))
+        d.rectangle((764, 338, 858, 348), fill=(90,106,78))
+        d.line((646, 292, 742, 292), fill=ACCENT, width=3)
+        d.text((682, 402), "You stay focused\non the thinking.", font=F_BODY, fill=INK)
     add_footer(d)
     return im
 
 
-def integrity_slide():
+def integrity_slide(step=5):
     im = blank()
     d = ImageDraw.Draw(im)
     d.text((54, 34), "DATA INTEGRITY".upper(), font=F_SMALL, fill=ACCENT)
@@ -532,15 +547,19 @@ def integrity_slide():
     details = ["Every figure gets a source", "Estimates are labeled", "Current data must be verified", "Methodology footer required", "Finance pieces avoid advice"]
     for i, item in enumerate(details):
         y = 262 + i * 30
-        d.ellipse((548, y, 566, y+18), fill=ACCENT)
-        d.line((553, y+9, 558, y+14), fill=WHITE, width=2)
-        d.line((558, y+14, 564, y+4), fill=WHITE, width=2)
-        d.text((578, y-1), item, font=F_SMALL, fill=INK)
+        active = i < step
+        if active:
+            d.ellipse((548, y, 566, y+18), fill=ACCENT)
+            d.line((553, y+9, 558, y+14), fill=WHITE, width=2)
+            d.line((558, y+14, 564, y+4), fill=WHITE, width=2)
+        else:
+            d.ellipse((548, y, 566, y+18), outline=(190, 180, 164), width=2)
+        d.text((578, y-1), item, font=F_SMALL, fill=INK if active else MUTED)
     add_footer(d)
     return im
 
 
-def use_cases_slide():
+def use_cases_slide(step=7):
     im = blank()
     d = ImageDraw.Draw(im)
     d.text((54, 34), "USE CASES".upper(), font=F_SMALL, fill=ACCENT)
@@ -562,13 +581,17 @@ def use_cases_slide():
     )
 
     bubbles = [
-        ("Market\nbriefings", (548, 196, 654, 244), (255, 244, 226)),
-        ("Equity\ntearsheets", (750, 196, 860, 244), (241, 231, 211)),
-        ("Industry\nmaps", (644, 250, 754, 296), (247, 239, 224)),
-        ("Dashboards", (548, 302, 660, 348), (244, 235, 218)),
-        ("CSV-to-\nreport", (750, 302, 862, 350), (255, 244, 226)),
+        ("Market\nbriefings", (526, 194, 622, 236), (255, 244, 226)),
+        ("Equity\ntearsheets", (652, 190, 756, 232), (241, 231, 211)),
+        ("Dashboards", (786, 194, 876, 236), (244, 235, 218)),
+        ("Industry\nmaps", (552, 258, 654, 300), (247, 239, 224)),
+        ("CSV-to-\nreport", (718, 258, 820, 302), (255, 244, 226)),
+        ("Visual\nnotes", (552, 308, 654, 348), (241, 231, 211)),
+        ("Research\nmemos", (718, 308, 820, 348), (244, 235, 218)),
     ]
-    for text, box, fill in bubbles:
+    for idx, (text, box, fill) in enumerate(bubbles):
+        if idx >= step:
+            continue
         d.rounded_rectangle(box, radius=18, fill=fill, outline=ACCENT, width=1)
         draw_wrapped(d, text, (box[0] + 12, box[1] + 9), box[2] - box[0] - 20, F_TINY, INK, spacing=1)
 
@@ -594,7 +617,7 @@ def use_cases_slide():
 
 
 def hold(frame, seconds):
-    return [frame.copy() for _ in range(max(1, int(seconds * FPS)))]
+    return [frame.copy() for _ in range(max(1, int(seconds * FPS * TIME_SCALE)))]
 
 
 def make_frames():
@@ -609,12 +632,19 @@ def make_frames():
     for p in [0.0, 0.18, 0.36, 0.54, 0.72, 0.9]:
         frames += hold(real_result_comparison_slide(p), 0.55)
 
-    for step in range(1, 6):
+    for step in range(1, 7):
         frames += hold(information_package_slide(step), 0.55)
 
-    frames += hold(elegant_charts_slide(), 2.6)
-    frames += hold(full_package_slide(), 2.8)
-    frames += hold(integrity_slide(), 3.0)
+    for step in range(1, 4):
+        frames += hold(elegant_charts_slide(step), 0.75)
+    frames += hold(elegant_charts_slide(), 1.0)
+
+    for step in range(1, 5):
+        frames += hold(full_package_slide(step), 0.8)
+
+    for step in range(1, 6):
+        frames += hold(integrity_slide(step), 0.5)
+    frames += hold(integrity_slide(), 0.8)
 
     theme_info = [
         ("Sand Hill", "Longform research and chart essays", "sand-hill.png"),
@@ -628,7 +658,9 @@ def make_frames():
         frames += hold(theme_preview_pair_slide(THEME_CAPTURES / filename, title, subtitle, 0), 1.0)
         frames += hold(theme_preview_pair_slide(THEME_CAPTURES / filename, title, subtitle, 1), 1.0)
 
-    frames += hold(use_cases_slide(), 2.6)
+    for step in range(1, 8):
+        frames += hold(use_cases_slide(step), 0.45)
+    frames += hold(use_cases_slide(), 0.9)
 
     frames += hold(title_slide(
         "Open source",

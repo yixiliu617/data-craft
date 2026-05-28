@@ -37,7 +37,7 @@ Use the data-craft skill whenever I ask for a chart, dashboard, tearsheet, brief
 Keep this repo in your workspace and reference the skill file:
 
 ```text
-Use C:\Users\Sharo\AI_projects\data-craft\SKILL.md.
+Use /path/to/data-craft/SKILL.md.
 Build a Sand Hill chart essay on the AI coding tools market.
 Save the result as a self-contained HTML file.
 ```

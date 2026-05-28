@@ -36,7 +36,7 @@ def make_pages():
     pages.append(("03-real-result-start", real_result_comparison_slide(0.0)))
     pages.append(("04-real-result-middle", real_result_comparison_slide(0.5)))
     pages.append(("05-real-result-end", real_result_comparison_slide(0.9)))
-    pages.append(("06-all-information-combined", information_package_slide(5)))
+    pages.append(("06-all-information-combined", information_package_slide(6)))
     pages.append(("07-elegant-charts", elegant_charts_slide()))
     pages.append(("08-full-package", full_package_slide()))
     pages.append(("09-data-integrity", integrity_slide()))
