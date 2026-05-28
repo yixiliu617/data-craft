@@ -122,8 +122,8 @@ python scripts/create_demo_gif.py
 python scripts/create_demo_mp4.py
 ```
 
-The committed GIF lives at `assets/data-craft-demo.gif`.
-The committed silent MP4 lives at `assets/data-craft-demo-silent.mp4`.
+The committed GIF lives at `assets/data-craft-demo-45s.gif`.
+The committed silent MP4 lives at `assets/data-craft-demo-45s.mp4`.
 
 ## CTA
 

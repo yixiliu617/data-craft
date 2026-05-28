@@ -5,7 +5,7 @@ import sys
 from create_demo_gif import FPS, H, W, make_frames
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = ROOT / "assets" / "data-craft-demo-silent.mp4"
+OUT = ROOT / "assets" / "data-craft-demo-45s.mp4"
 
 
 def get_ffmpeg_exe():

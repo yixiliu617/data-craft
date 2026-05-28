@@ -171,9 +171,9 @@ The script expects Playwright to be installed in your local environment.
 
 ## Demo video
 
-![data-craft demo](assets/data-craft-demo.gif)
+![data-craft demo](assets/data-craft-demo-45s.gif)
 
-Watch/download the silent MP4: [assets/data-craft-demo-silent.mp4](assets/data-craft-demo-silent.mp4)
+Watch/download the silent MP4: [assets/data-craft-demo-45s.mp4](assets/data-craft-demo-45s.mp4)
 
 A short demo should show:
 
@@ -214,8 +214,8 @@ data-craft/
   assets/
     gallery-hero.png
     thumb-*.png
-    data-craft-demo.gif
-    data-craft-demo-silent.mp4
+    data-craft-demo-45s.gif
+    data-craft-demo-45s.mp4
     demo-source/
   docs/
     agent-install.md

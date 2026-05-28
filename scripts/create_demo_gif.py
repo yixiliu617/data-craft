@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CAPTURES = ROOT / "assets" / "demo-captures"
 THEME_CAPTURES = ROOT / "assets" / "theme-full-captures"
 DEMO_SOURCE = ROOT / "assets" / "demo-source"
-OUT = ROOT / "assets" / "data-craft-demo.gif"
+OUT = ROOT / "assets" / "data-craft-demo-45s.gif"
 
 W, H = 960, 540
 FPS = 8
