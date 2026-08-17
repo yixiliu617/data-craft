@@ -1,3 +1,5 @@
+
+
 # data-craft
 
 **Beautiful, themed HTML data displays and briefings for coding agents.**
@@ -74,7 +76,7 @@ Use the data-craft skill. Build a Sand Hill chart essay on AI coding agents.
 Upload the `data-craft/` folder to a Project and add this to the project instructions:
 
 ```text
-Use the data-craft skill whenever I ask for a chart, dashboard, data display, briefing, tearsheet, or report.
+Use the data-craft skill whenever I ask for a chart, dashboard, data display, briefing, tearsheet, or report. Read SKILL.md and the relevant theme card before generating.
 ```
 
 ### Codex / other coding agents
